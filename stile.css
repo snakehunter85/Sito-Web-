@@ -182,7 +182,7 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
   .listino-prezzo { grid-column: 2; grid-row: 1; }
   .menu { gap: 1.1rem; }
 }
-@media (max-width: 50rem) {
+@media (max-width: 58rem) {
   .apri-menu { display: block; background: none; border: 2px solid #fff; border-radius: 4px; padding: 0.45rem 0.9rem; font-weight: 600; cursor: pointer; }
   .menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 0.5rem 1.25rem 1.5rem; background: var(--nero); border-bottom: 2px solid var(--smeraldo); }
   .menu.aperto { display: flex; }
@@ -239,7 +239,7 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 #cassa h2 { margin-top: 1.5rem; font-size: 1.75rem; }
 .fatto-azioni { margin-top: 1.5rem; }
 #fatto, #vuoto:not([hidden]) { min-height: 45vh; }
-@media (max-width: 50rem) {
+@media (max-width: 58rem) {
   .vai-carrello { margin-right: 0.9rem; }
   .menu-corto { display: flex; position: static; padding: 0; border: 0; }
   .menu-corto select { width: 6.6rem; padding-inline: 0.4rem; }
