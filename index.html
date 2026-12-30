@@ -25,7 +25,7 @@
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Principale">
         <a href="#prezzi">Prezzi</a>
-        <a href="#preventivo">Preventivo</a>
+        <a href="#preventivo">Ordina</a>
         <a href="#come-funziona">Come funziona</a>
         <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
       </nav>
@@ -73,7 +73,7 @@
     <section id="prezzi" class="sezione">
       <div class="largo">
         <div class="titolo-riga">
-          <div><h2>Cosa stampo e quanto costa</h2><p class="sotto">Tocca un lavoro per chiedere il preventivo.</p></div>
+          <div><h2>Cosa stampo e quanto costa</h2><p class="sotto">Tocca un lavoro per ordinare o chiedere il preventivo.</p></div>
           <label class="paese">Spedizione in <select id="paese"></select></label>
         </div>
         <ul class="listino" id="listino"></ul>
@@ -87,9 +87,10 @@
 
     <section id="preventivo" class="sezione sezione-tinta">
       <div class="largo">
-        <h2>Chiedi un preventivo via email</h2>
-        <p class="sotto">Scegli il lavoro e vedi subito una stima. La richiesta arriva alla mia email e ti rispondo con il prezzo definitivo: adesso non paghi nulla.</p>
+        <h2>Ordina o chiedi un preventivo</h2>
+        <p class="sotto">I portachiavi li ordini e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.</p>
         <p class="esito" id="esito" role="status" hidden></p>
+        <p id="paga-ora" hidden><a class="btn btn-verde paga-ora"></a></p>
 
         <form class="modulo" id="modulo" novalidate>
           <div class="modulo-campi">
@@ -128,11 +129,11 @@
           </div>
 
           <aside class="conto">
-            <p class="conto-titolo">Stima</p>
+            <p class="conto-titolo" id="conto-titolo"></p>
             <p class="conto-totale" id="totale" aria-live="polite"></p>
             <p class="conto-chf" id="totale-chf"></p>
             <dl id="righe"></dl>
-            <button class="btn btn-verde" type="submit" id="invia">Invia la richiesta</button>
+            <button class="btn btn-verde" type="submit" id="invia"></button>
             <p class="errore" id="errore" role="alert" hidden></p>
             <p class="conto-email">Preferisci la tua posta? <a id="scrivi-email" href="#">Scrivimi un'email già compilata</a> a <span class="notranslate" translate="no" id="mio-indirizzo"></span></p>
             <p class="conto-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>. Valgono le <a href="condizioni.html">condizioni di vendita</a>.</p>
@@ -144,6 +145,7 @@
     <section id="come-funziona" class="sezione">
       <div class="largo">
         <h2>Come funziona</h2>
+        <p class="sotto">I portachiavi si pagano alla fine dell'ordine e poi li stampo. Per tutti gli altri lavori:</p>
         <ol class="passi">
           <li><h3>Mi mandi la richiesta</h3><p>Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.</p></li>
           <li><h3>Ti confermo prezzo e tempi</h3><p>Ricevi un'email con il preventivo definitivo e il link per pagare.</p></li>

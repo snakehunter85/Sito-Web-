@@ -29,12 +29,15 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 3. **Actions > Pubblica il sito > Run workflow**. La pubblicazione parte solo a mano.
 4. Invia una richiesta di prova: FormSubmit manda un'email con un link da cliccare per attivare il modulo.
 
-## Rispondere a un preventivo
+## Ordini e preventivi
 
-1. Arriva la richiesta; il cliente riceve una conferma automatica con una copia dei dati.
-2. Apri `risposta.html` sul sito pubblicato e incolla il testo dell'email: numero, stima, nome, email e lingua si compilano da soli.
-3. Correggi il prezzo se serve e premi "Apri l'email pronta". Il link di pagamento è già dentro, diverso per ogni cliente.
-4. Prima di stampare, controlla su Stripe che importo e numero corrispondano: il cliente può modificare l'importo.
+**Portachiavi** (fino a 20 pezzi, non urgenti): il cliente ordina e paga subito. Ricevi un'email "Ordine LZ-…".
+Controlla su Stripe che il pagamento ci sia, con lo stesso importo e numero, poi stampa. Il limite è `subitoFinoA` in `js/dati.js`.
+
+**Altri lavori:** ricevi un'email "Preventivo LZ-…". In fondo c'è il link che apre `risposta.html` già compilata: controlla il prezzo e invia.
+In alternativa apri `risposta.html` e incolla il testo dell'email.
+
+Il cliente può modificare l'importo nella pagina di Stripe: confrontalo sempre con l'ordine prima di stampare.
 
 I link Stripe di base sono in `js/dati.js` (`STRIPE`).
 

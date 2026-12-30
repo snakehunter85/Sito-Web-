@@ -1,4 +1,4 @@
-import { EMAIL, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
+import { EMAIL, STRIPE, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
 import { t, traduciPagina } from "./testi.js";
 import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro, cambioEuro, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
@@ -175,9 +175,17 @@ function leggiScelta() {
     materiale: f.get("materiale"), multicolore: f.get("colori") === "multi", extra: f.getAll("extra"),
   };
 }
+// Prezzo certo e quantità piccola: si paga alla fine dell'ordine, senza preventivo.
+const pagaSubito = (s) => s.quantita >= 1 && s.quantita <= (LAVORI[s.lavoro].subitoFinoA || 0) && !s.extra.includes("urgente");
 const segno = (v, f) => (v < 0 ? `−${f(-v)}` : f(v));
 function aggiorna() {
-  const { righe, totale } = calcola(leggiScelta(), spedizione());
+  const scelta = leggiScelta();
+  const { righe, totale } = calcola(scelta, spedizione());
+  const subito = pagaSubito(scelta);
+  $("conto-titolo").textContent = t(subito ? "Totale" : "Stima");
+  $("invia").textContent = subito ? t("Ordina e paga {p}", { p: chf(totale) }) : t("Invia la richiesta");
+  $("foto-aiuto").textContent = t(LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
+    : "Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.");
   const su = totale == null;
   $("totale").textContent = su ? t("Su richiesta") : prezzo(totale);
   $("totale-chf").textContent = !su ? { CHF: t("oppure {p}", { p: euro(inEuro(totale)) }), EUR: t("oppure {p}", { p: chf(totale) }) }[valuta()]
@@ -271,12 +279,25 @@ function indirizzo(voci, ancora) {
   return u.href;
 }
 const CONFERMA = "Ciao, ho ricevuto la tua richiesta di preventivo {r}. La controllo e ti rispondo con il prezzo definitivo e i tempi. Il prezzo qui sotto è una stima: non è ancora un ordine e adesso non paghi nulla. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
+const CONFERMA_ORDINE = "Grazie, ho ricevuto il tuo ordine {r}. Inizio a stampare quando arriva il pagamento: se non l'hai ancora fatto, trovi il link qui sotto. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
+// Importo in centesimi. È il link Stripe di base con cifra, numero e lingua del cliente.
+function linkPagamento(centesimi, rif) {
+  const u = new URL(STRIPE.CHF);
+  u.search = new URLSearchParams({ prefilled_amount: centesimi, client_reference_id: rif, locale: window.LINGUA });
+  return u.href;
+}
+// I dati stanno dopo il #, quindi non arrivano a nessun server.
+function linkRisposta(voci) {
+  const u = new URL("risposta.html", location.href);
+  u.hash = new URLSearchParams(voci);
+  return u.href;
+}
 modulo.addEventListener("submit", (e) => {
   e.preventDefault();
   mostraErrore("");
   const errato = [...modulo.elements].find((c) => c.willValidate && !c.closest("[hidden]") && !c.checkValidity());
   if (errato) { errato.reportValidity(); return; }
-  if (!foto.length) {
+  if (!foto.length && !LAVORI[lavoroScelto()].subitoFinoA) {
     mostraErrore(t("Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo."));
     $("r-foto").scrollIntoView({ block: "center" });
     return;
@@ -286,17 +307,20 @@ modulo.addEventListener("submit", (e) => {
 
   const s = leggiScelta(), l = LAVORI[s.lavoro], rif = riferimento();
   const { righe, totale } = calcola(s, spedizione());
-  // Il cliente riceve una copia di questi dati con la conferma automatica: niente link di pagamento qui,
-  // si crea dopo la conferma con risposta.html. La conferma richiede il controllo anti-robot di FormSubmit.
+  // Il cliente riceve una copia di questi dati con la conferma automatica (che richiede il controllo anti-robot di FormSubmit).
+  const subito = pagaSubito(s), nome = t(l.nome);
   const dati = {
-    _subject: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }),
+    _subject: t(subito ? "Ordine {r}: {l}, {n}" : "Preventivo {r}: {l}, {n}", { r: rif, l: nome, n: f.get("nome") }),
     _template: "table", _replyto: f.get("email"),
-    _autoresponse: t(CONFERMA, { r: rif }),
-    _next: indirizzo({ inviato: rif, lingua: window.LINGUA }, "preventivo"),
+    _autoresponse: t(subito ? CONFERMA_ORDINE : CONFERMA, { r: rif }),
+    _next: indirizzo({ inviato: rif, ...(subito && { totale: Math.round(totale * 100) }), lingua: window.LINGUA }, "preventivo"),
     [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
     ...riassunto(s, totale), [t("Descrizione")]: f.get("descrizione"),
     [t("Link file 3D")]: f.get("link_file") || "-",
     [t("Dettagli")]: righe.map(([testo, v, valori]) => `${t(testo, valori)}: ${segno(v, chf)}`).join("\n") || "-",
+    ...(subito
+      ? { [t("Se non hai ancora pagato, usa questo link")]: linkPagamento(Math.round(totale * 100), rif) }
+      : { [t("Riservato a Layer Zero: apri la risposta pronta")]: linkRisposta({ rif, chf: totale ?? "", nome: f.get("nome"), email: f.get("email"), lingua: window.LINGUA }) }),
   };
   // FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente su questa pagina.
   const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL}`, enctype: "multipart/form-data", hidden: true });
@@ -314,7 +338,7 @@ modulo.addEventListener("submit", (e) => {
   invio.submit();
 });
 // Se il cliente torna indietro col browser, il pulsante deve funzionare di nuovo.
-window.addEventListener("pageshow", () => { $("invia").disabled = false; $("invia").textContent = t("Invia la richiesta"); });
+window.addEventListener("pageshow", () => { $("invia").disabled = false; aggiorna(); });
 
 // ---------- Calcolatore costi ----------
 const costi = $("costi");
@@ -335,8 +359,22 @@ scriviPrezzi();
 scriviCosti();
 aggiornaCambi();
 if (parametri.get("inviato")) {
-  $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: pulito(parametri.get("inviato")).slice(0, 40) });
+  const rif = pulito(parametri.get("inviato")).slice(0, 40), centesimi = Math.floor(+parametri.get("totale")) || 0;
   $("esito").hidden = false;
-  history.replaceState(null, "", location.pathname + "#preventivo");
+  if (centesimi >= 100) {
+    // Ordine da pagare: porta il cliente su Stripe. Se torna indietro, resta il pulsante.
+    const pulsante = $("paga-ora").firstElementChild;
+    $("esito").textContent = t("Ordine {n} ricevuto. Ultimo passo: il pagamento, sulla pagina sicura di Stripe.", { n: rif });
+    pulsante.href = linkPagamento(centesimi, rif);
+    pulsante.textContent = t("Paga {p}", { p: chf(centesimi / 100) });
+    $("paga-ora").hidden = false;
+    const chiave = `lz-pagamento-${rif}`;
+    let giaPortato = false;
+    try { giaPortato = !!sessionStorage.getItem(chiave); sessionStorage.setItem(chiave, "1"); } catch { giaPortato = true; }
+    if (!giaPortato) setTimeout(() => location.assign(pulsante.href), 1800);
+  } else {
+    $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: rif });
+    history.replaceState(null, "", location.pathname + "#preventivo");
+  }
 }
 if (location.hash.length > 1) requestAnimationFrame(() => $(location.hash.slice(1))?.scrollIntoView());

@@ -15,7 +15,7 @@
   <!-- Pagina per te, non collegata dal sito. Prepara la risposta al cliente dopo che hai deciso il prezzo. -->
   <main class="largo"><form class="modulo-campi strumento" onsubmit="return false">
     <h1>Rispondi a un preventivo</h1>
-    <label>Incolla qui l'email della richiesta<textarea id="email-ricevuta" rows="5" placeholder="Apri l'email, seleziona tutto il testo, copialo e incollalo qui"></textarea></label>
+    <label id="incolla">Incolla qui l'email della richiesta<textarea id="email-ricevuta" rows="5" placeholder="Apri l'email, seleziona tutto il testo, copialo e incollalo qui"></textarea></label>
     <p class="esito" id="letto" role="status" hidden></p>
     <div class="coppia">
       <label>Prezzo definitivo in CHF, spedizione compresa<input id="importo" type="number" min="1" step="0.01" inputmode="decimal"></label>
@@ -89,6 +89,19 @@
       $("apri").href = link;
       $("invia").href = `mailto:${encodeURIComponent($("a").value.trim())}?subject=${encodeURIComponent(`${fr ? "Devis" : "Preventivo"} ${rif}`)}&body=${encodeURIComponent(testo.replace(/\n/g, "\r\n"))}`;
       $("fatto").textContent = "";
+    }
+    // Aperta dal link nell'email: i dati arrivano dopo il # e vengono tolti subito dall'indirizzo.
+    const dati = new URLSearchParams(location.hash.slice(1));
+    if (dati.get("rif")) {
+      $("rif").value = dati.get("rif");
+      $("importo").value = parseFloat(dati.get("chf")) || "";
+      $("nome").value = dati.get("nome") || "";
+      $("a").value = dati.get("email") || "";
+      $("lingua").value = dati.get("lingua") === "it" ? "it" : "fr";
+      $("incolla").hidden = true;
+      $("letto").hidden = false;
+      $("letto").textContent = $("importo").value ? "Tutto pronto. Controlla il prezzo, poi apri l'email e invia." : "Scrivi il prezzo definitivo, poi apri l'email e invia.";
+      history.replaceState(null, "", location.pathname);
     }
     $("email-ricevuta").addEventListener("input", leggiEmail);
     document.querySelector("form").addEventListener("input", scrivi);

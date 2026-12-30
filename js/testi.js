@@ -2,7 +2,7 @@
 // Se cambi un testo italiano, cambialo anche qui: senza corrispondenza resta in italiano.
 const FR = {
   // Testata e apertura
-  "Vai al contenuto": "Aller au contenu", "Menu": "Menu", "Principale": "Principal", "Prezzi": "Tarifs", "Preventivo": "Devis",
+  "Vai al contenuto": "Aller au contenu", "Menu": "Menu", "Principale": "Principal", "Prezzi": "Tarifs", "Ordina": "Commander",
   "Come funziona": "Comment ça marche",
   "Layer Zero, stampa 3D su misura in Svizzera romanda": "Layer Zero, impression 3D sur mesure en Suisse romande",
   "Scrivi un nome,": "Écrivez un nom,", "te lo stampo in 3D": "je l'imprime en 3D",
@@ -18,7 +18,7 @@ const FR = {
   Smeraldo: "Émeraude", Bianco: "Blanc", Nero: "Noir", Rosso: "Rouge", Blu: "Bleu", Rosa: "Rose", Arancione: "Orange", Viola: "Violet",
 
   // Listino
-  "Cosa stampo e quanto costa": "Ce que j'imprime et à quel prix", "Tocca un lavoro per chiedere il preventivo.": "Choisissez un travail pour demander un devis.",
+  "Cosa stampo e quanto costa": "Ce que j'imprime et à quel prix", "Tocca un lavoro per ordinare o chiedere il preventivo.": "Choisissez un travail pour commander ou demander un devis.",
   "Spedizione in": "Livraison en", "da": "dès", "al pezzo": "la pièce", "al grammo": "le gramme", "all'ora": "l'heure",
   "Portachiavi personalizzato": "Porte-clés personnalisé", "Nome o scritta in rilievo, due colori inclusi. Da 10 pezzi il prezzo scende.": "Nom ou texte en relief, deux couleurs incluses. Prix réduit dès 10 pièces.",
   "Targhetta o insegna": "Plaquette ou enseigne", "Targhe per porte, nomi da scrivania, insegne con il tuo logo.": "Plaques de porte, noms pour le bureau, enseignes avec votre logo.",
@@ -38,9 +38,9 @@ const FR = {
   "Cambio del {d}: 1 CHF = {v} EUR.": "Cours du {d} : 1 CHF = {v} EUR.", "Cambio indicativo: 1 CHF = {v} EUR.": "Cours indicatif : 1 CHF = {v} EUR.",
 
   // Preventivo
-  "Chiedi un preventivo via email": "Demandez un devis par e-mail",
-  "Scegli il lavoro e vedi subito una stima. La richiesta arriva alla mia email e ti rispondo con il prezzo definitivo: adesso non paghi nulla.":
-    "Choisissez le travail et voyez tout de suite une estimation. La demande arrive dans ma boîte e-mail et je vous réponds avec le prix définitif : vous ne payez rien maintenant.",
+  "Ordina o chiedi un preventivo": "Commandez ou demandez un devis",
+  "I portachiavi li ordini e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.":
+    "Les porte-clés se commandent et se paient tout de suite. Pour les autres travaux, vous voyez une estimation, vous m'envoyez la demande et je vous réponds par e-mail avec le prix définitif : dans ce cas, vous ne payez rien maintenant.",
   "Che lavoro ti serve?": "De quel travail avez-vous besoin ?", "Dimensione": "Dimensions", "Quantità": "Quantité", "Peso stimato in grammi": "Poids estimé en grammes",
   "Ore di modellazione": "Heures de modélisation", "Materiale": "Matériau", "Colori": "Couleurs", "Aggiunte": "Options",
   "Fino a 10 cm": "Jusqu'à 10 cm", "Fino a 20 cm": "Jusqu'à 20 cm", "Fino a 25 cm": "Jusqu'à 25 cm", "Fino a 8 cm": "Jusqu'à 8 cm", "Fino a 15 cm": "Jusqu'à 15 cm",
@@ -54,7 +54,9 @@ const FR = {
   "Aggiungi una foto": "Ajouter une photo", "Togli": "Retirer", "Togli la foto {n}": "Retirer la photo {n}", "Foto {n}": "Photo {n}",
   "Link a un file 3D, se ce l'hai": "Lien vers un fichier 3D, si vous en avez un", "Nome e cognome": "Prénom et nom", "Email": "E-mail", "Telefono, facoltativo": "Téléphone, facultatif",
   "Indirizzo di spedizione in Svizzera": "Adresse de livraison en Suisse", "Via e numero": "Rue et numéro", "NPA": "NPA", "Località": "Localité", "Quattro cifre, per esempio 1957": "Quatre chiffres, par exemple 1957",
-  "Stima": "Estimation", "Su richiesta": "Sur demande", "oppure {p}": "ou {p}", "Pagherai {a} o {b}": "Vous paierez {a} ou {b}", "Descrivimi l'idea e ti rispondo con un prezzo.": "Décrivez-moi votre idée et je vous réponds avec un prix.",
+  "Stima": "Estimation", "Totale": "Total", "Ordina e paga {p}": "Commander et payer {p}", "Paga {p}": "Payer {p}",
+  "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3.": "Facultative pour les porte-clés : utile seulement si vous voulez un logo ou un dessin. Maximum 3.",
+  "Ordine {n} ricevuto. Ultimo passo: il pagamento, sulla pagina sicura di Stripe.": "Commande {n} reçue. Dernière étape : le paiement, sur la page sécurisée de Stripe.", "Su richiesta": "Sur demande", "oppure {p}": "ou {p}", "Pagherai {a} o {b}": "Vous paierez {a} ou {b}", "Descrivimi l'idea e ti rispondo con un prezzo.": "Décrivez-moi votre idée et je vous réponds avec un prix.",
   "1 pezzo": "1 pièce", "{n} pezzi": "{n} pièces", "Sconto quantità {n}": "Rabais de quantité {n}", "Modellazione, {n} h": "Modélisation, {n} h", "Urgenza {n}": "Urgence {n}", "Spedizione": "Livraison",
   "Invia la richiesta": "Envoyer la demande", "Invio in corso…": "Envoi en cours…",
   "Preferisci la tua posta?": "Vous préférez votre messagerie ?", "Scrivimi un'email già compilata": "Écrivez-moi un e-mail déjà rempli", "a": "à",
@@ -76,6 +78,10 @@ const FR = {
   "Raccontami cosa ti serve, con misure e colori se li conosci": "Expliquez-moi ce qu'il vous faut, avec mesures et couleurs si vous les connaissez",
 
   // Email
+  "Ordine {r}: {l}, {n}": "Commande {r} : {l}, {n}", "Se non hai ancora pagato, usa questo link": "Si vous n'avez pas encore payé, utilisez ce lien",
+  "Riservato a Layer Zero: apri la risposta pronta": "Réservé à Layer Zero : ouvrir la réponse prête",
+  "Grazie, ho ricevuto il tuo ordine {r}. Inizio a stampare quando arriva il pagamento: se non l'hai ancora fatto, trovi il link qui sotto. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero":
+    "Merci, j'ai bien reçu votre commande {r}. Je commence l'impression dès réception du paiement : si vous ne l'avez pas encore fait, le lien est ci-dessous. Pour la livraison en Suisse, comptez au moins une semaine. À bientôt, Andrea Mattia, Layer Zero",
   "Preventivo {r}: {l}, {n}": "Devis {r} : {l}, {n}", "Preventivo: {l}": "Devis : {l}", "Riferimento": "Référence", "Nome": "Nom", "Telefono": "Téléphone", "Indirizzo": "Adresse", "Lavoro": "Travail",
   "Peso stimato": "Poids estimé", "Stima totale": "Estimation totale", "{a}, pari a {b} ({c})": "{a}, soit {b} ({c})", "Descrizione": "Description", "Link file 3D": "Lien fichier 3D", "Dettagli": "Détails",
   "Ciao, vorrei un preventivo.": "Bonjour, je souhaite un devis.", "(Allega qui le foto o uno schizzo)": "(Joignez ici les photos ou un croquis)",
@@ -83,6 +89,7 @@ const FR = {
     "Bonjour, j'ai bien reçu votre demande de devis {r}. Je l'examine et je vous réponds avec le prix définitif et les délais. Le prix ci-dessous est une estimation : ce n'est pas encore une commande et vous ne payez rien maintenant. Pour la livraison en Suisse, comptez au moins une semaine. À bientôt, Andrea Mattia, Layer Zero",
 
   // Come funziona
+  "I portachiavi si pagano alla fine dell'ordine e poi li stampo. Per tutti gli altri lavori:": "Les porte-clés se paient à la fin de la commande, puis je les imprime. Pour tous les autres travaux :",
   "Mi mandi la richiesta": "Vous m'envoyez la demande", "Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.": "Avec le formulaire ci-dessus, une description et au moins une photo ou un croquis.",
   "Ti confermo prezzo e tempi": "Je confirme prix et délais", "Ricevi un'email con il preventivo definitivo e il link per pagare.": "Vous recevez un e-mail avec le devis définitif et le lien de paiement.",
   "Paghi online": "Vous payez en ligne", "Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.": "Avec le lien que je vous envoie après la confirmation, sur la page sécurisée du service de paiement.",
