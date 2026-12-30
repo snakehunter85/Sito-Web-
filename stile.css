@@ -221,4 +221,3 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .indirizzo .via { grid-column: 1 / -1; }
 .strumento { max-width: 44rem; padding-block: 3rem 5rem; }
 .strumento h1 { font-size: clamp(2rem, 5vw, 3rem); }
-.base label { display: block; margin-top: 0.9rem; }

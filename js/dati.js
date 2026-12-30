@@ -7,7 +7,10 @@ export const EMAIL = "mattia_a@hotmail.com"; // dove arrivano le richieste di pr
 
 // Link Stripe di base, del tipo "I clienti scelgono quanto pagare", uno per valuta.
 // Sono indirizzi pubblici. NON mettere mai qui le chiavi di Stripe (sk_…, rk_…).
-export const STRIPE = { CHF: "", EUR: "" };
+export const STRIPE = {
+  CHF: "https://buy.stripe.com/4gM9AVbo45624eV4r4gfu00",
+  EUR: "https://buy.stripe.com/bJe7sN3VC2XUeTzbTwgfu01",
+};
 
 // Pagamenti in euro. "margine" copre i costi di cambio: 0.02 aggiunge il 2%, 0 usa il cambio BCE puro.
 export const EURO = { margine: 0 };
