@@ -33,7 +33,10 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 
 1. Arriva la richiesta; il cliente riceve una conferma automatica con una copia dei dati.
 2. Decidi il prezzo e apri `risposta.html` sul sito pubblicato.
-3. Crea un link di pagamento su Stripe con l'importo indicato, incollalo nella pagina, copia la risposta e mandala.
+3. Scrivi prezzo e numero, copia la risposta e mandala: il link di pagamento si crea da solo.
+4. Prima di stampare, controlla su Stripe che importo e numero corrispondano: il cliente può modificare l'importo.
+
+La prima volta serve un link Stripe di base, del tipo "I clienti scelgono quanto pagare", da incollare nella pagina. Resta salvato nel browser.
 
 `risposta.html` non è collegata dal sito, ma chi ne conosce l'indirizzo può aprirla. Non contiene dati riservati.
 Il margine sul cambio in euro si imposta in `js/dati.js` (`EURO`).

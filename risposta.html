@@ -15,7 +15,7 @@
   <!-- Pagina per te, non collegata dal sito. Prepara la risposta al cliente dopo che hai deciso il prezzo. -->
   <main class="largo"><form class="modulo-campi strumento" onsubmit="return false">
     <h1>Rispondi a un preventivo</h1>
-    <p>Crea un link di pagamento su Stripe con l'importo indicato qui sotto, incollalo e copia la risposta per il cliente.</p>
+    <p>Scrivi prezzo e numero: il link di pagamento per il cliente si crea da solo.</p>
     <div class="coppia">
       <label>Prezzo definitivo in CHF, spedizione compresa<input id="importo" type="number" min="0" step="0.01" inputmode="decimal"></label>
       <label>Numero del preventivo<input id="rif" placeholder="LZ-261230-4821" maxlength="40"></label>
@@ -25,13 +25,18 @@
       <label>Valuta del link<select id="valuta"><option value="CHF">CHF, anche con TWINT</option><option value="EUR">EUR, solo carta</option></select></label>
     </div>
     <p id="istruzioni" role="status"></p>
-    <label>Link di pagamento Stripe<input id="link" type="url" placeholder="https://buy.stripe.com/…"></label>
-    <p class="errore" id="avviso" hidden>Questo non è un link di pagamento Stripe. Deve iniziare con https://buy.stripe.com/</p>
+    <details class="base" id="base"><summary>Il tuo link Stripe di base</summary>
+      <p>Lo incolli una volta sola e resta salvato in questo browser. Su Stripe crea un link del tipo "I clienti scelgono quanto pagare", uno per valuta.</p>
+      <label>Link in CHF<input id="link-CHF" type="url" placeholder="https://buy.stripe.com/…"></label>
+      <label>Link in EUR, facoltativo<input id="link-EUR" type="url" placeholder="https://buy.stripe.com/…"></label>
+    </details>
+    <p class="errore" id="avviso" role="alert" hidden></p>
+    <p class="aiuto" id="prova" hidden>Questo è un link di prova: non incassa soldi veri. Non mandarlo ai clienti.</p>
     <label>Risposta da mandare<textarea id="risposta" rows="13" readonly></textarea></label>
-    <div class="azioni"><button class="btn btn-scuro" type="button" id="copia">Copia la risposta</button><span id="fatto" role="status"></span></div>
+    <div class="azioni"><button class="btn btn-scuro" type="button" id="copia">Copia la risposta</button><a class="btn btn-linea" id="apri" target="_blank" rel="noopener">Controlla il link</a><span id="fatto" role="status"></span></div>
   </form></main>
   <script type="module">
-    import { inEuro, euro, chf, cambioEuro, aggiornaCambi } from "./js/paese.js";
+    import { inEuro, euro, chf, cambioEuro, aggiornaCambi, memoria } from "./js/paese.js";
     const $ = (id) => document.getElementById(id);
     const MODELLI = {
       it: (p, r, l, c) => `Ciao,\n\nil prezzo definitivo per il preventivo ${r} è ${p}, spedizione in Svizzera compresa.\n\nSe va bene, puoi pagare qui:\n${l}\n\nDopo il pagamento stampo il tuo oggetto e lo spedisco con la Posta. Per la consegna calcola almeno una settimana.\n\nCondizioni di vendita: ${c}\n\nA presto,\nAndrea Mattia, Layer Zero`,
@@ -39,17 +44,33 @@
     };
     const valido = (v) => { try { const u = new URL(v); return u.protocol === "https:" && u.hostname === "buy.stripe.com"; } catch { return false; } };
     function scrivi() {
-      const importo = Math.max(0, parseFloat($("importo").value) || 0), rif = $("rif").value.trim().replace(/[^\w.-]/g, ""), link = $("link").value.trim();
+      const importo = Math.max(0, parseFloat($("importo").value) || 0), rif = $("rif").value.trim().replace(/[^\w.-]/g, "")
       const inEur = $("valuta").value === "EUR", { valore, data } = cambioEuro();
-      const prezzo = inEur ? euro(inEuro(importo)) : chf(importo);
-      $("istruzioni").textContent = !importo ? "" : `Importo da mettere su Stripe: ${prezzo}.` + (inEur ? ` Cambio ${data ? `del ${data}` : "non aggiornato, controllalo"}: 1 CHF = ${valore} EUR.` : "");
-      $("avviso").hidden = !link || valido(link);
-      const pronto = importo && rif && valido(link);
+      const cifra = inEur ? inEuro(importo) : Math.round(importo * 100) / 100, prezzo = inEur ? euro(cifra) : chf(cifra);
+      const fr = $("lingua").value === "fr", base = $(`link-${$("valuta").value}`).value.trim();
+      // Stesso link di base per tutti; importo (in centesimi), numero e lingua cambiano ogni volta.
+      let link = "";
+      if (valido(base)) {
+        const u = new URL(base);
+        u.search = new URLSearchParams({ prefilled_amount: Math.round(cifra * 100), client_reference_id: rif.replace(/\./g, "-"), locale: fr ? "fr" : "it" });
+        link = u.href;
+      }
+      $("istruzioni").textContent = !importo ? "" : `Il cliente pagherà ${prezzo}.` + (inEur ? ` Cambio ${data ? `del ${data}` : "non aggiornato, controllalo"}: 1 CHF = ${valore} EUR.` : "");
+      $("avviso").textContent = base ? "Questo non è un link di pagamento Stripe. Deve iniziare con https://buy.stripe.com/" : `Manca il tuo link Stripe di base in ${$("valuta").value}: aprilo qui sopra e incollalo.`;
+      $("avviso").hidden = !!link;
+      $("prova").hidden = !link.includes("/test_");
+      const pronto = importo && rif && link;
+      $("apri").hidden = !pronto;
+      $("apri").href = pronto ? link : "";
       $("copia").disabled = !pronto;
       $("fatto").textContent = "";
-      const fr = $("lingua").value === "fr";
       $("risposta").value = pronto ? MODELLI[$("lingua").value](prezzo, rif, link, new URL(fr ? "condizioni-fr.html" : "condizioni.html", location.href).href) : "";
     }
+    for (const v of ["CHF", "EUR"]) {
+      $(`link-${v}`).value = memoria.leggi(`lz-stripe-${v}`) || "";
+      $(`link-${v}`).addEventListener("input", (e) => memoria.scrivi(`lz-stripe-${v}`, e.target.value.trim()));
+    }
+    $("base").open = !valido($("link-CHF").value);
     document.querySelector("form").addEventListener("input", scrivi);
     window.addEventListener("cambiopaese", scrivi);
     $("copia").addEventListener("click", async () => {
