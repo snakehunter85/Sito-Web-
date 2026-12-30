@@ -101,6 +101,6 @@ export const SPEDIZIONE = {
 
 // Colori di filamento mostrati nell'anteprima: tieni solo quelli che hai davvero.
 export const FILAMENTI = {
-  Blu: "#2f4be0", Bianco: "#ffffff", Nero: "#1d1d24", Rosso: "#e0282e",
-  Verde: "#00a651", Rosa: "#ff7fb0", Arancione: "#ff7a1a", Viola: "#7a45e0",
+  Smeraldo: "#12b886", Bianco: "#ffffff", Nero: "#1d1d24", Rosso: "#e0282e",
+  Blu: "#2f4be0", Rosa: "#ff7fb0", Arancione: "#ff7a1a", Viola: "#7a45e0",
 };

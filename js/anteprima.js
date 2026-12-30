@@ -25,7 +25,7 @@ export async function creaAnteprima(contenitore, leggi, suMisure) {
   comandi.maxPolarAngle = 1.35;
   renderer.domElement.style.touchAction = "pan-y"; // sul telefono si può sempre scorrere la pagina
 
-  scena.add(new THREE.HemisphereLight(0xffffff, 0x8f86b8, 1.9));
+  scena.add(new THREE.HemisphereLight(0xffffff, 0x8fa89d, 1.9));
   const luce = new THREE.DirectionalLight(0xffffff, 2.2);
   luce.position.set(-60, -50, 110);
   scena.add(luce);
@@ -64,13 +64,13 @@ export async function creaAnteprima(contenitore, leggi, suMisure) {
     piatto.clear();
     const lastra = new THREE.Mesh(
       new THREE.ExtrudeGeometry(rettangolo(l, a, 7), { depth: 2.4, bevelEnabled: false, curveSegments: 12 }),
-      new THREE.MeshStandardMaterial({ color: 0x3a2d73, roughness: 0.9 }));
+      new THREE.MeshStandardMaterial({ color: 0x27332e, roughness: 0.9 }));
     lastra.position.z = -2.45;
     const punti = [];
     for (let x = -Math.floor(l / 20) * 10; x <= l / 2 - 2; x += 10) if (Math.abs(x) < l / 2 - 2) punti.push(x, -a / 2 + 3, 0, x, a / 2 - 3, 0);
     for (let y = -Math.floor(a / 20) * 10; y <= a / 2 - 2; y += 10) if (Math.abs(y) < a / 2 - 2) punti.push(-l / 2 + 3, y, 0, l / 2 - 3, y, 0);
     const g = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(punti, 3));
-    piatto.add(lastra, new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x5c4da3 })));
+    piatto.add(lastra, new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x3f8f73 })));
   }
 
   // Ugello

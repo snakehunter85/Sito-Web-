@@ -64,7 +64,7 @@ function bobine(contenitore, nome, scelto) {
     contenitore.append(l);
   }
 }
-bobine($("k-base-colori"), "k-base", "Blu");
+bobine($("k-base-colori"), "k-base", "Smeraldo");
 bobine($("k-testo-colori"), "k-lettere", "Bianco");
 const modello = $("crea");
 const colore = (nome) => modello.querySelector(`[name="${nome}"]:checked`).value;
