@@ -60,13 +60,14 @@ function scriviPrezzi() {
 function bobine(contenitore, nome, scelto) {
   for (const [colore, codice] of Object.entries(FILAMENTI)) {
     const r = crea("input", { type: "radio", name: nome, value: colore, checked: colore === scelto });
-    const l = crea("label", { title: t(colore) }, r, crea("span", { className: "solo-lettore", textContent: t(colore) }));
-    l.style.setProperty("--filo", codice);
+    const l = crea("label", { title: colore }, r, crea("span", { className: "solo-lettore", textContent: colore }));
+    l.style.setProperty("--filo", sfumatura(codice));
     contenitore.append(l);
   }
 }
-bobine($("k-base-colori"), "k-base", "Smeraldo");
-bobine($("k-testo-colori"), "k-lettere", "Bianco");
+const sfumatura = (c) => (Array.isArray(c) ? `linear-gradient(100deg, ${c[0]} 50%, ${c[1]} 50%)` : `linear-gradient(${c}, ${c})`);
+bobine($("k-base-colori"), "k-base", "Forest Green");
+bobine($("k-testo-colori"), "k-lettere", "Cotton White");
 const modello = $("crea");
 const colore = (nome) => modello.querySelector(`[name="${nome}"]:checked`).value;
 const leggiModello = () => ({
@@ -75,9 +76,32 @@ const leggiModello = () => ({
   altezza: +$("k-altezza").value, base: +$("k-spessore").value, rilievo: +$("k-rilievo").value, foro: $("k-foro").checked,
 });
 function scriviMisure() {
+  $("k-base-nome").textContent = colore("k-base");
+  $("k-testo-nome").textContent = colore("k-lettere");
   for (const k of ["altezza", "spessore", "rilievo"]) $(`k-${k}-o`).textContent = `${$(`k-${k}`).value} mm`;
 }
 scriviMisure();
+
+// ---------- Bobine dei colori ----------
+// Disegno di una bobina con il filo del colore scelto; il bicolore alterna i due fili.
+function bobina(codice) {
+  const c = [].concat(codice), righe = Array.from({ length: 17 }, (_, i) =>
+    `<rect x="${26 + i * 4}" y="${i % 2 ? 13 : 12}" width="4.2" height="${i % 2 ? 74 : 76}" rx="1.8" fill="${c[i % c.length]}"/><rect x="${29 + i * 4}" y="14" width="0.9" height="72" fill="#000" opacity=".16"/>`).join("");
+  return `<svg viewBox="0 0 120 100" aria-hidden="true">${righe}<rect x="26" y="12" width="68" height="20" fill="#fff" opacity=".13"/><rect x="26" y="66" width="68" height="22" fill="#000" opacity=".13"/>
+    <rect x="13" y="3" width="13" height="94" rx="4" fill="#a98258"/><rect x="94" y="3" width="13" height="94" rx="4" fill="#a98258"/><rect x="22" y="3" width="4" height="94" fill="#8a6843"/><rect x="94" y="3" width="4" height="94" fill="#8a6843"/></svg>`;
+}
+for (const [nome, codice] of Object.entries(FILAMENTI)) {
+  const b = crea("button", { type: "button", innerHTML: bobina(codice) });
+  b.append(crea("span", { className: "notranslate", textContent: nome }));
+  if (Array.isArray(codice)) b.append(crea("small", { textContent: t("bicolore, nero e rosso") }));
+  b.addEventListener("click", () => {
+    modello.querySelector(`[name="k-base"][value="${nome}"]`).checked = true;
+    scriviMisure();
+    anteprima?.aggiorna(false);
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  $("bobine").append(crea("li", {}, b));
+}
 
 let anteprima = null, attesa = 0;
 import("./anteprima.js")
@@ -167,7 +191,7 @@ function adattaCampi() {
   $("r-quantita").hidden = !!libero;
   $("r-grammi").hidden = !l.alGrammo;
   $("r-ore").hidden = !l.orario;
-  $("r-materiale").hidden = !!libero;
+  $("r-materiale").hidden = !!libero || Object.keys(MATERIALI).length < 2;
   $("r-colori").hidden = !!(libero || l.monocolore);
   scelte($("q-colori"), "colori", l.coloriInclusi ? [["base", "1 o 2 colori"], ["multi", "3 o 4 colori"]] : [["base", "1 colore"], ["multi", "Da 2 a 4 colori"]]);
   $("r-extra").hidden = !!l.suRichiesta;

@@ -76,10 +76,11 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .scena.assente { display: grid; place-items: center; padding: 2rem; text-align: center; }
 .crea { margin-top: 1.75rem; max-width: 27rem; }
 .campo-nome input#k-testo { font-size: 1.75rem; font-weight: 800; padding: 0.55rem 0.8rem; border: 2px solid #fff; color: var(--nero); }
-.bobine { display: flex; align-items: center; margin-top: 1rem; }
-.bobine legend { float: left; width: 5rem; padding: 0; }
-.bobine div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.bobine label { position: relative; width: 2.1rem; height: 2.1rem; border-radius: 50%; cursor: pointer; background: radial-gradient(circle, var(--nero) 0 20%, #fff 21% 27%, var(--filo) 28%); border: 2px solid #fff; }
+.bobine { margin-top: 1rem; }
+.bobine legend { margin-bottom: 0.5rem; }
+.bobine legend span { font-weight: 400; margin-left: 0.35rem; }
+.bobine div { display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: 27rem; }
+.bobine label { position: relative; width: 2.1rem; height: 2.1rem; border-radius: 50%; cursor: pointer; background: radial-gradient(circle, var(--nero) 0 20%, #fff 21% 27%, transparent 28%), var(--filo); border: 2px solid #fff; }
 .bobine input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
 .bobine label:has(:checked) { box-shadow: 0 0 0 3px var(--nero), 0 0 0 6px var(--smeraldo); }
 .bobine label:has(:focus-visible) { outline: 3px solid var(--smeraldo-scuro); outline-offset: 7px; }
@@ -195,9 +196,6 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 }
 @media (max-width: 34rem) {
   .passi { grid-template-columns: 1fr; }
-  .bobine legend { width: 4.25rem; }
-  .bobine div { gap: 0.4rem; flex-wrap: nowrap; }
-  .bobine label { width: 1.75rem; height: 1.75rem; }
   .listino a { gap: 0.25rem 1rem; }
   .listino-prezzo { white-space: normal; }
   .listino b { display: inline-block; white-space: nowrap; }
@@ -252,3 +250,11 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
   .importo { grid-column: 2; }
   .aggiunto { left: 1rem; }
 }
+.sezione-colori { padding-top: 0; }
+.tavolozza { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.75rem 1.25rem; margin-block: 2rem 1.75rem; }
+.tavolozza button { display: block; width: 100%; padding: 0.5rem 0.25rem; background: none; border: 0; border-radius: 4px; text-align: center; font-weight: 600; cursor: pointer; }
+.tavolozza button:hover { background: var(--smeraldo-chiaro); }
+.tavolozza svg { display: block; width: min(100%, 8rem); margin: 0 auto 0.6rem; }
+.tavolozza small { display: block; font-weight: 400; color: var(--grigio); }
+@media (max-width: 60rem) { .tavolozza { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 34rem) { .tavolozza { grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; } .tavolozza button { font-size: 0.975rem; } }

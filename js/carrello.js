@@ -1,15 +1,17 @@
 // Contenuto del carrello, salvato nel browser del cliente.
-import { LAVORI } from "./dati.js";
+import { LAVORI, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
 import { t } from "./testi.js";
 import { $ } from "./comune.js";
 
 const CHIAVE = "lz-carrello";
 
+// Scarta gli articoli con un colore che non c'è più.
 export function leggi() {
   try {
     const v = JSON.parse(localStorage.getItem(CHIAVE) || "[]");
-    return Array.isArray(v) ? v.filter((x) => x && LAVORI[x.lavoro]?.subitoFinoA && x.quantita >= 1) : [];
+    return Array.isArray(v) ? v.filter((x) => x && LAVORI[x.lavoro]?.subitoFinoA && x.quantita >= 1
+      && (!x.disegno || (FILAMENTI[x.disegno.base] && FILAMENTI[x.disegno.lettere]))) : [];
   } catch { return []; }
 }
 // Restituisce false se il browser non permette di salvare.
@@ -41,6 +43,6 @@ export function conto(articoli, spedizione) {
 export function descrizione(a) {
   if (!a.disegno) return a.descrizione || "";
   const d = a.disegno;
-  return t(`Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, base {s} mm, rilievo {i} mm, ${d.foro ? "con" : "senza"} foro.`,
-    { t: d.testo, b: t(d.base).toLowerCase(), l: t(d.lettere).toLowerCase(), h: d.altezza, s: d.spessore, i: d.rilievo });
+  return t(`Portachiavi con la scritta "{t}", base {b}, lettere {l}, altezza {h} mm, base {s} mm, rilievo {i} mm, ${d.foro ? "con" : "senza"} foro.`,
+    { t: d.testo, b: d.base, l: d.lettere, h: d.altezza, s: d.spessore, i: d.rilievo });
 }

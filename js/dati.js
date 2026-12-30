@@ -64,8 +64,8 @@ export const LAVORI = {
   },
   file: {
     nome: "Stampa di un tuo file",
-    scrivi: "Materiale, colore e uso del pezzo. Incolla qui sotto il link al file STL o 3MF",
-    testo: "Mi mandi un file STL o 3MF e scegli materiale e colore. Minimo 5 CHF.",
+    scrivi: "Colore e uso del pezzo. Incolla qui sotto il link al file STL o 3MF",
+    testo: "Mi mandi un file STL o 3MF e scegli il colore. Minimo 5 CHF.",
     da: 0.12, unita: "al grammo",
     alGrammo: 0.12, minimo: 5, multicolore: 3,
   },
@@ -81,8 +81,9 @@ export const LAVORI = {
 
 export const MATERIALI = {
   PLA: ["PLA", 0],
-  PETG: ["PETG, più resistente", 0.1],
-  TPU: ["TPU, flessibile", 0.2],
+  // Se un giorno li avrai, togli le barre all'inizio della riga:
+  // PETG: ["PETG, più resistente", 0.1],
+  // TPU: ["TPU, flessibile", 0.2],
 };
 export const MULTICOLORE = 0.2;                       // +20% per più colori
 export const SCONTI_QUANTITA = [[5, 0.1], [10, 0.15]]; // non per i portachiavi
@@ -104,8 +105,19 @@ export const SPEDIZIONE = {
   mondo: { chf: 35, dazi: true },
 };
 
-// Colori di filamento mostrati nell'anteprima: tieni solo quelli che hai davvero.
+// Filamenti disponibili (Polymaker PolyTerra PLA, opaco). Togli la riga quando un colore finisce.
+// Due codici = filamento bicolore. Gold, Silver e Peanut hanno un codice stimato: correggilo se serve.
 export const FILAMENTI = {
-  Smeraldo: "#12b886", Bianco: "#ffffff", Nero: "#1d1d24", Rosso: "#e0282e",
-  Blu: "#2f4be0", Rosa: "#ff7fb0", Arancione: "#ff7a1a", Viola: "#7a45e0",
+  "Forest Green": "#60ad70",
+  "Cotton White": "#f4efeb",
+  "Charcoal Black": "#2f2e30",
+  "Fossil Grey": "#8a8c94",
+  "Silver": "#b9bcc1",
+  "Gold": "#c39a3b",
+  "Savannah Yellow": "#f3c432",
+  "Peanut": "#bd906b",
+  "Shadow Red": ["#2f2e30", "#ed2f2e"],
+  "Sakura Pink": "#eaadbd",
+  "Lavender Purple": "#9572bf",
+  "Sapphire Blue": "#0163a6",
 };

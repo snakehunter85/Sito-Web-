@@ -26,6 +26,7 @@
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Principale">
         <a href="#prezzi">Prezzi</a>
+        <a href="#colori">Colori</a>
         <a href="#preventivo">Ordina</a>
         <a href="#come-funziona">Come funziona</a>
         <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
@@ -47,8 +48,8 @@
           <label class="campo-nome">La tua scritta
             <input id="k-testo" type="text" maxlength="14" value="Giulia" autocomplete="off" spellcheck="false">
           </label>
-          <fieldset class="bobine"><legend>Base</legend><div id="k-base-colori"></div></fieldset>
-          <fieldset class="bobine"><legend>Lettere</legend><div id="k-testo-colori"></div></fieldset>
+          <fieldset class="bobine"><legend>Base <span class="notranslate" translate="no" id="k-base-nome"></span></legend><div id="k-base-colori"></div></fieldset>
+          <fieldset class="bobine"><legend>Lettere <span class="notranslate" translate="no" id="k-testo-nome"></span></legend><div id="k-testo-colori"></div></fieldset>
           <div class="azioni">
             <button class="btn btn-scuro" type="submit">Aggiungi al carrello, <span data-chf="4"></span></button>
             <span class="misure" id="k-misure" aria-live="polite"></span>
@@ -79,10 +80,19 @@
         </div>
         <ul class="listino" id="listino"></ul>
         <div class="note">
-          <p>Il PLA è incluso. PETG +10%, TPU flessibile +20%, stampa urgente entro 24 ore +30%.</p>
+          <p>Stampo tutto in PLA opaco PolyTerra. Stampa urgente entro 24 ore: +30%.</p>
           <p id="nota-spedizione"></p>
           <p id="nota-cambio" hidden></p>
         </div>
+      </div>
+    </section>
+
+    <section id="colori" class="sezione sezione-colori">
+      <div class="largo">
+        <h2>I colori che ho in laboratorio</h2>
+        <p class="sotto">Tutti PolyTerra di Polymaker, un PLA dalla finitura opaca. Tocca una bobina per provarla sul portachiavi.</p>
+        <ul class="tavolozza" id="bobine"></ul>
+        <p class="aiuto">I colori sullo schermo sono indicativi: dal vero possono cambiare leggermente.</p>
       </div>
     </section>
 
@@ -161,7 +171,7 @@
           </div>
           <dl>
             <div><dt>Misura massima</dt><dd>25,6 × 25,6 × 25,6 cm</dd></div>
-            <div><dt>Materiali</dt><dd>PLA, PETG, TPU, PVA</dd></div>
+            <div><dt>Materiali</dt><dd>PLA opaco PolyTerra</dd></div>
             <div><dt>Colori per pezzo</dt><dd>Fino a 4</dd></div>
           </dl>
         </div>
