@@ -3,6 +3,12 @@
 const FR = {
   // Testata e apertura
   "Vai al contenuto": "Aller au contenu", "Menu": "Menu", "Principale": "Principal", "Prezzi": "Tarifs", "Ordina": "Commander",
+  "Esempi": "Exemples", "Alcuni lavori che ho stampato": "Quelques pièces que j'ai imprimées",
+  "Pezzi usciti dalla mia stampante. Tocca una foto per chiedere qualcosa di simile.": "Des pièces sorties de mon imprimante. Touchez une photo pour demander quelque chose de semblable.",
+  "Statuina di un lupo": "Figurine de loup", "Stampata in un solo colore, bianco opaco": "Imprimée en une seule couleur, blanc mat",
+  "Portachiavi con nome e zampa": "Porte-clés avec prénom et patte", "Sagomato attorno alla scritta, in due colori": "Découpé autour du texte, en deux couleurs",
+  "Statuina di un lupo su una base di roccia, stampata in bianco": "Figurine de loup sur un socle rocheux, imprimée en blanc",
+  "Portachiavi rosso scuro con il nome Daniela in bianco e una zampa": "Porte-clés rouge foncé avec le prénom Daniela en blanc et une patte",
   "Come funziona": "Comment ça marche",
   "Layer Zero, stampa 3D su misura in Svizzera romanda": "Layer Zero, impression 3D sur mesure en Suisse romande",
   "Scrivi un nome,": "Écrivez un nom,", "te lo stampo in 3D": "je l'imprime en 3D",
@@ -135,6 +141,6 @@ export function traduciPagina() {
     if (chiave && chiave in FR) n.data = n.data.replace(n.data.trim(), () => FR[chiave]);
     else if (chiave && !/^[\d\s,×.cm]+$|^PLA|^Layer Zero$/.test(chiave)) console.warn("Manca il francese:", chiave);
   }
-  for (const a of ["aria-label", "placeholder", "title"]) document.querySelectorAll(`[${a}]`).forEach((e) => { if (e.getAttribute(a) in FR) e.setAttribute(a, FR[e.getAttribute(a)]); });
+  for (const a of ["aria-label", "placeholder", "title", "alt"]) document.querySelectorAll(`[${a}]`).forEach((e) => { if (e.getAttribute(a) in FR) e.setAttribute(a, FR[e.getAttribute(a)]); });
   document.querySelectorAll('a[href^="legale.html"], a[href^="condizioni.html"]').forEach((l) => { l.href = l.getAttribute("href").replace(".html", "-fr.html"); });
 }

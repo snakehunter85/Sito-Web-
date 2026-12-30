@@ -258,3 +258,10 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .tavolozza small { display: block; font-weight: 400; color: var(--grigio); }
 @media (max-width: 60rem) { .tavolozza { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 34rem) { .tavolozza { grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; } .tavolozza button { font-size: 0.975rem; } }
+.sezione-esempi { padding-top: 0; }
+.lavori { display: grid; grid-template-columns: 0.9fr 1.5fr; gap: 1.5rem; margin-top: 2rem; }
+.lavori a { display: block; text-decoration: none; }
+.lavori img { display: block; width: 100%; height: auto; margin-bottom: 0.9rem; border-radius: 4px; }
+.lavori p { color: var(--grigio); }
+.lavori a:hover h3 { text-decoration: underline; }
+@media (max-width: 40rem) { .lavori { grid-template-columns: 1fr; gap: 2rem; } }
