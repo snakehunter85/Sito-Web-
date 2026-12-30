@@ -1,7 +1,9 @@
 import { EMAIL, PAGAMENTI, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
+import { t, traduciPagina } from "./testi.js";
 import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro, cambioEuro, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
 
+traduciPagina();
 const $ = (id) => document.getElementById(id);
 const parametri = new URLSearchParams(location.search);
 
@@ -21,12 +23,12 @@ $("menu").addEventListener("click", (e) => { if (e.target.tagName === "A") mostr
 for (const [chiave, l] of Object.entries(LAVORI)) {
   if (l.suRichiesta) continue;
   const costo = crea("span", { className: "listino-prezzo" });
-  if (!l.unita) costo.append("da ");
+  if (!l.unita) costo.append(`${t("da")} `);
   const cifra = crea("b");
   cifra.dataset.chf = l.da;
   costo.append(cifra);
-  if (l.unita) costo.append(` ${l.unita}`);
-  const link = crea("a", { href: `?lavoro=${chiave}#preventivo` }, crea("strong", { textContent: l.nome }), crea("span", { textContent: l.testo }), costo);
+  if (l.unita) costo.append(` ${t(l.unita)}`);
+  const link = crea("a", { href: `?lavoro=${chiave}#preventivo` }, crea("strong", { textContent: t(l.nome) }), crea("span", { textContent: t(l.testo) }), costo);
   link.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey) return;
     e.preventDefault();
@@ -37,29 +39,33 @@ for (const [chiave, l] of Object.entries(LAVORI)) {
 }
 for (const c of elencoPaesi()) $("paese").add(new Option(nomePaese(c), c));
 $("paese").value = paeseAttuale();
+document.querySelector(".paese").hidden = elencoPaesi().length < 2;
 $("paese").addEventListener("change", (e) => scegliPaese(e.target.value));
 
 const vai = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
 function testoCambio() {
   const { valore, data } = cambioEuro();
-  return `Cambio ${data ? `del ${data}` : "indicativo"}: 1 CHF = ${valore} EUR.`;
+  return t(data ? "Cambio del {d}: 1 CHF = {v} EUR." : "Cambio indicativo: 1 CHF = {v} EUR.", { d: data, v: valore });
 }
 function scriviPrezzi() {
   document.querySelectorAll("[data-chf]").forEach((e) => { e.textContent = prezzo(+e.dataset.chf); });
   const s = spedizione();
-  $("nota-spedizione").textContent = `Spedizione, ${nomePaese()}: ${prezzo(s.chf)}${s.dazi ? ", eventuali dazi e IVA d'importazione esclusi" : ""}.`;
+  $("nota-spedizione").textContent = elencoPaesi().length === 1 && paeseAttuale() === "CH"
+    ? t("Per ora spedisco solo in Svizzera, a {p}. Per la consegna calcola almeno una settimana: dipende dalla Posta.", { p: prezzo(s.chf) })
+    : t("Spedizione, {n}: {p}. Per la consegna calcola almeno una settimana: dipende dalla posta.", { n: nomePaese(), p: prezzo(s.chf) })
+      + (s.dazi ? ` ${t("Eventuali dazi e IVA d'importazione sono esclusi.")}` : "");
   $("nota-cambio").hidden = valuta() === "CHF";
   $("nota-cambio").textContent = valuta() === "EUR"
-    ? `Puoi pagare in euro o in franchi svizzeri. ${testoCambio()}`
-    : "I prezzi in questa valuta sono indicativi. Puoi pagare in franchi svizzeri o in euro.";
+    ? `${t("Puoi pagare in euro o in franchi svizzeri.")} ${testoCambio()}`
+    : t("I prezzi in questa valuta sono indicativi. Puoi pagare in franchi svizzeri o in euro.");
 }
 
 // ---------- Portachiavi ----------
 function bobine(contenitore, nome, scelto) {
   for (const [colore, codice] of Object.entries(FILAMENTI)) {
     const r = crea("input", { type: "radio", name: nome, value: colore, checked: colore === scelto });
-    const l = crea("label", { title: colore }, r, crea("span", { className: "solo-lettore", textContent: colore }));
+    const l = crea("label", { title: t(colore) }, r, crea("span", { className: "solo-lettore", textContent: t(colore) }));
     l.style.setProperty("--filo", codice);
     contenitore.append(l);
   }
@@ -80,11 +86,11 @@ scriviMisure();
 
 let anteprima = null, attesa = 0;
 import("./anteprima.js")
-  .then((m) => m.creaAnteprima($("scena"), leggiModello, (t) => { $("k-misure").textContent = t; }))
+  .then((m) => m.creaAnteprima($("scena"), leggiModello, (m) => { $("k-misure").textContent = m; }))
   .then((a) => { anteprima = a; })
   .catch(() => {
     $("scena").classList.add("assente");
-    $("scena").textContent = "L'anteprima 3D non è disponibile su questo browser. Puoi ordinare lo stesso.";
+    $("scena").textContent = t("L'anteprima 3D non è disponibile su questo browser. Puoi ordinare lo stesso.");
     document.querySelector(".regola").hidden = true;
   });
 
@@ -107,7 +113,8 @@ modello.addEventListener("submit", async (e) => {
   impostaLavoro("portachiavi");
   const o = leggiModello();
   const d = modulo.elements.descrizione;
-  const nuovo = `Portachiavi con la scritta "${o.testo}", base ${colore("k-base").toLowerCase()}, lettere ${colore("k-lettere").toLowerCase()}, alte ${o.altezza} mm${o.foro ? ", con foro" : ", senza foro"}.`;
+  const nuovo = t(`Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, ${o.foro ? "con" : "senza"} foro.`,
+    { t: o.testo, b: t(colore("k-base")).toLowerCase(), l: t(colore("k-lettere")).toLowerCase(), h: o.altezza });
   if (!d.value.trim() || d.value === testoAutomatico) d.value = testoAutomatico = nuovo;
   else d.value = d.value.replace(testoAutomatico || "\u0000", "").trim() + `\n${testoAutomatico = nuovo}`;
   if (anteprima) {
@@ -127,21 +134,21 @@ function scelte(contenitore, nome, voci) {
   const prima = modulo.querySelector(`[name="${nome}"]:checked`)?.value;
   const attiva = voci.some(([v]) => v === prima) ? prima : voci[0][0];
   contenitore.replaceChildren(...voci.map(([v, testo]) =>
-    crea("label", {}, crea("input", { type: "radio", name: nome, value: v, checked: v === attiva }), crea("span", { textContent: testo }))));
+    crea("label", {}, crea("input", { type: "radio", name: nome, value: v, checked: v === attiva }), crea("span", { textContent: t(testo) }))));
 }
 scelte($("q-lavoro"), "lavoro", Object.entries(LAVORI).map(([k, l]) => [k, l.nome]));
 const lavoroScelto = () => modulo.querySelector('[name="lavoro"]:checked').value;
 scelte($("q-materiale"), "materiale", Object.entries(MATERIALI).map(([k, [n]]) => [k, n]));
 for (const [k, e] of Object.entries(EXTRA)) {
   const costo = crea("small");
-  const l = crea("label", { className: "spunta" }, crea("input", { type: "checkbox", name: "extra", value: k }), `${e.nome} `, costo);
+  const l = crea("label", { className: "spunta" }, crea("input", { type: "checkbox", name: "extra", value: k }), `${t(e.nome)} `, costo);
   if (e.alPezzo) costo.dataset.piu = e.alPezzo; else costo.textContent = `+${e.percentuale * 100}%`;
   $("q-extra").append(l);
 }
 
 function adattaCampi() {
   const chiave = lavoroScelto(), l = LAVORI[chiave];
-  modulo.elements.descrizione.placeholder = l.scrivi;
+  modulo.elements.descrizione.placeholder = t(l.scrivi);
   const libero = l.suRichiesta || l.orario;
   $("r-taglia").hidden = !l.taglie;
   if (l.taglie) scelte($("q-taglia"), "taglia", Object.entries(l.taglie).map(([k, [n]]) => [k, n]));
@@ -172,37 +179,40 @@ const segno = (v, f) => (v < 0 ? `−${f(-v)}` : f(v));
 function aggiorna() {
   const { righe, totale } = calcola(leggiScelta(), spedizione());
   const su = totale == null;
-  $("totale").textContent = su ? "Su richiesta" : prezzo(totale);
-  $("totale-chf").textContent = !su ? { CHF: `oppure ${euro(inEuro(totale))}`, EUR: `oppure ${chf(totale)}` }[valuta()] || `Pagherai ${chf(totale)} o ${euro(inEuro(totale))}` : "Descrivimi l'idea e ti rispondo con un prezzo.";
-  $("righe").replaceChildren(...righe.map(([t, v]) => crea("div", {}, crea("dt", { textContent: t }), crea("dd", { textContent: segno(v, prezzo) }))));
-  document.querySelectorAll("[data-piu]").forEach((e) => { e.textContent = `+${prezzo(+e.dataset.piu)} al pezzo`; });
+  $("totale").textContent = su ? t("Su richiesta") : prezzo(totale);
+  $("totale-chf").textContent = !su ? { CHF: t("oppure {p}", { p: euro(inEuro(totale)) }), EUR: t("oppure {p}", { p: chf(totale) }) }[valuta()]
+    || t("Pagherai {a} o {b}", { a: chf(totale), b: euro(inEuro(totale)) }) : t("Descrivimi l'idea e ti rispondo con un prezzo.");
+  $("righe").replaceChildren(...righe.map(([testo, v, valori]) => crea("div", {}, crea("dt", { textContent: t(testo, valori) }), crea("dd", { textContent: segno(v, prezzo) }))));
+  document.querySelectorAll("[data-piu]").forEach((e) => { e.textContent = t("+{p} al pezzo", { p: prezzo(+e.dataset.piu) }); });
 }
 modulo.addEventListener("input", (e) => { if (e.target.name === "lavoro") adattaCampi(); aggiorna(); });
 
 // ---------- Dati della richiesta ----------
 function riassunto(s, totale) {
   const l = LAVORI[s.lavoro], fisico = !l.orario && !l.suRichiesta;
-  return {
-    Lavoro: l.nome,
-    ...(l.taglie && { Dimensione: (l.taglie[s.taglia] || [])[0] }),
+  const f = new FormData(modulo);
+  const voci = {
+    Lavoro: t(l.nome),
+    ...(l.taglie && { Dimensione: t((l.taglie[s.taglia] || [])[0]) }),
     ...(fisico && { Quantità: s.quantita, Materiale: s.materiale }),
     ...(fisico && !l.monocolore && { Colori: modulo.querySelector('[name="colori"]:checked + span').textContent }),
     ...(l.alGrammo && { "Peso stimato": `${s.grammi} g` }),
     ...(l.orario && { "Ore di modellazione": s.ore }),
-    ...(s.extra.length && { Aggiunte: s.extra.map((x) => EXTRA[x].nome).join(", ") }),
-    "Stima totale": totale == null ? "Su richiesta" : `${chf(totale)}, pari a ${euro(inEuro(totale))} (${testoCambio().replace(/\.$/, "")})`,
-    "Paese di spedizione": nomePaese(),
+    ...(s.extra.length && { Aggiunte: s.extra.map((x) => t(EXTRA[x].nome)).join(", ") }),
+    "Stima totale": totale == null ? t("Su richiesta") : t("{a}, pari a {b} ({c})", { a: chf(totale), b: euro(inEuro(totale)), c: testoCambio().replace(/\.$/, "") }),
+    Indirizzo: `${f.get("via") || "-"}, ${f.get("npa") || ""} ${f.get("localita") || ""}, ${nomePaese()}`,
   };
+  return Object.fromEntries(Object.entries(voci).map(([k, v]) => [t(k), v]));
 }
 // Alternativa al modulo: apre il programma di posta del cliente con la richiesta già scritta.
 $("mio-indirizzo").textContent = EMAIL;
 $("scrivi-email").addEventListener("click", (e) => {
   const s = leggiScelta(), f = new FormData(modulo);
   const righe = Object.entries(riassunto(s, calcola(s, spedizione()).totale)).map(([k, v]) => `${k}: ${v}`);
-  const testo = ["Ciao, vorrei un preventivo.", "", ...righe, "", "Descrizione:", f.get("descrizione") || "", "",
-    ...(f.get("link_file") ? [`File 3D: ${f.get("link_file")}`] : []), "(Allega qui le foto o uno schizzo)", "",
+  const testo = [t("Ciao, vorrei un preventivo."), "", ...righe, "", `${t("Descrizione")}:`, f.get("descrizione") || "", "",
+    ...(f.get("link_file") ? [`${t("Link file 3D")}: ${f.get("link_file")}`] : []), t("(Allega qui le foto o uno schizzo)"), "",
     f.get("nome") || "", f.get("telefono") || ""].join("\r\n").trimEnd();
-  e.currentTarget.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Preventivo: ${LAVORI[s.lavoro].nome}`)}&body=${encodeURIComponent(testo)}`;
+  e.currentTarget.href = `mailto:${EMAIL}?subject=${encodeURIComponent(t("Preventivo: {l}", { l: t(LAVORI[s.lavoro].nome) }))}&body=${encodeURIComponent(testo)}`;
 });
 
 // ---------- Foto ----------
@@ -212,10 +222,10 @@ function togliFoto(quale) {
 }
 function mostraFoto() {
   $("q-anteprime").replaceChildren(...foto.map((f, i) => {
-    const via = crea("button", { type: "button", textContent: "Togli" });
-    via.setAttribute("aria-label", `Togli la foto ${i + 1}`);
+    const via = crea("button", { type: "button", textContent: t("Togli") });
+    via.setAttribute("aria-label", t("Togli la foto {n}", { n: i + 1 }));
     via.addEventListener("click", () => { togliFoto((x) => x === f); mostraFoto(); });
-    return crea("figure", {}, crea("img", { src: f.url, alt: `Foto ${i + 1}` }), via);
+    return crea("figure", {}, crea("img", { src: f.url, alt: t("Foto {n}", { n: i + 1 }) }), via);
   }));
   $("q-aggiungi").hidden = foto.length >= MAX_FOTO;
   if (foto.length) mostraErrore("");
@@ -241,14 +251,14 @@ async function aggiungiFoto(lista) {
     foto.push({ file: pronta, url: URL.createObjectURL(pronta) });
   }
   mostraFoto();
-  if (grande) mostraErrore("Una foto supera i 5 MB. Scegline una più leggera o salvala in JPG.");
+  if (grande) mostraErrore(t("Una foto supera i 5 MB. Scegline una più leggera o salvala in JPG."));
 }
 $("q-foto").addEventListener("change", async (e) => { const l = [...e.target.files]; e.target.value = ""; await aggiungiFoto(l); });
 $("r-foto").addEventListener("dragover", (e) => e.preventDefault());
 $("r-foto").addEventListener("drop", (e) => { e.preventDefault(); aggiungiFoto(e.dataTransfer.files); });
 
 // ---------- Invio ----------
-function mostraErrore(t) { $("errore").textContent = t; $("errore").hidden = !t; }
+function mostraErrore(testo) { $("errore").textContent = testo; $("errore").hidden = !testo; }
 function riferimento() {
   const d = new Date(), z = (n) => String(n).padStart(2, "0");
   return `LZ-${String(d.getFullYear()).slice(2)}${z(d.getMonth() + 1)}${z(d.getDate())}-${1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000)}`;
@@ -259,13 +269,14 @@ function indirizzo(voci, ancora) {
   u.hash = ancora;
   return u.href;
 }
+const CONFERMA = "Ciao, ho ricevuto la tua richiesta di preventivo {r}. La controllo e ti rispondo con il prezzo definitivo e i tempi. Il prezzo qui sotto è una stima: non è ancora un ordine e adesso non paghi nulla. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
 modulo.addEventListener("submit", (e) => {
   e.preventDefault();
   mostraErrore("");
   const errato = [...modulo.elements].find((c) => c.willValidate && !c.closest("[hidden]") && !c.checkValidity());
   if (errato) { errato.reportValidity(); return; }
   if (!foto.length) {
-    mostraErrore("Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo.");
+    mostraErrore(t("Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo."));
     $("r-foto").scrollIntoView({ block: "center" });
     return;
   }
@@ -274,33 +285,35 @@ modulo.addEventListener("submit", (e) => {
 
   const s = leggiScelta(), l = LAVORI[s.lavoro], rif = riferimento();
   const { righe, totale } = calcola(s, spedizione());
+  // Il cliente riceve una copia di questi dati con la conferma automatica: niente link di pagamento qui,
+  // si crea dopo la conferma con link-pagamento.html. La conferma richiede il controllo anti-robot di FormSubmit.
   const dati = {
-    _subject: `Preventivo ${rif}: ${l.nome}, ${f.get("nome")}`,
-    _template: "table", _captcha: "false", _replyto: f.get("email"),
-    _next: indirizzo({ inviato: rif }, "preventivo"),
-    Riferimento: rif, Nome: f.get("nome"), email: f.get("email"), Telefono: f.get("telefono") || "-",
-    ...riassunto(s, totale), Descrizione: f.get("descrizione"),
-    "Link file 3D": f.get("link_file") || "-",
-    Dettagli: righe.map(([t, v]) => `${t}: ${segno(v, chf)}`).join("\n") || "-",
-    "Link di pagamento da mandare al cliente (se il prezzo cambia correggi l'importo in CHF dopo paga=, gli euro si calcolano da soli)": indirizzo({ paga: totale ?? "", rif, ...(valuta() === "EUR" && { valuta: "EUR" }) }, "pagamento"),
+    _subject: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }),
+    _template: "table", _replyto: f.get("email"),
+    _autoresponse: t(CONFERMA, { r: rif }),
+    _next: indirizzo({ inviato: rif, lingua: window.LINGUA }, "preventivo"),
+    [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
+    ...riassunto(s, totale), [t("Descrizione")]: f.get("descrizione"),
+    [t("Link file 3D")]: f.get("link_file") || "-",
+    [t("Dettagli")]: righe.map(([testo, v, valori]) => `${t(testo, valori)}: ${segno(v, chf)}`).join("\n") || "-",
   };
   // FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente su questa pagina.
   const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL}`, enctype: "multipart/form-data", hidden: true });
   for (const [name, value] of Object.entries(dati)) invio.append(crea("input", { type: "hidden", name, value }));
   foto.forEach((x, i) => {
-    const t = new DataTransfer();
-    t.items.add(x.file);
+    const d = new DataTransfer();
+    d.items.add(x.file);
     const c = crea("input", { type: "file", name: `Foto_${i + 1}` });
-    c.files = t.files;
+    c.files = d.files;
     invio.append(c);
   });
   document.body.append(invio);
   $("invia").disabled = true;
-  $("invia").textContent = "Invio in corso…";
+  $("invia").textContent = t("Invio in corso…");
   invio.submit();
 });
 // Se il cliente torna indietro col browser, il pulsante deve funzionare di nuovo.
-window.addEventListener("pageshow", () => { $("invia").disabled = false; $("invia").textContent = "Invia la richiesta"; });
+window.addEventListener("pageshow", () => { $("invia").disabled = false; $("invia").textContent = t("Invia la richiesta"); });
 
 // ---------- Pagamento ----------
 const paga = $("paga");
@@ -314,16 +327,17 @@ function scriviPagamento() {
   const cifra = inEur ? inEuro(importo) : importo;
   const testo = inEur ? euro(cifra) : chf(cifra);
   const metodi = [
-    PAGAMENTI.revolut && ["carta, Apple Pay o Revolut", `https://revolut.me/${pulito(PAGAMENTI.revolut)}`],
-    PAGAMENTI.paypal && ["PayPal", `https://paypal.me/${pulito(PAGAMENTI.paypal)}${importo ? `/${cifra.toFixed(2)}${inEur ? "EUR" : "CHF"}` : ""}`],
+    PAGAMENTI.revolut && ["Paga con carta, Apple Pay o Revolut", `https://revolut.me/${pulito(PAGAMENTI.revolut)}`],
+    PAGAMENTI.paypal && ["Paga con PayPal", `https://paypal.me/${pulito(PAGAMENTI.paypal)}${importo ? `/${cifra.toFixed(2)}${inEur ? "EUR" : "CHF"}` : ""}`],
   ].filter(Boolean);
   $("da-pagare").hidden = !importo;
-  $("da-pagare").textContent = `Da pagare: ${testo}`;
+  $("da-pagare").textContent = t("Da pagare: {p}", { p: testo });
   $("paga-cambio").textContent = !inEur ? "" : cambioEuro().data ? testoCambio()
-    : `${testoCambio()} Il cambio di oggi non è disponibile: chiedimi conferma dell'importo prima di pagare.`;
-  $("paga-nota").textContent = `Nella pagina che si apre inserisci ${importo ? testo : "l'importo confermato"}, controlla che la valuta sia ${inEur ? "EUR" : "CHF"} e scrivi ${rif || "il numero del preventivo"} nella nota.`;
+    : `${testoCambio()} ${t("Il cambio di oggi non è disponibile: chiedimi conferma dell'importo prima di pagare.")}`;
+  $("paga-nota").textContent = t("Nella pagina che si apre inserisci {p}, controlla che la valuta sia {v} e scrivi {r} nella nota.",
+    { p: importo ? testo : t("l'importo confermato"), v: inEur ? "EUR" : "CHF", r: rif || t("il numero del preventivo") });
   $("paga-metodi").replaceChildren(...metodi.map(([nome, href]) =>
-    crea("a", { className: "btn btn-scuro", href, target: "_blank", rel: "noopener", textContent: `Paga con ${nome}` })));
+    crea("a", { className: "btn btn-scuro", href, target: "_blank", rel: "noopener", textContent: t(nome) })));
 }
 paga.addEventListener("input", scriviPagamento);
 
@@ -334,7 +348,8 @@ function scriviCosti() {
   const grammi = n("peso") * (1 + n("scarti") / 100);
   const cent = (v) => Math.round(v * 100) / 100;
   const filo = cent((grammi / 1000) * n("filamento")), corrente = cent((n("consumo") / 1000) * n("durata") * n("energia"));
-  $("costi-esito").textContent = `${chf(filo + corrente)} in tutto: ${chf(filo)} di filamento (${Math.round(grammi)} g) e ${chf(corrente)} di corrente.`;
+  $("costi-esito").textContent = t("{t} in tutto: {f} di filamento ({g} g) e {c} di corrente.",
+    { t: chf(filo + corrente), f: chf(filo), g: Math.round(grammi), c: chf(corrente) });
 }
 costi.addEventListener("input", scriviCosti);
 
@@ -348,7 +363,7 @@ scriviPagamento();
 scriviCosti();
 aggiornaCambi();
 if (parametri.get("inviato")) {
-  $("esito").textContent = `Richiesta inviata. Il tuo numero è ${pulito(parametri.get("inviato")).slice(0, 40)}: ti rispondo via email con il prezzo definitivo.`;
+  $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: pulito(parametri.get("inviato")).slice(0, 40) });
   $("esito").hidden = false;
   history.replaceState(null, "", location.pathname + "#preventivo");
 }

@@ -1,89 +1,63 @@
-// Traduzione del sito in oltre 100 lingue tramite Google Traduttore.
-// Lo script di Google viene caricato solo quando il visitatore sceglie una lingua diversa dall'italiano.
+// Lingua del sito. Italiano e francese sono scritti a mano (js/testi.js); le altre usano Google Traduttore,
+// caricato solo se il visitatore ne sceglie una. Questo file va eseguito prima di pagina.js.
 (function () {
-  const LINGUE = ("af sq am ar hy az eu be bn bs bg ca ceb zh-CN zh-TW co hr cs da nl en eo et fi fr fy gl ka de el " +
-    "gu ht ha haw iw hi hmn hu is ig id ga ja jw kn kk km rw ko ku ky lo la lv lt lb mk mg ms ml mt mi mr mn my " +
-    "ne no ny or ps fa pl pt pa ro ru sm gd sr st sn sd si sk sl so es su sw sv tl tg ta tt te th tr tk uk ur ug " +
-    "uz vi cy xh yi yo zu").split(" ");
-  const PRIMA = ["en", "es", "fr", "de", "pt"]; // lingue in cima alla lista
-  const BCP = { iw: "he", jw: "jv" };           // codici Google → codici standard
+  const ALTRE = ("en de es pt sq ar hy az eu be bn bs bg ca zh-CN zh-TW hr cs da nl et fi gl ka el gu iw hi hu is id ga ja kn kk km ko ku " +
+    "lo lv lt lb mk ms mt mr mn ne no fa pl pa ro ru gd sr sk sl so sw sv tl ta te th tr uk ur uz vi cy zu").split(" ");
+  const STANDARD = { iw: "he" };
+  const soloBase = document.currentScript.hasAttribute("data-solo-base");
+  const memoria = {
+    leggi(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    scrivi(k, v) { try { localStorage.setItem(k, v); } catch { /* memoria non disponibile */ } },
+  };
+  const url = new URL(location.href);
+  const browser = (navigator.language || "it").toLowerCase();
+  const google = soloBase ? null : (document.cookie.match(/(?:^|;\s*)googtrans=\/it\/([^;]+)/) || [])[1];
 
-  function nativeName(code) {
-    const std = BCP[code] || code;
+  // Ordine: link (?lingua=fr), scelta salvata, lingua del browser.
+  const chiesta = url.searchParams.get("lingua") || (google ? "it" : memoria.leggi("lz-lingua")) || browser.slice(0, 2);
+  window.LINGUA = chiesta === "fr" ? "fr" : "it";
+  document.documentElement.lang = window.LINGUA;
+
+  function nome(codice) {
+    const c = STANDARD[codice] || codice;
     try {
-      const n = new Intl.DisplayNames([std], { type: "language" }).of(std);
-      if (n && n !== std) return n.charAt(0).toLocaleUpperCase(std) + n.slice(1);
-    } catch {}
-    return code;
+      const n = new Intl.DisplayNames([c], { type: "language" }).of(c);
+      if (n && n !== c) return n.charAt(0).toLocaleUpperCase(c) + n.slice(1);
+    } catch { /* nome non disponibile */ }
+    return codice;
+  }
+  function cambia(codice) {
+    const base = codice === "it" || codice === "fr";
+    const via = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    document.cookie = via;
+    if (location.hostname.includes(".")) for (const d of ["", "."]) document.cookie = `${via}; domain=${d}${location.hostname}`;
+    if (!base) document.cookie = `googtrans=/it/${codice}; path=/`;
+    memoria.scrivi("lz-lingua", base ? codice : "it");
+    if (url.searchParams.has("lingua")) { url.searchParams.delete("lingua"); location.replace(url.href); } else location.reload();
   }
 
-  function current() {
-    const m = document.cookie.match(/(?:^|;\s*)googtrans=\/it\/([^;]+)/);
-    return m ? decodeURIComponent(m[1]) : "it";
-  }
+  const menu = document.getElementById("lang-select");
+  for (const c of ["it", "fr", ...(soloBase ? [] : ALTRE)]) menu.add(new Option(c === "it" ? "Italiano" : c === "fr" ? "Français" : nome(c), c));
+  menu.value = ALTRE.includes(google) && window.LINGUA === "it" ? google : window.LINGUA;
+  menu.addEventListener("change", () => cambia(menu.value));
+  if (soloBase || window.LINGUA === "fr") return;
 
-  function setLang(code) {
-    const host = location.hostname;
-    const kill = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
-    document.cookie = kill;
-    if (host.includes(".")) {
-      document.cookie = `${kill}; domain=${host}`;
-      document.cookie = `${kill}; domain=.${host}`;
-    }
-    if (code !== "it") document.cookie = `googtrans=/it/${code}; path=/`;
-    location.reload();
-  }
-
-  // Menu lingue
-  const sel = document.getElementById("lang-select");
-  const lang = current();
-  const rest = LINGUE.filter((c) => !PRIMA.includes(c))
-    .map((c) => [c, nativeName(c)])
-    .sort((a, b) => a[1].localeCompare(b[1]));
-  const opts = [["it", "Italiano"], ...PRIMA.map((c) => [c, nativeName(c)]), ...rest];
-  for (const [code, name] of opts) {
-    const o = document.createElement("option");
-    o.value = code;
-    o.textContent = name;
-    sel.appendChild(o);
-  }
-  sel.value = LINGUE.includes(lang) ? lang : "it";
-  sel.addEventListener("change", () => setLang(sel.value));
-
-  // Carica Google Traduttore solo se serve
-  if (lang !== "it") {
-    window.googleTranslateElementInit = function () {
-      new google.translate.TranslateElement({ pageLanguage: "it", autoDisplay: false }, "google_translate_element");
-    };
-    const s = document.createElement("script");
-    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    s.async = true;
-    document.head.appendChild(s);
+  if (google) {
+    window.googleTranslateElementInit = () => new google_.TranslateElement({ pageLanguage: "it", autoDisplay: false }, "google_translate_element");
+    Object.defineProperty(window, "google_", { get: () => window.google.translate });
+    document.head.append(Object.assign(document.createElement("script"), { src: "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit", async: true }));
     return;
   }
-
-  // Suggerimento per chi ha il browser in un'altra lingua
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-  };
-  const pref = (navigator.language || "it").toLowerCase();
-  let target = pref.split("-")[0];
-  if (target === "zh") target = pref.includes("tw") || pref.includes("hant") ? "zh-TW" : "zh-CN";
-  if (target === "he") target = "iw";
-  if (target === "nb" || target === "nn") target = "no";
-  if (target === "it" || !LINGUE.includes(target) || store.get("lz-lang-dismissed")) return;
-
-  const toast = document.getElementById("lang-toast");
-  toast.innerHTML = `<span>Translate this site into <strong></strong>?</span>
-    <button class="btn btn-scuro" type="button" data-act="yes"></button>
-    <button class="close" type="button" aria-label="Close" data-act="no">×</button>`;
-  toast.querySelector("strong").textContent = nativeName(target);
-  toast.querySelector('[data-act="yes"]').textContent = nativeName(target);
-  toast.hidden = false;
-  toast.addEventListener("click", (e) => {
-    const act = e.target.dataset.act;
-    if (act === "yes") setLang(target);
-    if (act === "no") { store.set("lz-lang-dismissed", "1"); toast.hidden = true; }
-  });
+  // Proposta a chi ha il browser in un'altra lingua.
+  let altra = browser.split("-")[0];
+  if (altra === "zh") altra = /tw|hant/.test(browser) ? "zh-TW" : "zh-CN";
+  if (altra === "he") altra = "iw";
+  if (altra === "nb" || altra === "nn") altra = "no";
+  if (!ALTRE.includes(altra) || memoria.leggi("lz-lingua")) return;
+  const avviso = document.getElementById("lang-toast");
+  const bottone = (testo, classe, fai) => { const b = Object.assign(document.createElement("button"), { type: "button", textContent: testo, className: classe }); b.addEventListener("click", fai); return b; };
+  const no = bottone("×", "close", () => { memoria.scrivi("lz-lingua", "it"); avviso.hidden = true; });
+  no.setAttribute("aria-label", "Close");
+  avviso.append(Object.assign(document.createElement("span"), { textContent: "Translate this site?" }), bottone(nome(altra), "btn btn-scuro", () => cambia(altra)), no);
+  avviso.hidden = false;
 })();

@@ -1,5 +1,5 @@
 // Paese, valuta e spedizione. Il paese si deduce dal fuso orario del browser, senza servizi esterni.
-import { SPEDIZIONE, EURO } from "./dati.js";
+import { SPEDIZIONE, PAESI_SPEDIZIONE, EURO } from "./dati.js";
 
 // codice paese: [valuta, zona di spedizione]
 const PAESI = {
@@ -51,7 +51,8 @@ export const memoria = {
 
 let cambi = { ...CAMBI_RISERVA };
 let dataCambi = "";
-let paese = rileva();
+const rilevato = rileva();
+let paese = PAESI_SPEDIZIONE.includes(rilevato) ? rilevato : PAESI_SPEDIZIONE[0];
 
 function rileva() {
   const salvato = memoria.leggi("lz-paese");
@@ -69,12 +70,11 @@ function rileva() {
 }
 
 let nomi = null;
-try { nomi = new Intl.DisplayNames(["it"], { type: "region" }); } catch { /* browser vecchio */ }
+try { nomi = new Intl.DisplayNames([window.LINGUA || "it"], { type: "region" }); } catch { /* browser vecchio */ }
 export const nomePaese = (c = paese) => (c === "XX" ? "Altro paese" : (nomi && nomi.of(c)) || c);
 export const valuta = () => PAESI[paese][0];
 export const spedizione = () => SPEDIZIONE[PAESI[paese][1]];
-export const elencoPaesi = () => ["CH", ...Object.keys(PAESI).filter((c) => c !== "CH" && c !== "XX")
-  .sort((a, b) => nomePaese(a).localeCompare(nomePaese(b), "it")), "XX"];
+export const elencoPaesi = () => PAESI_SPEDIZIONE;
 export const paeseAttuale = () => paese;
 
 function formatta(v, cur) {
@@ -101,7 +101,7 @@ export function prezzo(v) {
 
 const avvisa = () => window.dispatchEvent(new Event("cambiopaese"));
 export function scegliPaese(c) {
-  paese = PAESI[c] ? c : "XX";
+  paese = PAESI_SPEDIZIONE.includes(c) ? c : PAESI_SPEDIZIONE[0];
   memoria.scrivi("lz-paese", paese);
   avvisa();
 }

@@ -88,10 +88,13 @@ export const SCONTI_QUANTITA = [[5, 0.1], [10, 0.15]]; // non per i portachiavi
 export const EXTRA = {
   regalo: { nome: "Confezione regalo", alPezzo: 2 },
   led: { nome: "Base luminosa LED", alPezzo: 15, solo: ["litofania"] },
-  urgente: { nome: "Urgente, entro 24 ore", percentuale: 0.3 },
+  urgente: { nome: "Stampa urgente, entro 24 ore (consegna esclusa)", percentuale: 0.3 },
 };
 
-// Spedizione dalla Svizzera. "dazi": eventuali dazi e IVA a carico del cliente.
+// Paesi in cui spedisci. Per aggiungerne altri: ["CH", "LI", "IT", "FR"]. Con un solo paese il menu non appare.
+export const PAESI_SPEDIZIONE = ["CH"];
+
+// Costi di spedizione dalla Svizzera. "dazi": eventuali dazi e IVA a carico del cliente.
 export const SPEDIZIONE = {
   ch: { chf: 9 },
   eu: { chf: 22, dazi: true },

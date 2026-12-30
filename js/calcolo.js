@@ -6,7 +6,7 @@ const perc = (v) => `${Math.round(v * 100)}%`;
 
 /**
  * scelta: { lavoro, taglia, quantita, grammi, ore, materiale, multicolore, extra: [] }
- * Restituisce { righe: [[testo, importo]], totale } in CHF; totale è null se su richiesta.
+ * Restituisce { righe: [[testo, importo, valori]], totale } in CHF; totale è null se su richiesta.
  */
 export function calcola(scelta, spedizione) {
   const lavoro = LAVORI[scelta.lavoro];
@@ -21,7 +21,7 @@ export function calcola(scelta, spedizione) {
   if (lavoro.orario) {
     const ore = Math.max(1, scelta.ore || 1);
     somma = ore * lavoro.orario;
-    righe.push([`Modellazione, ${ore} h`, somma]);
+    righe.push(["Modellazione, {n} h", somma, { n: ore }]);
   } else {
     let pezzo;
     if (lavoro.alGrammo) {
@@ -39,13 +39,13 @@ export function calcola(scelta, spedizione) {
       pezzo = cent(pezzo);
     }
     somma = pezzo * quantita;
-    righe.push([quantita > 1 ? `${quantita} pezzi` : "1 pezzo", somma]);
+    righe.push([quantita > 1 ? "{n} pezzi" : "1 pezzo", somma, { n: quantita }]);
 
     if (lavoro.taglie) {
       let sconto = 0;
       for (const [min, s] of SCONTI_QUANTITA) if (quantita >= min) sconto = s;
       if (sconto) {
-        righe.push([`Sconto quantità ${perc(sconto)}`, -somma * sconto]);
+        righe.push(["Sconto quantità {n}", -somma * sconto, { n: perc(sconto) }]);
         somma -= somma * sconto;
       }
     }
@@ -59,7 +59,7 @@ export function calcola(scelta, spedizione) {
   }
   if ((scelta.extra || []).includes("urgente")) {
     const v = somma * EXTRA.urgente.percentuale;
-    righe.push([`Urgenza ${perc(EXTRA.urgente.percentuale)}`, v]);
+    righe.push(["Urgenza {n}", v, { n: perc(EXTRA.urgente.percentuale) }]);
     somma += v;
   }
 

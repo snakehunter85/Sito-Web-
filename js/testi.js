@@ -1,0 +1,128 @@
+// Traduzione francese. A sinistra il testo italiano, identico a quello del sito; a destra il francese.
+// Se cambi un testo italiano, cambialo anche qui: senza corrispondenza resta in italiano.
+const FR = {
+  // Testata e apertura
+  "Vai al contenuto": "Aller au contenu", "Menu": "Menu", "Principale": "Principal", "Prezzi": "Tarifs", "Preventivo": "Devis",
+  "Come funziona": "Comment ça marche", "Pagamento": "Paiement",
+  "Layer Zero, stampa 3D su misura in Svizzera romanda": "Layer Zero, impression 3D sur mesure en Suisse romande",
+  "Scrivi un nome,": "Écrivez un nom,", "te lo stampo in 3D": "je l'imprime en 3D",
+  "Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco in tutta la Svizzera.":
+    "Je suis en Suisse romande et j'imprime des porte-clés, des cadeaux, des plaquettes et des pièces sur mesure, aussi en plusieurs couleurs. J'envoie dans toute la Suisse.",
+  "Anteprima 3D del portachiavi": "Aperçu 3D du porte-clés", "Crea il tuo portachiavi": "Créez votre porte-clés",
+  "La tua scritta": "Votre texte", "Base": "Base", "Lettere": "Lettres", "Ordina questo, da": "Commander, dès",
+  "Cambia le misure o scarica il file": "Modifier les dimensions ou télécharger le fichier", "Cambia le misure": "Modifier les dimensions",
+  "Altezza lettere": "Hauteur des lettres", "Spessore base": "Épaisseur de la base", "Rilievo lettere": "Relief des lettres",
+  "Foro per l'anello": "Trou pour l'anneau", "Hai una stampante? Il file è gratis.": "Vous avez une imprimante ? Le fichier est gratuit.",
+  "Scarica STL": "Télécharger le STL", "Scarica in 2 file, per 2 colori": "Télécharger en 2 fichiers, pour 2 couleurs",
+  "L'anteprima 3D non è disponibile su questo browser. Puoi ordinare lo stesso.": "L'aperçu 3D n'est pas disponible sur ce navigateur. Vous pouvez commander quand même.",
+  Smeraldo: "Émeraude", Bianco: "Blanc", Nero: "Noir", Rosso: "Rouge", Blu: "Bleu", Rosa: "Rose", Arancione: "Orange", Viola: "Violet",
+
+  // Listino
+  "Cosa stampo e quanto costa": "Ce que j'imprime et à quel prix", "Tocca un lavoro per chiedere il preventivo.": "Choisissez un travail pour demander un devis.",
+  "Spedizione in": "Livraison en", "da": "dès", "al pezzo": "la pièce", "al grammo": "le gramme", "all'ora": "l'heure",
+  "Portachiavi personalizzato": "Porte-clés personnalisé", "Nome o scritta in rilievo, due colori inclusi. Da 10 pezzi il prezzo scende.": "Nom ou texte en relief, deux couleurs incluses. Prix réduit dès 10 pièces.",
+  "Targhetta o insegna": "Plaquette ou enseigne", "Targhe per porte, nomi da scrivania, insegne con il tuo logo.": "Plaques de porte, noms pour le bureau, enseignes avec votre logo.",
+  "Regalo o oggetto decorativo": "Cadeau ou objet décoratif", "Vasi, lampade, statuine e gadget, scelti insieme o su tua idea.": "Vases, lampes, figurines et gadgets, choisis ensemble ou selon votre idée.",
+  "Litofania da foto": "Lithophanie à partir d'une photo", "Una tua foto stampata in rilievo, che appare quando la metti in controluce.": "Votre photo imprimée en relief, qui apparaît à contre-jour.",
+  "Ricambio o pezzo tecnico": "Pièce de rechange ou technique", "Manopole, clip, staffe e supporti rotti o introvabili.": "Boutons, clips, équerres et supports cassés ou introuvables.",
+  "Contenitori e divisori": "Boîtes et séparateurs", "Divisori per cassetti, portaoggetti e porta-attrezzi sulle tue misure.": "Séparateurs de tiroirs, vide-poches et porte-outils à vos mesures.",
+  "Stampa di un tuo file": "Impression de votre fichier", "Mi mandi un file STL o 3MF e scegli materiale e colore. Minimo 5 CHF.": "Vous m'envoyez un fichier STL ou 3MF et choisissez matériau et couleur. Minimum 5 CHF.",
+  "Modellazione 3D": "Modélisation 3D", "Disegno il pezzo partendo da un'idea, uno schizzo o le misure. File STL incluso.": "Je dessine la pièce à partir d'une idée, d'un croquis ou des mesures. Fichier STL inclus.",
+  "Altro": "Autre",
+  "Il PLA è incluso. PETG +10%, TPU flessibile +20%, stampa urgente entro 24 ore +30%.": "Le PLA est inclus. PETG +10%, TPU flexible +20%, impression urgente sous 24 heures +30%.",
+  "Per ora spedisco solo in Svizzera, a {p}. Per la consegna calcola almeno una settimana: dipende dalla Posta.": "Pour le moment, j'envoie uniquement en Suisse, pour {p}. Comptez au moins une semaine pour la livraison : elle dépend de la Poste.",
+  "Spedizione, {n}: {p}. Per la consegna calcola almeno una settimana: dipende dalla posta.": "Livraison, {n} : {p}. Comptez au moins une semaine : cela dépend de la poste.",
+  "Eventuali dazi e IVA d'importazione sono esclusi.": "Droits de douane et TVA à l'importation éventuels non compris.",
+  "Puoi pagare in euro o in franchi svizzeri.": "Vous pouvez payer en euros ou en francs suisses.",
+  "I prezzi in questa valuta sono indicativi. Puoi pagare in franchi svizzeri o in euro.": "Les prix dans cette monnaie sont indicatifs. Vous pouvez payer en francs suisses ou en euros.",
+  "Cambio del {d}: 1 CHF = {v} EUR.": "Cours du {d} : 1 CHF = {v} EUR.", "Cambio indicativo: 1 CHF = {v} EUR.": "Cours indicatif : 1 CHF = {v} EUR.",
+
+  // Preventivo
+  "Chiedi un preventivo via email": "Demandez un devis par e-mail",
+  "Scegli il lavoro e vedi subito una stima. La richiesta arriva alla mia email e ti rispondo con il prezzo definitivo: adesso non paghi nulla.":
+    "Choisissez le travail et voyez tout de suite une estimation. La demande arrive dans ma boîte e-mail et je vous réponds avec le prix définitif : vous ne payez rien maintenant.",
+  "Che lavoro ti serve?": "De quel travail avez-vous besoin ?", "Dimensione": "Dimensions", "Quantità": "Quantité", "Peso stimato in grammi": "Poids estimé en grammes",
+  "Ore di modellazione": "Heures de modélisation", "Materiale": "Matériau", "Colori": "Couleurs", "Aggiunte": "Options",
+  "Fino a 10 cm": "Jusqu'à 10 cm", "Fino a 20 cm": "Jusqu'à 20 cm", "Fino a 25 cm": "Jusqu'à 25 cm", "Fino a 8 cm": "Jusqu'à 8 cm", "Fino a 15 cm": "Jusqu'à 15 cm",
+  "10 × 10 cm": "10 × 10 cm", "15 × 20 cm": "15 × 20 cm", "Semplice": "Simple", "Medio": "Moyenne", "Complesso": "Complexe",
+  "Un contenitore": "Une boîte", "Set piccolo": "Petit set", "Set completo": "Set complet", "PLA": "PLA", "PETG, più resistente": "PETG, plus résistant", "TPU, flessibile": "TPU, flexible",
+  "1 colore": "1 couleur", "1 o 2 colori": "1 ou 2 couleurs", "3 o 4 colori": "3 ou 4 couleurs", "Da 2 a 4 colori": "De 2 à 4 couleurs",
+  "Confezione regalo": "Emballage cadeau", "Base luminosa LED": "Socle lumineux LED", "Stampa urgente, entro 24 ore (consegna esclusa)": "Impression urgente, sous 24 heures (hors livraison)",
+  "+{p} al pezzo": "+{p} la pièce",
+  "Descrivi la tua idea": "Décrivez votre idée", "Foto o disegno": "Photo ou dessin",
+  "Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.": "Il faut au moins une image : l'objet à reproduire, la pièce cassée, le logo ou un croquis. Maximum 3.",
+  "Aggiungi una foto": "Ajouter une photo", "Togli": "Retirer", "Togli la foto {n}": "Retirer la photo {n}", "Foto {n}": "Photo {n}",
+  "Link a un file 3D, se ce l'hai": "Lien vers un fichier 3D, si vous en avez un", "Nome e cognome": "Prénom et nom", "Email": "E-mail", "Telefono, facoltativo": "Téléphone, facultatif",
+  "Indirizzo di spedizione in Svizzera": "Adresse de livraison en Suisse", "Via e numero": "Rue et numéro", "NPA": "NPA", "Località": "Localité", "Quattro cifre, per esempio 1957": "Quatre chiffres, par exemple 1957",
+  "Stima": "Estimation", "Su richiesta": "Sur demande", "oppure {p}": "ou {p}", "Pagherai {a} o {b}": "Vous paierez {a} ou {b}", "Descrivimi l'idea e ti rispondo con un prezzo.": "Décrivez-moi votre idée et je vous réponds avec un prix.",
+  "1 pezzo": "1 pièce", "{n} pezzi": "{n} pièces", "Sconto quantità {n}": "Rabais de quantité {n}", "Modellazione, {n} h": "Modélisation, {n} h", "Urgenza {n}": "Urgence {n}", "Spedizione": "Livraison",
+  "Invia la richiesta": "Envoyer la demande", "Invio in corso…": "Envoi en cours…",
+  "Preferisci la tua posta?": "Vous préférez votre messagerie ?", "Scrivimi un'email già compilata": "Écrivez-moi un e-mail déjà rempli", "a": "à",
+  "Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'": "En envoyant, vous acceptez que j'utilise vos données pour vous répondre, comme expliqué dans la ", "informativa privacy": "déclaration de confidentialité",
+  "Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo.": "Il manque une photo ou un dessin. Ajoutez-en au moins un et envoyez à nouveau.",
+  "Una foto supera i 5 MB. Scegline una più leggera o salvala in JPG.": "Une photo dépasse 5 Mo. Choisissez-en une plus légère ou enregistrez-la en JPG.",
+  "Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.":
+    "Demande envoyée. Votre numéro est {n} : vous recevez une confirmation automatique, puis je vous réponds avec le prix définitif. Si vous ne la trouvez pas, regardez dans les courriers indésirables.",
+  'Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, con foro.': 'Porte-clés avec le texte "{t}", base couleur {b}, lettres couleur {l}, hauteur {h} mm, avec trou.',
+  'Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, senza foro.': 'Porte-clés avec le texte "{t}", base couleur {b}, lettres couleur {l}, hauteur {h} mm, sans trou.',
+  'Scritta, colori e quantità. Per esempio: 20 portachiavi "Festa 2027", base verde, lettere bianche': 'Texte, couleurs et quantité. Par exemple : 20 porte-clés "Fête 2027", base verte, lettres blanches',
+  'Testo, misure, colori e dove andrà messa. Per esempio: targhetta per la porta "Famiglia Rossi", 15 cm, blu e bianca': 'Texte, dimensions, couleurs et emplacement. Par exemple : plaquette de porte "Famille Favre", 15 cm, bleue et blanche',
+  "Che oggetto vuoi, per chi è, colori e misure. Per esempio: vaso alto 15 cm, rosa": "Quel objet, pour qui, couleurs et dimensions. Par exemple : vase de 15 cm de haut, rose",
+  "Formato e se la vuoi illuminata. Aggiungi qui sotto la foto da stampare": "Format, et si vous la voulez éclairée. Ajoutez ci-dessous la photo à imprimer",
+  "A cosa serve il pezzo, le misure in mm e se deve reggere calore o peso. Aggiungi una foto del pezzo rotto": "À quoi sert la pièce, ses mesures en mm et si elle doit supporter chaleur ou poids. Ajoutez une photo de la pièce cassée",
+  "Misure interne del cassetto o dello spazio, in mm, e cosa ci metterai": "Mesures intérieures du tiroir ou de l'espace, en mm, et ce que vous y mettrez",
+  "Materiale, colore e uso del pezzo. Incolla qui sotto il link al file STL o 3MF": "Matériau, couleur et usage de la pièce. Collez ci-dessous le lien vers le fichier STL ou 3MF",
+  "Cosa devo disegnare, con le misure principali. Aggiungi uno schizzo o una foto": "Ce que je dois dessiner, avec les mesures principales. Ajoutez un croquis ou une photo",
+  "Raccontami cosa ti serve, con misure e colori se li conosci": "Expliquez-moi ce qu'il vous faut, avec mesures et couleurs si vous les connaissez",
+
+  // Email
+  "Preventivo {r}: {l}, {n}": "Devis {r} : {l}, {n}", "Preventivo: {l}": "Devis : {l}", "Riferimento": "Référence", "Nome": "Nom", "Telefono": "Téléphone", "Indirizzo": "Adresse", "Lavoro": "Travail",
+  "Peso stimato": "Poids estimé", "Stima totale": "Estimation totale", "{a}, pari a {b} ({c})": "{a}, soit {b} ({c})", "Descrizione": "Description", "Link file 3D": "Lien fichier 3D", "Dettagli": "Détails",
+  "Ciao, vorrei un preventivo.": "Bonjour, je souhaite un devis.", "(Allega qui le foto o uno schizzo)": "(Joignez ici les photos ou un croquis)",
+  "Ciao, ho ricevuto la tua richiesta di preventivo {r}. La controllo e ti rispondo con il prezzo definitivo e i tempi. Il prezzo qui sotto è una stima: non è ancora un ordine e adesso non paghi nulla. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero":
+    "Bonjour, j'ai bien reçu votre demande de devis {r}. Je l'examine et je vous réponds avec le prix définitif et les délais. Le prix ci-dessous est une estimation : ce n'est pas encore une commande et vous ne payez rien maintenant. Pour la livraison en Suisse, comptez au moins une semaine. À bientôt, Andrea Mattia, Layer Zero",
+
+  // Come funziona
+  "Mi mandi la richiesta": "Vous m'envoyez la demande", "Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.": "Avec le formulaire ci-dessus, une description et au moins une photo ou un croquis.",
+  "Ti confermo prezzo e tempi": "Je confirme prix et délais", "Ricevi un'email con il preventivo definitivo e il link per pagare.": "Vous recevez un e-mail avec le devis définitif et le lien de paiement.",
+  "Paghi online": "Vous payez en ligne", "In franchi svizzeri o in euro, con carta, Apple Pay o Revolut.": "En francs suisses ou en euros, par carte, Apple Pay ou Revolut.",
+  "Stampo e spedisco": "J'imprime et j'envoie", "Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.": "Votre objet part par la Poste depuis la Suisse romande. Comptez au moins une semaine pour la livraison.",
+  "La stampante": "L'imprimante", "Lavoro con una Bambu Lab A1 Combo, che cambia filamento da sola e stampa fino a 4 colori nello stesso pezzo.": "Je travaille avec une Bambu Lab A1 Combo, qui change de filament toute seule et imprime jusqu'à 4 couleurs dans la même pièce.",
+  "Misura massima": "Taille maximale", "Materiali": "Matériaux", "Colori per pezzo": "Couleurs par pièce", "Fino a 4": "Jusqu'à 4",
+  "Hai una stampante? Calcola quanto ti costa una stampa": "Vous avez une imprimante ? Calculez le coût d'une impression",
+  "Peso del pezzo (g)": "Poids de la pièce (g)", "Filamento (CHF/kg)": "Filament (CHF/kg)", "Durata (ore)": "Durée (heures)", "Consumo (W)": "Consommation (W)", "Energia (CHF/kWh)": "Énergie (CHF/kWh)", "Scarti (%)": "Pertes (%)",
+  "{t} in tutto: {f} di filamento ({g} g) e {c} di corrente.": "{t} au total : {f} de filament ({g} g) et {c} d'électricité.",
+
+  // Pagamento e piede
+  "Paga un preventivo confermato": "Payer un devis confirmé",
+  "Usa questa parte solo dopo aver ricevuto la mia email con il prezzo definitivo. Si apre la pagina sicura del servizio di pagamento: i dati della carta non passano da questo sito.":
+    "Utilisez cette partie seulement après avoir reçu mon e-mail avec le prix définitif. La page sécurisée du service de paiement s'ouvre : les données de la carte ne passent pas par ce site.",
+  "Importo confermato, in CHF": "Montant confirmé, en CHF", "Numero del preventivo": "Numéro du devis", "In che valuta vuoi pagare?": "Dans quelle monnaie voulez-vous payer ?", "Franchi svizzeri": "Francs suisses", "Euro": "Euros",
+  "Da pagare: {p}": "À payer : {p}", "Il cambio di oggi non è disponibile: chiedimi conferma dell'importo prima di pagare.": "Le cours du jour n'est pas disponible : demandez-moi de confirmer le montant avant de payer.",
+  "Nella pagina che si apre inserisci {p}, controlla che la valuta sia {v} e scrivi {r} nella nota.": "Sur la page qui s'ouvre, saisissez {p}, vérifiez que la monnaie est {v} et écrivez {r} dans la note.",
+  "l'importo confermato": "le montant confirmé", "il numero del preventivo": "le numéro du devis", "Paga con carta, Apple Pay o Revolut": "Payer par carte, Apple Pay ou Revolut", "Paga con PayPal": "Payer avec PayPal",
+  "Layer Zero, stampa 3D in Svizzera romanda": "Layer Zero, impression 3D en Suisse romande", "Note legali": "Mentions légales", "Privacy": "Confidentialité",
+};
+
+export const francese = window.LINGUA === "fr";
+
+export function t(testo, valori) {
+  const s = francese && testo in FR ? FR[testo] : testo;
+  return valori ? s.replace(/\{(\w+)\}/g, (m, k) => (k in valori ? valori[k] : m)) : s;
+}
+
+// Traduce i testi scritti in index.html.
+export function traduciPagina() {
+  if (!francese) return;
+  document.title = t(document.title);
+  const giro = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (giro.nextNode()) {
+    const n = giro.currentNode;
+    if (/^(SCRIPT|STYLE|OPTION)$/.test(n.parentNode.nodeName) || n.parentNode.closest(".notranslate")) continue;
+    const chiave = n.data.trim().replace(/\s+/g, " ");
+    if (chiave && chiave in FR) n.data = n.data.replace(n.data.trim(), () => FR[chiave].trimEnd());
+    else if (chiave && !/^[\d\s,×.cm]+$|^PLA|^Layer Zero$/.test(chiave)) console.warn("Manca il francese:", chiave);
+  }
+  for (const a of ["aria-label", "placeholder", "title"]) document.querySelectorAll(`[${a}]`).forEach((e) => { if (e.getAttribute(a) in FR) e.setAttribute(a, FR[e.getAttribute(a)]); });
+  document.querySelectorAll('a[href^="legale.html"]').forEach((l) => { l.href = l.getAttribute("href").replace("legale", "legale-fr"); });
+}

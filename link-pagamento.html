@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Crea il link di pagamento, Layer Zero</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="testata"><div class="largo testata-riga">
+    <a class="marchio" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+  </div></header>
+  <!-- Pagina per te, non collegata dal sito. Prepara la risposta al cliente dopo che hai deciso il prezzo. -->
+  <main class="largo"><form class="modulo-campi strumento" onsubmit="return false">
+    <h1>Crea il link di pagamento</h1>
+    <p>Scrivi il prezzo definitivo e il numero del preventivo, poi copia la risposta e mandala al cliente.</p>
+    <div class="coppia">
+      <label>Prezzo definitivo, in CHF<input id="importo" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Numero del preventivo<input id="rif" placeholder="LZ-261230-4821" maxlength="40"></label>
+    </div>
+    <div class="coppia">
+      <label>Lingua del cliente<select id="lingua"><option value="fr">Francese</option><option value="it">Italiano</option></select></label>
+      <label>Valuta proposta<select id="valuta"><option>CHF</option><option>EUR</option></select></label>
+    </div>
+    <label>Risposta da mandare<textarea id="risposta" rows="11" readonly></textarea></label>
+    <div class="azioni"><button class="btn btn-scuro" type="button" id="copia">Copia la risposta</button><span id="fatto" role="status"></span></div>
+  </form></main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const MODELLI = {
+      it: (p, r, l) => `Ciao,\n\nil prezzo definitivo per il preventivo ${r} è ${p}, spedizione in Svizzera compresa.\n\nSe va bene, puoi pagare qui:\n${l}\n\nDopo il pagamento stampo il tuo oggetto e lo spedisco con la Posta. Per la consegna calcola almeno una settimana.\n\nA presto,\nAndrea Mattia, Layer Zero`,
+      fr: (p, r, l) => `Bonjour,\n\nLe prix définitif pour le devis ${r} est de ${p}, livraison en Suisse comprise.\n\nSi cela vous convient, vous pouvez payer ici :\n${l}\n\nAprès le paiement, j'imprime votre objet et je l'envoie par la Poste. Comptez au moins une semaine pour la livraison.\n\nÀ bientôt,\nAndrea Mattia, Layer Zero`,
+    };
+    function scrivi() {
+      const importo = Math.max(0, parseFloat($("importo").value) || 0), rif = $("rif").value.trim().replace(/[^\w.-]/g, "");
+      $("fatto").textContent = "";
+      $("copia").disabled = !importo || !rif;
+      if (!importo || !rif) { $("risposta").value = ""; return; }
+      const u = new URL("./", location.href);
+      u.search = new URLSearchParams({ paga: importo, rif, valuta: $("valuta").value, lingua: $("lingua").value });
+      u.hash = "pagamento";
+      $("risposta").value = MODELLI[$("lingua").value](`${Number.isInteger(importo) ? importo : importo.toFixed(2)} CHF`, rif, u.href);
+    }
+    document.querySelector("form").addEventListener("input", scrivi);
+    $("copia").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("risposta").value); $("fatto").textContent = "Copiata"; }
+      catch { $("risposta").select(); $("fatto").textContent = "Testo selezionato: premi Ctrl+C o Cmd+C"; }
+    });
+    scrivi();
+  </script>
+</body>
+</html>

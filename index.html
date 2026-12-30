@@ -38,7 +38,7 @@
       <div class="largo apertura-griglia">
         <div class="apertura-testo">
           <h1 id="titolo"><span>Scrivi un nome,</span> <span>te lo stampo in 3D</span></h1>
-          <p class="intro">Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco ovunque.</p>
+          <p class="intro">Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco in tutta la Svizzera.</p>
         </div>
 
         <div class="scena" id="scena" role="img" aria-label="Anteprima 3D del portachiavi"></div>
@@ -116,10 +116,15 @@
             </div>
             <label>Link a un file 3D, se ce l'hai<input name="link_file" type="url" placeholder="https://"></label>
             <div class="coppia">
-              <label>Nome<input name="nome" autocomplete="name" required></label>
+              <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
               <label>Email<input name="email" type="email" autocomplete="email" required></label>
             </div>
             <label>Telefono, facoltativo<input name="telefono" type="tel" autocomplete="tel"></label>
+            <fieldset class="indirizzo"><legend>Indirizzo di spedizione in Svizzera</legend>
+              <label class="via">Via e numero<input name="via" autocomplete="street-address" required></label>
+              <label>NPA<input name="npa" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" title="Quattro cifre, per esempio 1957" required></label>
+              <label>Località<input name="localita" autocomplete="address-level2" required></label>
+            </fieldset>
             <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
 
@@ -144,7 +149,7 @@
           <li><h3>Mi mandi la richiesta</h3><p>Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.</p></li>
           <li><h3>Ti confermo prezzo e tempi</h3><p>Ricevi un'email con il preventivo definitivo e il link per pagare.</p></li>
           <li><h3>Paghi online</h3><p>In franchi svizzeri o in euro, con carta, Apple Pay o Revolut.</p></li>
-          <li><h3>Stampo e spedisco</h3><p>Il tuo oggetto parte dalla Svizzera romanda e arriva a casa tua.</p></li>
+          <li><h3>Stampo e spedisco</h3><p>Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.</p></li>
         </ol>
         <div class="macchina">
           <div>
