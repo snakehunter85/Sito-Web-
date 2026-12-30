@@ -217,3 +217,4 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .apertura input[type="range"], .apertura input[type="checkbox"] { accent-color: var(--smeraldo); }
 .apertura :focus-visible, .testata :focus-visible, .conto :focus-visible { outline-color: var(--smeraldo); }
 .apertura .bobine label:has(:focus-visible) { outline-color: #fff; }
+.conto-email a { display: inline-block; padding-block: 0.35rem; }

@@ -332,7 +332,8 @@ const costi = $("costi");
 function scriviCosti() {
   const n = (k) => Math.max(0, +costi.elements[k].value || 0);
   const grammi = n("peso") * (1 + n("scarti") / 100);
-  const filo = (grammi / 1000) * n("filamento"), corrente = (n("consumo") / 1000) * n("durata") * n("energia");
+  const cent = (v) => Math.round(v * 100) / 100;
+  const filo = cent((grammi / 1000) * n("filamento")), corrente = cent((n("consumo") / 1000) * n("durata") * n("energia"));
   $("costi-esito").textContent = `${chf(filo + corrente)} in tutto: ${chf(filo)} di filamento (${Math.round(grammi)} g) e ${chf(corrente)} di corrente.`;
 }
 costi.addEventListener("input", scriviCosti);
