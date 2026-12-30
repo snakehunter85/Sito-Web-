@@ -1,5 +1,5 @@
 // Funzioni usate sia dalla pagina principale sia dal carrello.
-import { EMAIL, STRIPE } from "./dati.js";
+import { EMAIL, EMAIL_MODULO, STRIPE } from "./dati.js";
 
 export const $ = (id) => document.getElementById(id);
 
@@ -47,7 +47,8 @@ export async function riduci(file, lato = 1600) {
 }
 // FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente all'indirizzo "_next".
 export function spedisci(dati, file) {
-  const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL}`, enctype: "multipart/form-data", hidden: true });
+  const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL_MODULO}`, enctype: "multipart/form-data", hidden: true });
+  if (EMAIL !== EMAIL_MODULO) dati = { ...dati, _cc: EMAIL };
   for (const [name, value] of Object.entries(dati)) invio.append(crea("input", { type: "hidden", name, value }));
   file.forEach((f, i) => {
     const d = new DataTransfer();

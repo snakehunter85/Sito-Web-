@@ -3,7 +3,9 @@
 // Prezzi in franchi svizzeri (CHF).
 // ============================================================
 
-export const EMAIL = "mattia_a@hotmail.com"; // dove arrivano le richieste di preventivo
+export const EMAIL = "layerzero.3d@hotmail.com"; // indirizzo mostrato ai clienti; riceve una copia di ogni richiesta
+// Casella già attivata su FormSubmit: riceve ordini e richieste. Se la cambi, il primo invio va confermato con il link che arriva a quella nuova.
+export const EMAIL_MODULO = "mattia_a@hotmail.com";
 
 // Link Stripe di base, del tipo "I clienti scelgono quanto pagare", uno per valuta.
 // Sono indirizzi pubblici. NON mettere mai qui le chiavi di Stripe (sk_…, rk_…).
