@@ -115,7 +115,6 @@ modello.addEventListener("submit", async (e) => {
 
 // ---------- Preventivo ----------
 const modulo = $("modulo");
-for (const [k, l] of Object.entries(LAVORI)) $("q-lavoro").add(new Option(l.nome, k));
 
 function scelte(contenitore, nome, voci) {
   const prima = modulo.querySelector(`[name="${nome}"]:checked`)?.value;
@@ -123,6 +122,8 @@ function scelte(contenitore, nome, voci) {
   contenitore.replaceChildren(...voci.map(([v, testo]) =>
     crea("label", {}, crea("input", { type: "radio", name: nome, value: v, checked: v === attiva }), crea("span", { textContent: testo }))));
 }
+scelte($("q-lavoro"), "lavoro", Object.entries(LAVORI).map(([k, l]) => [k, l.nome]));
+const lavoroScelto = () => modulo.querySelector('[name="lavoro"]:checked').value;
 scelte($("q-materiale"), "materiale", Object.entries(MATERIALI).map(([k, [n]]) => [k, n]));
 for (const [k, e] of Object.entries(EXTRA)) {
   const costo = crea("small");
@@ -132,7 +133,8 @@ for (const [k, e] of Object.entries(EXTRA)) {
 }
 
 function adattaCampi() {
-  const chiave = $("q-lavoro").value, l = LAVORI[chiave];
+  const chiave = lavoroScelto(), l = LAVORI[chiave];
+  modulo.elements.descrizione.placeholder = l.scrivi;
   const libero = l.suRichiesta || l.orario;
   $("r-taglia").hidden = !l.taglie;
   if (l.taglie) scelte($("q-taglia"), "taglia", Object.entries(l.taglie).map(([k, [n]]) => [k, n]));
@@ -150,7 +152,7 @@ function adattaCampi() {
     if (nascondi) c.checked = false;
   });
 }
-function impostaLavoro(k) { $("q-lavoro").value = k; adattaCampi(); aggiorna(); }
+function impostaLavoro(k) { modulo.querySelector(`[name="lavoro"][value="${k}"]`).checked = true; adattaCampi(); aggiorna(); }
 
 function leggiScelta() {
   const f = new FormData(modulo);
@@ -168,7 +170,33 @@ function aggiorna() {
   $("righe").replaceChildren(...righe.map(([t, v]) => crea("div", {}, crea("dt", { textContent: t }), crea("dd", { textContent: segno(v, prezzo) }))));
   document.querySelectorAll("[data-piu]").forEach((e) => { e.textContent = `+${prezzo(+e.dataset.piu)} al pezzo`; });
 }
-modulo.addEventListener("input", (e) => { if (e.target.id === "q-lavoro") adattaCampi(); aggiorna(); });
+modulo.addEventListener("input", (e) => { if (e.target.name === "lavoro") adattaCampi(); aggiorna(); });
+
+// ---------- Dati della richiesta ----------
+function riassunto(s, totale) {
+  const l = LAVORI[s.lavoro], fisico = !l.orario && !l.suRichiesta;
+  return {
+    Lavoro: l.nome,
+    ...(l.taglie && { Dimensione: (l.taglie[s.taglia] || [])[0] }),
+    ...(fisico && { Quantità: s.quantita, Materiale: s.materiale }),
+    ...(fisico && !l.monocolore && { Colori: modulo.querySelector('[name="colori"]:checked + span').textContent }),
+    ...(l.alGrammo && { "Peso stimato": `${s.grammi} g` }),
+    ...(l.orario && { "Ore di modellazione": s.ore }),
+    ...(s.extra.length && { Aggiunte: s.extra.map((x) => EXTRA[x].nome).join(", ") }),
+    "Stima totale": totale == null ? "Su richiesta" : chf(totale),
+    "Paese di spedizione": nomePaese(),
+  };
+}
+// Alternativa al modulo: apre il programma di posta del cliente con la richiesta già scritta.
+$("mio-indirizzo").textContent = EMAIL;
+$("scrivi-email").addEventListener("click", (e) => {
+  const s = leggiScelta(), f = new FormData(modulo);
+  const righe = Object.entries(riassunto(s, calcola(s, spedizione()).totale)).map(([k, v]) => `${k}: ${v}`);
+  const testo = ["Ciao, vorrei un preventivo.", "", ...righe, "", "Descrizione:", f.get("descrizione") || "", "",
+    ...(f.get("link_file") ? [`File 3D: ${f.get("link_file")}`] : []), "(Allega qui le foto o uno schizzo)", "",
+    f.get("nome") || "", f.get("telefono") || ""].join("\r\n").trimEnd();
+  e.currentTarget.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Preventivo: ${LAVORI[s.lavoro].nome}`)}&body=${encodeURIComponent(testo)}`;
+});
 
 // ---------- Foto ----------
 const MAX_FOTO = 3, foto = [];
@@ -239,22 +267,14 @@ modulo.addEventListener("submit", (e) => {
 
   const s = leggiScelta(), l = LAVORI[s.lavoro], rif = riferimento();
   const { righe, totale } = calcola(s, spedizione());
-  const fisico = !l.orario && !l.suRichiesta;
   const dati = {
     _subject: `Preventivo ${rif}: ${l.nome}, ${f.get("nome")}`,
     _template: "table", _captcha: "false", _replyto: f.get("email"),
     _next: indirizzo({ inviato: rif }, "preventivo"),
     Riferimento: rif, Nome: f.get("nome"), email: f.get("email"), Telefono: f.get("telefono") || "-",
-    Lavoro: l.nome, Descrizione: f.get("descrizione"),
-    ...(l.taglie && { Dimensione: (l.taglie[s.taglia] || [])[0] }),
-    ...(fisico && { Quantità: s.quantita, Materiale: s.materiale }),
-    ...(fisico && !l.monocolore && { Colori: modulo.querySelector('[name="colori"]:checked + span').textContent }),
-    ...(l.alGrammo && { "Peso stimato": `${s.grammi} g` }),
-    ...(s.extra.length && { Aggiunte: s.extra.map((x) => EXTRA[x].nome).join(", ") }),
+    ...riassunto(s, totale), Descrizione: f.get("descrizione"),
     "Link file 3D": f.get("link_file") || "-",
     Dettagli: righe.map(([t, v]) => `${t}: ${segno(v, chf)}`).join("\n") || "-",
-    "Stima totale": totale == null ? "Su richiesta" : chf(totale),
-    "Paese di spedizione": nomePaese(),
     "Link di pagamento da mandare al cliente (correggi l'importo se cambia)": indirizzo({ paga: totale ?? "", rif }, "pagamento"),
   };
   // FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente su questa pagina.

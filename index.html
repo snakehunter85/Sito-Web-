@@ -74,7 +74,7 @@
     <section id="prezzi" class="sezione">
       <div class="largo">
         <div class="titolo-riga">
-          <h2>Cosa stampo e quanto costa</h2>
+          <div><h2>Cosa stampo e quanto costa</h2><p class="sotto">Tocca un lavoro per chiedere il preventivo.</p></div>
           <label class="paese">Spedizione in <select id="paese"></select></label>
         </div>
         <ul class="listino" id="listino"></ul>
@@ -88,13 +88,13 @@
 
     <section id="preventivo" class="sezione sezione-tinta">
       <div class="largo">
-        <h2>Calcola il tuo preventivo</h2>
-        <p class="sotto">Il prezzo cambia mentre scegli. Ti confermo quello definitivo via email prima di iniziare: adesso non paghi nulla.</p>
+        <h2>Chiedi un preventivo via email</h2>
+        <p class="sotto">Scegli il lavoro e vedi subito una stima. La richiesta arriva alla mia email e ti rispondo con il prezzo definitivo: adesso non paghi nulla.</p>
         <p class="esito" id="esito" role="status" hidden></p>
 
         <form class="modulo" id="modulo" novalidate>
           <div class="modulo-campi">
-            <label>Cosa vuoi stampare?<select name="lavoro" id="q-lavoro"></select></label>
+            <fieldset><legend>Che lavoro ti serve?</legend><div class="scelte lavori" id="q-lavoro"></div></fieldset>
             <fieldset id="r-taglia"><legend>Dimensione</legend><div class="scelte" id="q-taglia"></div></fieldset>
             <div class="coppia">
               <label id="r-quantita">Quantità<input type="number" name="quantita" min="1" max="500" value="1" inputmode="numeric"></label>
@@ -107,7 +107,7 @@
 
             <hr>
 
-            <label>Descrivi la tua idea<textarea name="descrizione" rows="4" required placeholder="Per esempio: targhetta per la porta con il nome Famiglia Rossi, blu e bianca"></textarea></label>
+            <label>Descrivi la tua idea<textarea name="descrizione" rows="4" required></textarea></label>
             <div id="r-foto">
               <span class="etichetta" id="foto-etichetta">Foto o disegno</span>
               <p class="aiuto" id="foto-aiuto">Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.</p>
@@ -130,6 +130,7 @@
             <dl id="righe"></dl>
             <button class="btn btn-giallo" type="submit" id="invia">Invia la richiesta</button>
             <p class="errore" id="errore" role="alert" hidden></p>
+            <p class="conto-email">Preferisci la tua posta? <a id="scrivi-email" href="#">Scrivimi un'email già compilata</a> a <span class="notranslate" translate="no" id="mio-indirizzo"></span></p>
             <p class="conto-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>.</p>
           </aside>
         </form>

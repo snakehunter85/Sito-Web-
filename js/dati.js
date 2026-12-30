@@ -11,58 +11,67 @@ export const PAGAMENTI = {
   paypal: "",               // da paypal.me/tuonome
 };
 
+// "scrivi": suggerimento mostrato nella descrizione del preventivo.
 // "da": prezzo di partenza mostrato nel listino.
 // "taglie": [descrizione, prezzo al pezzo].
 export const LAVORI = {
   portachiavi: {
     nome: "Portachiavi personalizzato",
+    scrivi: "Scritta, colori e quantità. Per esempio: 20 portachiavi \"Festa 2027\", base verde, lettere bianche",
     testo: "Nome o scritta in rilievo, due colori inclusi. Da 10 pezzi il prezzo scende.",
     da: 4, unita: "al pezzo",
     prezzo: 4, scaglioni: [[10, 3], [50, 2.5]], coloriInclusi: 2,
   },
   targhetta: {
     nome: "Targhetta o insegna",
+    scrivi: "Testo, misure, colori e dove andrà messa. Per esempio: targhetta per la porta \"Famiglia Rossi\", 15 cm, blu e bianca",
     testo: "Targhe per porte, nomi da scrivania, insegne con il tuo logo.",
     da: 10,
     taglie: { S: ["Fino a 10 cm", 10], M: ["Fino a 20 cm", 20], L: ["Fino a 25 cm", 40] },
   },
   regalo: {
     nome: "Regalo o oggetto decorativo",
+    scrivi: "Che oggetto vuoi, per chi è, colori e misure. Per esempio: vaso alto 15 cm, rosa",
     testo: "Vasi, lampade, statuine e gadget, scelti insieme o su tua idea.",
     da: 8,
     taglie: { S: ["Fino a 8 cm", 8], M: ["Fino a 15 cm", 15], L: ["Fino a 25 cm", 30] },
   },
   litofania: {
     nome: "Litofania da foto",
+    scrivi: "Formato e se la vuoi illuminata. Aggiungi qui sotto la foto da stampare",
     testo: "Una tua foto stampata in rilievo, che appare quando la metti in controluce.",
     da: 15,
     taglie: { S: ["10 × 10 cm", 15], M: ["15 × 20 cm", 22] }, monocolore: true,
   },
   ricambio: {
     nome: "Ricambio o pezzo tecnico",
+    scrivi: "A cosa serve il pezzo, le misure in mm e se deve reggere calore o peso. Aggiungi una foto del pezzo rotto",
     testo: "Manopole, clip, staffe e supporti rotti o introvabili.",
     da: 5,
     taglie: { S: ["Semplice", 5], M: ["Medio", 10], L: ["Complesso", 25] },
   },
   organizzazione: {
     nome: "Contenitori e divisori",
+    scrivi: "Misure interne del cassetto o dello spazio, in mm, e cosa ci metterai",
     testo: "Divisori per cassetti, portaoggetti e porta-attrezzi sulle tue misure.",
     da: 6,
     taglie: { S: ["Un contenitore", 6], M: ["Set piccolo", 15], L: ["Set completo", 30] },
   },
   file: {
     nome: "Stampa di un tuo file",
+    scrivi: "Materiale, colore e uso del pezzo. Incolla qui sotto il link al file STL o 3MF",
     testo: "Mi mandi un file STL o 3MF e scegli materiale e colore. Minimo 5 CHF.",
     da: 0.12, unita: "al grammo",
     alGrammo: 0.12, minimo: 5, multicolore: 3,
   },
   modellazione: {
     nome: "Modellazione 3D",
+    scrivi: "Cosa devo disegnare, con le misure principali. Aggiungi uno schizzo o una foto",
     testo: "Disegno il pezzo partendo da un'idea, uno schizzo o le misure. File STL incluso.",
     da: 15, unita: "all'ora",
     orario: 15,
   },
-  altro: { nome: "Altro (prezzo su richiesta)", suRichiesta: true },
+  altro: { nome: "Altro", scrivi: "Raccontami cosa ti serve, con misure e colori se li conosci", suRichiesta: true },
 };
 
 export const MATERIALI = {
