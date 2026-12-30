@@ -1,0 +1,68 @@
+// Calcolo del preventivo, separato dalla pagina così si può provare da solo.
+import { LAVORI, MATERIALI, MULTICOLORE, SCONTI_QUANTITA, EXTRA } from "./dati.js";
+
+const cent = (v) => Math.round(v * 100) / 100;
+const perc = (v) => `${Math.round(v * 100)}%`;
+
+/**
+ * scelta: { lavoro, taglia, quantita, grammi, ore, materiale, multicolore, extra: [] }
+ * Restituisce { righe: [[testo, importo]], totale } in CHF; totale è null se su richiesta.
+ */
+export function calcola(scelta, spedizione) {
+  const lavoro = LAVORI[scelta.lavoro];
+  if (lavoro.suRichiesta) return { righe: [], totale: null };
+
+  const righe = [];
+  const quantita = lavoro.orario ? 1 : Math.min(500, Math.max(1, Math.floor(scelta.quantita) || 1));
+  const [, supplemento] = MATERIALI[scelta.materiale] || MATERIALI.PLA;
+  const multi = scelta.multicolore && !lavoro.monocolore;
+  let somma;
+
+  if (lavoro.orario) {
+    const ore = Math.max(1, scelta.ore || 1);
+    somma = ore * lavoro.orario;
+    righe.push([`Modellazione, ${ore} h`, somma]);
+  } else {
+    let pezzo;
+    if (lavoro.alGrammo) {
+      const grammi = Math.max(1, scelta.grammi || 1);
+      pezzo = Math.max(lavoro.minimo, grammi * lavoro.alGrammo) * (1 + supplemento);
+      if (multi) pezzo += lavoro.multicolore;
+    } else {
+      if (lavoro.taglie) pezzo = (lavoro.taglie[scelta.taglia] || Object.values(lavoro.taglie)[0])[1];
+      else {
+        pezzo = lavoro.prezzo;
+        for (const [min, p] of lavoro.scaglioni) if (quantita >= min) pezzo = p;
+      }
+      pezzo *= 1 + supplemento;
+      if (multi) pezzo = lavoro.coloriInclusi ? pezzo + 1 : pezzo * (1 + MULTICOLORE);
+      pezzo = cent(pezzo);
+    }
+    somma = pezzo * quantita;
+    righe.push([quantita > 1 ? `${quantita} pezzi` : "1 pezzo", somma]);
+
+    if (lavoro.taglie) {
+      let sconto = 0;
+      for (const [min, s] of SCONTI_QUANTITA) if (quantita >= min) sconto = s;
+      if (sconto) {
+        righe.push([`Sconto quantità ${perc(sconto)}`, -somma * sconto]);
+        somma -= somma * sconto;
+      }
+    }
+  }
+
+  for (const chiave of scelta.extra || []) {
+    const e = EXTRA[chiave];
+    if (!e || !e.alPezzo || lavoro.orario || (e.solo && !e.solo.includes(scelta.lavoro))) continue;
+    righe.push([e.nome, e.alPezzo * quantita]);
+    somma += e.alPezzo * quantita;
+  }
+  if ((scelta.extra || []).includes("urgente")) {
+    const v = somma * EXTRA.urgente.percentuale;
+    righe.push([`Urgenza ${perc(EXTRA.urgente.percentuale)}`, v]);
+    somma += v;
+  }
+
+  righe.push(["Spedizione", spedizione.chf]);
+  return { righe, totale: cent(somma + spedizione.chf) };
+}

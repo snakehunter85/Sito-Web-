@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layer Zero, stampa 3D su misura in Svizzera romanda</title>
+  <meta name="description" content="Portachiavi con nome, regali, targhette, ricambi e pezzi su misura stampati in 3D in Svizzera romanda. Calcola il prezzo online e invia la richiesta.">
+  <meta name="theme-color" content="#ffc61a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Layer Zero, stampa 3D su misura">
+  <meta property="og:description" content="Scrivi un nome e guardalo prendere forma. Portachiavi, regali, targhette e ricambi stampati in Svizzera romanda.">
+  <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
+  <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/anteprima-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principale">
+        <a href="#prezzi">Prezzi</a>
+        <a href="#preventivo">Preventivo</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#pagamento">Pagamento</a>
+        <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="apertura" aria-labelledby="titolo">
+      <div class="largo apertura-griglia">
+        <div class="apertura-testo">
+          <h1 id="titolo"><span>Scrivi un nome,</span> <span>te lo stampo in 3D</span></h1>
+          <p class="intro">Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco ovunque.</p>
+        </div>
+
+        <div class="scena" id="scena" role="img" aria-label="Anteprima 3D del portachiavi"></div>
+
+        <form class="crea" id="crea" aria-label="Crea il tuo portachiavi">
+          <label class="campo-nome">La tua scritta
+            <input id="k-testo" type="text" maxlength="14" value="Giulia" autocomplete="off" spellcheck="false">
+          </label>
+          <fieldset class="bobine"><legend>Base</legend><div id="k-base-colori"></div></fieldset>
+          <fieldset class="bobine"><legend>Lettere</legend><div id="k-testo-colori"></div></fieldset>
+          <div class="azioni">
+            <button class="btn btn-scuro" type="submit">Ordina questo, da <span data-chf="4"></span></button>
+            <span class="misure" id="k-misure" aria-live="polite"></span>
+          </div>
+          <details class="regola">
+            <summary>Cambia le misure o scarica il file</summary>
+            <div class="regola-corpo">
+              <label>Altezza lettere <output id="k-altezza-o"></output><input id="k-altezza" type="range" min="6" max="20" step="1" value="12"></label>
+              <label>Spessore base <output id="k-spessore-o"></output><input id="k-spessore" type="range" min="1.6" max="6" step="0.2" value="3"></label>
+              <label>Rilievo lettere <output id="k-rilievo-o"></output><input id="k-rilievo" type="range" min="0.6" max="4" step="0.2" value="2"></label>
+              <label class="spunta"><input id="k-foro" type="checkbox" checked> Foro per l'anello</label>
+              <p>Hai una stampante? Il file è gratis.</p>
+              <div class="azioni">
+                <button class="btn btn-linea" type="button" id="k-stl">Scarica STL</button>
+                <button class="btn btn-linea" type="button" id="k-stl2">Scarica in 2 file, per 2 colori</button>
+              </div>
+            </div>
+          </details>
+        </form>
+      </div>
+    </section>
+
+    <section id="prezzi" class="sezione">
+      <div class="largo">
+        <div class="titolo-riga">
+          <h2>Cosa stampo e quanto costa</h2>
+          <label class="paese">Spedizione in <select id="paese"></select></label>
+        </div>
+        <ul class="listino" id="listino"></ul>
+        <div class="note">
+          <p>Il PLA è incluso. PETG +10%, TPU flessibile +20%, stampa urgente entro 24 ore +30%.</p>
+          <p id="nota-spedizione"></p>
+          <p id="nota-cambio" hidden>I prezzi sono convertiti dai franchi svizzeri a un cambio indicativo. Il preventivo e il pagamento sono in CHF.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preventivo" class="sezione sezione-tinta">
+      <div class="largo">
+        <h2>Calcola il tuo preventivo</h2>
+        <p class="sotto">Il prezzo cambia mentre scegli. Ti confermo quello definitivo via email prima di iniziare: adesso non paghi nulla.</p>
+        <p class="esito" id="esito" role="status" hidden></p>
+
+        <form class="modulo" id="modulo" novalidate>
+          <div class="modulo-campi">
+            <label>Cosa vuoi stampare?<select name="lavoro" id="q-lavoro"></select></label>
+            <fieldset id="r-taglia"><legend>Dimensione</legend><div class="scelte" id="q-taglia"></div></fieldset>
+            <div class="coppia">
+              <label id="r-quantita">Quantità<input type="number" name="quantita" min="1" max="500" value="1" inputmode="numeric"></label>
+              <label id="r-grammi">Peso stimato in grammi<input type="number" name="grammi" min="1" max="5000" value="50" inputmode="numeric"></label>
+              <label id="r-ore">Ore di modellazione<input type="number" name="ore" min="1" max="40" step="0.5" value="1" inputmode="decimal"></label>
+            </div>
+            <fieldset id="r-materiale"><legend>Materiale</legend><div class="scelte" id="q-materiale"></div></fieldset>
+            <fieldset id="r-colori"><legend>Colori</legend><div class="scelte" id="q-colori"></div></fieldset>
+            <fieldset id="r-extra"><legend>Aggiunte</legend><div class="spunte" id="q-extra"></div></fieldset>
+
+            <hr>
+
+            <label>Descrivi la tua idea<textarea name="descrizione" rows="4" required placeholder="Per esempio: targhetta per la porta con il nome Famiglia Rossi, blu e bianca"></textarea></label>
+            <div id="r-foto">
+              <span class="etichetta" id="foto-etichetta">Foto o disegno</span>
+              <p class="aiuto" id="foto-aiuto">Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.</p>
+              <div class="foto" id="q-anteprime"></div>
+              <label class="foto-aggiungi" id="q-aggiungi"><input type="file" id="q-foto" accept="image/*" multiple aria-describedby="foto-aiuto">Aggiungi una foto</label>
+            </div>
+            <label>Link a un file 3D, se ce l'hai<input name="link_file" type="url" placeholder="https://"></label>
+            <div class="coppia">
+              <label>Nome<input name="nome" autocomplete="name" required></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <label>Telefono, facoltativo<input name="telefono" type="tel" autocomplete="tel"></label>
+            <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+
+          <aside class="conto">
+            <p class="conto-titolo">Stima</p>
+            <p class="conto-totale" id="totale" aria-live="polite"></p>
+            <p class="conto-chf" id="totale-chf"></p>
+            <dl id="righe"></dl>
+            <button class="btn btn-giallo" type="submit" id="invia">Invia la richiesta</button>
+            <p class="errore" id="errore" role="alert" hidden></p>
+            <p class="conto-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <section id="come-funziona" class="sezione">
+      <div class="largo">
+        <h2>Come funziona</h2>
+        <ol class="passi">
+          <li><h3>Mi mandi la richiesta</h3><p>Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.</p></li>
+          <li><h3>Ti confermo prezzo e tempi</h3><p>Ricevi un'email con il preventivo definitivo e il link per pagare.</p></li>
+          <li><h3>Paghi online</h3><p>In franchi svizzeri, con carta, Apple Pay o Revolut.</p></li>
+          <li><h3>Stampo e spedisco</h3><p>Il tuo oggetto parte dalla Svizzera romanda e arriva a casa tua.</p></li>
+        </ol>
+        <div class="macchina">
+          <div>
+            <h3>La stampante</h3>
+            <p>Lavoro con una Bambu Lab A1 Combo, che cambia filamento da sola e stampa fino a 4 colori nello stesso pezzo.</p>
+          </div>
+          <dl>
+            <div><dt>Misura massima</dt><dd>25,6 × 25,6 × 25,6 cm</dd></div>
+            <div><dt>Materiali</dt><dd>PLA, PETG, TPU, PVA</dd></div>
+            <div><dt>Colori per pezzo</dt><dd>Fino a 4</dd></div>
+          </dl>
+        </div>
+        <details class="calcolatore">
+          <summary>Hai una stampante? Calcola quanto ti costa una stampa</summary>
+          <form id="costi" onsubmit="return false">
+            <label>Peso del pezzo (g)<input type="number" name="peso" value="45" min="0"></label>
+            <label>Filamento (CHF/kg)<input type="number" name="filamento" value="20" min="0" step="0.5"></label>
+            <label>Durata (ore)<input type="number" name="durata" value="3" min="0" step="0.25"></label>
+            <label>Consumo (W)<input type="number" name="consumo" value="150" min="0" step="10"></label>
+            <label>Energia (CHF/kWh)<input type="number" name="energia" value="0.30" min="0" step="0.01"></label>
+            <label>Scarti (%)<input type="number" name="scarti" value="10" min="0" max="100"></label>
+            <output id="costi-esito"></output>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section id="pagamento" class="sezione sezione-tinta">
+      <div class="largo pagamento">
+        <div>
+          <h2>Paga un preventivo confermato</h2>
+          <p class="sotto">Usa questa parte solo dopo aver ricevuto la mia email con il prezzo definitivo. Si apre la pagina sicura del servizio di pagamento: i dati della carta non passano da questo sito.</p>
+        </div>
+        <form id="paga" onsubmit="return false">
+          <div class="coppia">
+            <label>Importo in CHF<input type="number" name="importo" min="0" step="0.01" inputmode="decimal"></label>
+            <label>Numero del preventivo<input type="text" name="rif" placeholder="LZ-261230-4821" maxlength="40"></label>
+          </div>
+          <p class="aiuto" id="paga-nota"></p>
+          <div class="azioni" id="paga-metodi"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/pagina.js"></script>
+</body>
+</html>
