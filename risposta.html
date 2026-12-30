@@ -37,6 +37,7 @@
   </form></main>
   <script type="module">
     import { inEuro, euro, chf, cambioEuro, aggiornaCambi, memoria } from "./js/paese.js";
+    import { STRIPE } from "./js/dati.js";
     const $ = (id) => document.getElementById(id);
     const MODELLI = {
       it: (p, r, l, c) => `Ciao,\n\nil prezzo definitivo per il preventivo ${r} è ${p}, spedizione in Svizzera compresa.\n\nSe va bene, puoi pagare qui:\n${l}\n\nDopo il pagamento stampo il tuo oggetto e lo spedisco con la Posta. Per la consegna calcola almeno una settimana.\n\nCondizioni di vendita: ${c}\n\nA presto,\nAndrea Mattia, Layer Zero`,
@@ -67,7 +68,7 @@
       $("risposta").value = pronto ? MODELLI[$("lingua").value](prezzo, rif, link, new URL(fr ? "condizioni-fr.html" : "condizioni.html", location.href).href) : "";
     }
     for (const v of ["CHF", "EUR"]) {
-      $(`link-${v}`).value = memoria.leggi(`lz-stripe-${v}`) || "";
+      $(`link-${v}`).value = memoria.leggi(`lz-stripe-${v}`) || STRIPE[v];
       $(`link-${v}`).addEventListener("input", (e) => memoria.scrivi(`lz-stripe-${v}`, e.target.value.trim()));
     }
     $("base").open = !valido($("link-CHF").value);
