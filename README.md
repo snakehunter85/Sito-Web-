@@ -31,7 +31,7 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 
 ## Ordini e preventivi
 
-**Portachiavi** (fino a 20 pezzi, non urgenti): il cliente ordina e paga subito. Ricevi un'email "Ordine LZ-…".
+**Portachiavi** (fino a 20 pezzi, non urgenti): il cliente li mette nel carrello (`carrello.html`), scrive l'indirizzo e paga. Ricevi un'email "Ordine LZ-…".
 Controlla su Stripe che il pagamento ci sia, con lo stesso importo e numero, poi stampa. Il limite è `subitoFinoA` in `js/dati.js`.
 
 **Altri lavori:** ricevi un'email "Preventivo LZ-…". In fondo c'è il link che apre `risposta.html` già compilata: controlla il prezzo e invia.

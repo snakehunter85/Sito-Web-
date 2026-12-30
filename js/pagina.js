@@ -1,17 +1,12 @@
-import { EMAIL, STRIPE, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
+import { EMAIL, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
 import { t, traduciPagina } from "./testi.js";
+import { $, crea, segno, pulito, riferimento, indirizzo, campoErrato, riduci, spedisci } from "./comune.js";
+import * as carrello from "./carrello.js";
 import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro, cambioEuro, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
 
 traduciPagina();
-const $ = (id) => document.getElementById(id);
 const parametri = new URLSearchParams(location.search);
-
-function crea(tag, proprieta = {}, ...figli) {
-  const e = Object.assign(document.createElement(tag), proprieta);
-  e.append(...figli);
-  return e;
-}
 
 // ---------- Menu ----------
 const apriMenu = document.querySelector(".apri-menu");
@@ -105,27 +100,44 @@ const nomeFile = () => "portachiavi-" + ($("k-testo").value.normalize("NFD").rep
 $("k-stl").addEventListener("click", () => anteprima?.scaricaIntero(nomeFile()));
 $("k-stl2").addEventListener("click", () => anteprima?.scaricaDiviso(nomeFile()));
 
-let testoAutomatico = "";
 modello.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!$("k-testo").value.trim()) { $("k-testo").focus(); return; }
-  clearTimeout(attesa);
-  impostaLavoro("portachiavi");
   const o = leggiModello();
-  const d = modulo.elements.descrizione;
-  const nuovo = t(`Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, ${o.foro ? "con" : "senza"} foro.`,
-    { t: o.testo, b: t(colore("k-base")).toLowerCase(), l: t(colore("k-lettere")).toLowerCase(), h: o.altezza });
-  if (!d.value.trim() || d.value === testoAutomatico) d.value = testoAutomatico = nuovo;
-  else d.value = d.value.replace(testoAutomatico || "\u0000", "").trim() + `\n${testoAutomatico = nuovo}`;
+  if (!o.testo) { $("k-testo").focus(); return; }
+  clearTimeout(attesa);
+  let immagine = null;
   if (anteprima) {
     anteprima.aggiorna(false);
-    const file = await anteprima.foto();
-    togliFoto((f) => f.automatica);
-    if (foto.length < MAX_FOTO) foto.unshift({ file, url: URL.createObjectURL(file), automatica: true });
-    mostraFoto();
+    immagine = await miniatura(await anteprima.foto());
   }
-  vai("preventivo");
+  avvisaAggiunto(carrello.aggiungi({
+    lavoro: "portachiavi", quantita: 1, immagini: immagine ? [immagine] : [],
+    disegno: { testo: o.testo, base: colore("k-base"), lettere: colore("k-lettere"), altezza: o.altezza, spessore: o.base, rilievo: o.rilievo, foro: o.foro },
+  }));
 });
+
+// ---------- Carrello ----------
+// Immagine piccola, perché il carrello si salva nel browser.
+async function miniatura(file) {
+  const f = await riduci(file, 640);
+  if (!f || f.size > 400 * 1024) return null;
+  return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(null); r.readAsDataURL(f); });
+}
+function avvisaAggiunto(riuscito) {
+  $("aggiunto-testo").textContent = t(riuscito ? "Aggiunto al carrello" : "Il browser non permette di salvare il carrello. Disattiva la navigazione privata e riprova.");
+  $("aggiunto-vai").hidden = !riuscito;
+  $("aggiunto").hidden = false;
+}
+$("aggiunto-chiudi").addEventListener("click", () => { $("aggiunto").hidden = true; });
+async function mettiNelCarrello() {
+  const s = leggiScelta();
+  const riuscito = carrello.aggiungi({
+    lavoro: s.lavoro, taglia: s.taglia, quantita: Math.floor(s.quantita), materiale: s.materiale, multicolore: s.multicolore, extra: s.extra,
+    descrizione: modulo.elements.descrizione.value.trim(), immagini: (await Promise.all(foto.map((x) => miniatura(x.file)))).filter(Boolean),
+  });
+  if (riuscito) { modulo.elements.descrizione.value = ""; togliFoto(() => true); mostraFoto(); }
+  avvisaAggiunto(riuscito);
+}
 
 // ---------- Preventivo ----------
 const modulo = $("modulo");
@@ -175,15 +187,15 @@ function leggiScelta() {
     materiale: f.get("materiale"), multicolore: f.get("colori") === "multi", extra: f.getAll("extra"),
   };
 }
-// Prezzo certo e quantità piccola: si paga alla fine dell'ordine, senza preventivo.
+// Prezzo certo e quantità piccola: va nel carrello, senza preventivo.
 const pagaSubito = (s) => s.quantita >= 1 && s.quantita <= (LAVORI[s.lavoro].subitoFinoA || 0) && !s.extra.includes("urgente");
-const segno = (v, f) => (v < 0 ? `−${f(-v)}` : f(v));
 function aggiorna() {
   const scelta = leggiScelta();
   const { righe, totale } = calcola(scelta, spedizione());
   const subito = pagaSubito(scelta);
-  $("conto-titolo").textContent = t(subito ? "Totale" : "Stima");
-  $("invia").textContent = subito ? t("Ordina e paga {p}", { p: chf(totale) }) : t("Invia la richiesta");
+  $("conto-titolo").textContent = t(subito ? "Prezzo" : "Stima");
+  $("invia").textContent = t(subito ? "Aggiungi al carrello" : "Invia la richiesta");
+  for (const id of ["r-dati", "r-email", "r-nota", "r-link"]) $(id).hidden = subito;
   $("foto-aiuto").textContent = t(LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
     : "Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.");
   const su = totale == null;
@@ -238,18 +250,6 @@ function mostraFoto() {
   $("q-aggiungi").hidden = foto.length >= MAX_FOTO;
   if (foto.length) mostraErrore("");
 }
-// Riduce a 1600 px; i formati che il browser non legge (HEIC) partono originali, se sotto 5 MB.
-async function riduci(file) {
-  try {
-    const b = await createImageBitmap(file);
-    const k = Math.min(1, 1600 / Math.max(b.width, b.height));
-    const c = crea("canvas", { width: Math.round(b.width * k), height: Math.round(b.height * k) });
-    c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
-    const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.82));
-    if (blob) return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
-  } catch { /* formato non leggibile */ }
-  return file.size <= 5 * 1024 * 1024 ? file : null;
-}
 async function aggiungiFoto(lista) {
   let grande = false;
   for (const f of [...lista].filter((x) => x.type.startsWith("image/") || /\.hei[cf]$/i.test(x.name))) {
@@ -267,75 +267,43 @@ $("r-foto").addEventListener("drop", (e) => { e.preventDefault(); aggiungiFoto(e
 
 // ---------- Invio ----------
 function mostraErrore(testo) { $("errore").textContent = testo; $("errore").hidden = !testo; }
-const pulito = (v) => v.trim().replace(/[^\w.-]/g, "");
-function riferimento() {
-  const d = new Date(), z = (n) => String(n).padStart(2, "0");
-  return `LZ-${String(d.getFullYear()).slice(2)}${z(d.getMonth() + 1)}${z(d.getDate())}-${1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000)}`;
-}
-function indirizzo(voci, ancora) {
-  const u = new URL(location.href);
-  u.search = new URLSearchParams(voci);
-  u.hash = ancora;
-  return u.href;
-}
 const CONFERMA = "Ciao, ho ricevuto la tua richiesta di preventivo {r}. La controllo e ti rispondo con il prezzo definitivo e i tempi. Il prezzo qui sotto è una stima: non è ancora un ordine e adesso non paghi nulla. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
-const CONFERMA_ORDINE = "Grazie, ho ricevuto il tuo ordine {r}. Inizio a stampare quando arriva il pagamento: se non l'hai ancora fatto, trovi il link qui sotto. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
-// Importo in centesimi. È il link Stripe di base con cifra, numero e lingua del cliente.
-function linkPagamento(centesimi, rif) {
-  const u = new URL(STRIPE.CHF);
-  u.search = new URLSearchParams({ prefilled_amount: centesimi, client_reference_id: rif, locale: window.LINGUA });
-  return u.href;
-}
 // I dati stanno dopo il #, quindi non arrivano a nessun server.
 function linkRisposta(voci) {
   const u = new URL("risposta.html", location.href);
   u.hash = new URLSearchParams(voci);
   return u.href;
 }
-modulo.addEventListener("submit", (e) => {
+modulo.addEventListener("submit", async (e) => {
   e.preventDefault();
   mostraErrore("");
-  const errato = [...modulo.elements].find((c) => c.willValidate && !c.closest("[hidden]") && !c.checkValidity());
-  if (errato) { errato.reportValidity(); return; }
+  if (campoErrato(modulo)) return;
   if (!foto.length && !LAVORI[lavoroScelto()].subitoFinoA) {
     mostraErrore(t("Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo."));
     $("r-foto").scrollIntoView({ block: "center" });
     return;
   }
+  if (pagaSubito(leggiScelta())) { await mettiNelCarrello(); return; }
   const f = new FormData(modulo);
   if (f.get("_honey")) return;
 
   const s = leggiScelta(), l = LAVORI[s.lavoro], rif = riferimento();
   const { righe, totale } = calcola(s, spedizione());
   // Il cliente riceve una copia di questi dati con la conferma automatica (che richiede il controllo anti-robot di FormSubmit).
-  const subito = pagaSubito(s), nome = t(l.nome);
   const dati = {
-    _subject: t(subito ? "Ordine {r}: {l}, {n}" : "Preventivo {r}: {l}, {n}", { r: rif, l: nome, n: f.get("nome") }),
+    _subject: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }),
     _template: "table", _replyto: f.get("email"),
-    _autoresponse: t(subito ? CONFERMA_ORDINE : CONFERMA, { r: rif }),
-    _next: indirizzo({ inviato: rif, ...(subito && { totale: Math.round(totale * 100) }), lingua: window.LINGUA }, "preventivo"),
+    _autoresponse: t(CONFERMA, { r: rif }),
+    _next: indirizzo({ inviato: rif, lingua: window.LINGUA }, "preventivo"),
     [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
     ...riassunto(s, totale), [t("Descrizione")]: f.get("descrizione"),
     [t("Link file 3D")]: f.get("link_file") || "-",
     [t("Dettagli")]: righe.map(([testo, v, valori]) => `${t(testo, valori)}: ${segno(v, chf)}`).join("\n") || "-",
-    ...(subito
-      ? { [t("Se non hai ancora pagato, usa questo link")]: linkPagamento(Math.round(totale * 100), rif) }
-      : { [t("Riservato a Layer Zero: apri la risposta pronta")]: linkRisposta({ rif, chf: totale ?? "", nome: f.get("nome"), email: f.get("email"), lingua: window.LINGUA }) }),
+    [t("Riservato a Layer Zero: apri la risposta pronta")]: linkRisposta({ rif, chf: totale ?? "", nome: f.get("nome"), email: f.get("email"), lingua: window.LINGUA }),
   };
-  // FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente su questa pagina.
-  const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL}`, enctype: "multipart/form-data", hidden: true });
-  for (const [name, value] of Object.entries(dati)) invio.append(crea("input", { type: "hidden", name, value }));
-  foto.forEach((x, i) => {
-    const d = new DataTransfer();
-    d.items.add(x.file);
-    const c = crea("input", { type: "file", name: `Foto_${i + 1}` });
-    c.files = d.files;
-    invio.append(c);
-  });
-  document.body.append(invio);
   $("invia").disabled = true;
   $("invia").textContent = t("Invio in corso…");
-  invio.submit();
+  spedisci(dati, foto.map((x) => x.file));
 });
 // Se il cliente torna indietro col browser, il pulsante deve funzionare di nuovo.
 window.addEventListener("pageshow", () => { $("invia").disabled = false; aggiorna(); });
@@ -358,23 +326,12 @@ impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("la
 scriviPrezzi();
 scriviCosti();
 aggiornaCambi();
+carrello.mostraNumero();
+window.addEventListener("pageshow", carrello.mostraNumero);
+window.addEventListener("storage", carrello.mostraNumero);
 if (parametri.get("inviato")) {
-  const rif = pulito(parametri.get("inviato")).slice(0, 40), centesimi = Math.floor(+parametri.get("totale")) || 0;
+  $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: pulito(parametri.get("inviato")).slice(0, 40) });
   $("esito").hidden = false;
-  if (centesimi >= 100) {
-    // Ordine da pagare: porta il cliente su Stripe. Se torna indietro, resta il pulsante.
-    const pulsante = $("paga-ora").firstElementChild;
-    $("esito").textContent = t("Ordine {n} ricevuto. Ultimo passo: il pagamento, sulla pagina sicura di Stripe.", { n: rif });
-    pulsante.href = linkPagamento(centesimi, rif);
-    pulsante.textContent = t("Paga {p}", { p: chf(centesimi / 100) });
-    $("paga-ora").hidden = false;
-    const chiave = `lz-pagamento-${rif}`;
-    let giaPortato = false;
-    try { giaPortato = !!sessionStorage.getItem(chiave); sessionStorage.setItem(chiave, "1"); } catch { giaPortato = true; }
-    if (!giaPortato) setTimeout(() => location.assign(pulsante.href), 1800);
-  } else {
-    $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: rif });
-    history.replaceState(null, "", location.pathname + "#preventivo");
-  }
+  history.replaceState(null, "", location.pathname + "#preventivo");
 }
 if (location.hash.length > 1) requestAnimationFrame(() => $(location.hash.slice(1))?.scrollIntoView());

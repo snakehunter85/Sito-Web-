@@ -59,7 +59,7 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 /* Testata */
 .testata { background: var(--nero); color: #fff; position: relative; z-index: 3; }
 .testata-riga { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem; }
-.marchio { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; }
+.marchio { white-space: nowrap; display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; }
 .menu { display: flex; align-items: center; gap: 1.75rem; }
 .menu a { font-weight: 600; text-decoration: none; padding-block: 0.4rem; }
 .menu a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -221,5 +221,34 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .indirizzo .via { grid-column: 1 / -1; }
 .strumento { max-width: 44rem; padding-block: 3rem 5rem; }
 .strumento h1 { font-size: clamp(2rem, 5vw, 3rem); }
-.paga-ora { width: auto; margin-top: 1rem; background: var(--nero); border-color: var(--nero); color: #fff; }
-.paga-ora:hover { background: #2b2f2d; }
+#r-dati { display: grid; gap: 1.6rem; }
+.vai-carrello { display: flex; align-items: center; gap: 0.45rem; margin-left: auto; margin-right: 1.75rem; padding-block: 0.4rem; font-weight: 600; text-decoration: none; }
+.vai-carrello:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+#numero-carrello { min-width: 1.6rem; padding: 0 0.4rem; border-radius: 1rem; background: var(--smeraldo); color: var(--nero); text-align: center; font-variant-numeric: tabular-nums; }
+.aggiunto { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; display: flex; align-items: center; gap: 0.9rem; max-width: calc(100vw - 2rem); padding: 0.8rem 0.9rem 0.8rem 1.2rem; background: var(--nero); color: #fff; border: 2px solid var(--smeraldo); border-radius: 4px; font-weight: 600; }
+.aggiunto .btn { width: auto; white-space: nowrap; padding: 0.6rem 1rem; }
+.aggiunto .close { background: none; border: 0; font-size: 1.5rem; line-height: 1; padding: 0.4rem; cursor: pointer; }
+.articoli { border-top: 2px solid var(--nero); }
+.articoli li { display: grid; grid-template-columns: 8rem 1fr auto; gap: 0.5rem 1.25rem; padding-block: 1.25rem; border-bottom: 1px solid var(--linea); }
+.articoli img, .senza-immagine { width: 8rem; height: 6rem; object-fit: cover; border-radius: 4px; background: var(--tinta); }
+.articoli p { overflow-wrap: anywhere; }
+.importo { font-size: 1.25rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.quantita { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; }
+.quantita button { min-width: 2.75rem; min-height: 2.75rem; background: #fff; border: 1.5px solid var(--bordo); border-radius: 4px; font-weight: 600; cursor: pointer; }
+.quantita button:hover { background: var(--smeraldo-chiaro); }
+.quantita input:not([type="radio"]) { width: 4.25rem; margin: 0; text-align: center; }
+.quantita .togli { margin-left: 0.6rem; background: none; border: 0; text-decoration: underline; font-weight: 400; }
+#cassa h2 { margin-top: 1.5rem; font-size: 1.75rem; }
+.fatto-azioni { margin-top: 1.5rem; }
+#fatto, #vuoto:not([hidden]) { min-height: 45vh; }
+@media (max-width: 50rem) {
+  .vai-carrello { margin-right: 0.9rem; }
+  .menu-corto { display: flex; position: static; padding: 0; border: 0; }
+  .menu-corto select { width: 6.6rem; padding-inline: 0.4rem; }
+}
+@media (max-width: 34rem) {
+  .articoli li { grid-template-columns: 5rem 1fr; }
+  .articoli img, .senza-immagine { width: 5rem; height: 4rem; }
+  .importo { grid-column: 2; }
+  .aggiunto { left: 1rem; }
+}

@@ -24,7 +24,7 @@ export const LAVORI = {
     scrivi: "Scritta, colori e quantità. Per esempio: 20 portachiavi \"Festa 2027\", base verde, lettere bianche",
     testo: "Nome o scritta in rilievo, due colori inclusi. Da 10 pezzi il prezzo scende.",
     da: 4, unita: "al pezzo",
-    subitoFinoA: 20, // si ordina e si paga subito fino a questo numero di pezzi; 0 = sempre con preventivo
+    subitoFinoA: 20, // va nel carrello e si paga subito fino a questo numero di pezzi; 0 = sempre con preventivo
     prezzo: 4, scaglioni: [[10, 3], [50, 2.5]], coloriInclusi: 2,
   },
   targhetta: {

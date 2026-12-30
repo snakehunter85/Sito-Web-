@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Carrello, Layer Zero</title>
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html" aria-current="page">Carrello <span id="numero-carrello" hidden></span></a>
+      <nav class="menu menu-corto" aria-label="Principale"><select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select></nav>
+    </div>
+  </header>
+
+  <main id="contenuto" class="sezione">
+    <div class="largo" id="fatto" hidden>
+      <h1>Ordine ricevuto</h1>
+      <p class="esito" id="fatto-testo" role="status"></p>
+      <p class="azioni fatto-azioni"><a class="btn btn-scuro" id="fatto-paga"></a> <a href="./">Torna al sito</a></p>
+    </div>
+
+    <div class="largo" id="negozio">
+      <h1>Carrello</h1>
+      <div id="vuoto" hidden>
+        <p class="sotto">Il carrello è vuoto.</p>
+        <p class="fatto-azioni"><a class="btn btn-scuro" href="./">Crea un portachiavi</a></p>
+      </div>
+      <form class="modulo" id="cassa" novalidate>
+        <div class="modulo-campi" id="pieno">
+          <ul class="articoli" id="articoli"></ul>
+          <p><a href="./">Aggiungi un altro portachiavi</a></p>
+
+          <h2>Dove lo spedisco?</h2>
+          <div class="coppia">
+            <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label>Telefono, facoltativo<input name="telefono" type="tel" autocomplete="tel"></label>
+          <fieldset class="indirizzo"><legend>Indirizzo di spedizione in Svizzera</legend>
+            <label class="via">Via e numero<input name="via" autocomplete="street-address" required></label>
+            <label>NPA<input name="npa" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" title="Quattro cifre, per esempio 1957" required></label>
+            <label>Località<input name="localita" autocomplete="address-level2" required></label>
+          </fieldset>
+          <label>Note per l'ordine, facoltative<textarea name="note" rows="2"></textarea></label>
+          <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+
+        <aside class="conto">
+          <p class="conto-titolo">Totale</p>
+          <p class="conto-totale" id="c-totale" aria-live="polite"></p>
+          <p class="conto-chf" id="c-euro"></p>
+          <dl>
+            <div><dt>Prodotti</dt><dd id="c-prodotti"></dd></div>
+            <div><dt>Spedizione in Svizzera</dt><dd id="c-spedizione"></dd></div>
+          </dl>
+          <button class="btn btn-verde" type="submit" id="c-paga"></button>
+          <p class="errore" id="troppi" role="alert" hidden>Per più di 20 pezzi serve un preventivo. <a href="./?lavoro=portachiavi#preventivo">Chiedilo qui</a></p>
+          <p class="conto-email">Paghi sulla pagina sicura di Stripe. Per la consegna calcola almeno una settimana.</p>
+          <p class="conto-nota">Ordinando accetti le <a href="condizioni.html">condizioni di vendita</a>. Uso i tuoi dati solo per l'ordine: <a href="legale.html#privacy">informativa privacy</a></p>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/cassa.js"></script>
+</body>
+</html>

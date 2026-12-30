@@ -9,7 +9,7 @@ const FR = {
   "Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco in tutta la Svizzera.":
     "Je suis en Suisse romande et j'imprime des porte-clés, des cadeaux, des plaquettes et des pièces sur mesure, aussi en plusieurs couleurs. J'envoie dans toute la Suisse.",
   "Anteprima 3D del portachiavi": "Aperçu 3D du porte-clés", "Crea il tuo portachiavi": "Créez votre porte-clés",
-  "La tua scritta": "Votre texte", "Base": "Base", "Lettere": "Lettres", "Ordina questo, da": "Commander, dès",
+  "La tua scritta": "Votre texte", "Base": "Base", "Lettere": "Lettres", "Aggiungi al carrello,": "Ajouter au panier,",
   "Cambia le misure o scarica il file": "Modifier les dimensions ou télécharger le fichier", "Cambia le misure": "Modifier les dimensions",
   "Altezza lettere": "Hauteur des lettres", "Spessore base": "Épaisseur de la base", "Rilievo lettere": "Relief des lettres",
   "Foro per l'anello": "Trou pour l'anneau", "Hai una stampante? Il file è gratis.": "Vous avez une imprimante ? Le fichier est gratuit.",
@@ -39,8 +39,8 @@ const FR = {
 
   // Preventivo
   "Ordina o chiedi un preventivo": "Commandez ou demandez un devis",
-  "I portachiavi li ordini e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.":
-    "Les porte-clés se commandent et se paient tout de suite. Pour les autres travaux, vous voyez une estimation, vous m'envoyez la demande et je vous réponds par e-mail avec le prix définitif : dans ce cas, vous ne payez rien maintenant.",
+  "I portachiavi li metti nel carrello e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.":
+    "Les porte-clés vont dans le panier et se paient tout de suite. Pour les autres travaux, vous voyez une estimation, vous m'envoyez la demande et je vous réponds par e-mail avec le prix définitif : dans ce cas, vous ne payez rien maintenant.",
   "Che lavoro ti serve?": "De quel travail avez-vous besoin ?", "Dimensione": "Dimensions", "Quantità": "Quantité", "Peso stimato in grammi": "Poids estimé en grammes",
   "Ore di modellazione": "Heures de modélisation", "Materiale": "Matériau", "Colori": "Couleurs", "Aggiunte": "Options",
   "Fino a 10 cm": "Jusqu'à 10 cm", "Fino a 20 cm": "Jusqu'à 20 cm", "Fino a 25 cm": "Jusqu'à 25 cm", "Fino a 8 cm": "Jusqu'à 8 cm", "Fino a 15 cm": "Jusqu'à 15 cm",
@@ -65,8 +65,8 @@ const FR = {
   "Una foto supera i 5 MB. Scegline una più leggera o salvala in JPG.": "Une photo dépasse 5 Mo. Choisissez-en une plus légère ou enregistrez-la en JPG.",
   "Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.":
     "Demande envoyée. Votre numéro est {n} : vous recevez une confirmation automatique, puis je vous réponds avec le prix définitif. Si vous ne la trouvez pas, regardez dans les courriers indésirables.",
-  'Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, con foro.': 'Porte-clés avec le texte "{t}", base couleur {b}, lettres couleur {l}, hauteur {h} mm, avec trou.',
-  'Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, senza foro.': 'Porte-clés avec le texte "{t}", base couleur {b}, lettres couleur {l}, hauteur {h} mm, sans trou.',
+  'Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, base {s} mm, rilievo {i} mm, con foro.': 'Porte-clés avec le texte "{t}", base couleur {b}, lettres couleur {l}, hauteur {h} mm, base {s} mm, relief {i} mm, avec trou.',
+  'Portachiavi con la scritta "{t}", base color {b}, lettere color {l}, altezza {h} mm, base {s} mm, rilievo {i} mm, senza foro.': 'Porte-clés avec le texte "{t}", base couleur {b}, lettres couleur {l}, hauteur {h} mm, base {s} mm, relief {i} mm, sans trou.',
   'Scritta, colori e quantità. Per esempio: 20 portachiavi "Festa 2027", base verde, lettere bianche': 'Texte, couleurs et quantité. Par exemple : 20 porte-clés "Fête 2027", base verte, lettres blanches',
   'Testo, misure, colori e dove andrà messa. Per esempio: targhetta per la porta "Famiglia Rossi", 15 cm, blu e bianca': 'Texte, dimensions, couleurs et emplacement. Par exemple : plaquette de porte "Famille Favre", 15 cm, bleue et blanche',
   "Che oggetto vuoi, per chi è, colori e misure. Per esempio: vaso alto 15 cm, rosa": "Quel objet, pour qui, couleurs et dimensions. Par exemple : vase de 15 cm de haut, rose",
@@ -76,6 +76,16 @@ const FR = {
   "Materiale, colore e uso del pezzo. Incolla qui sotto il link al file STL o 3MF": "Matériau, couleur et usage de la pièce. Collez ci-dessous le lien vers le fichier STL ou 3MF",
   "Cosa devo disegnare, con le misure principali. Aggiungi uno schizzo o una foto": "Ce que je dois dessiner, avec les mesures principales. Ajoutez un croquis ou une photo",
   "Raccontami cosa ti serve, con misure e colori se li conosci": "Expliquez-moi ce qu'il vous faut, avec mesures et couleurs si vous les connaissez",
+
+  // Carrello
+  "Carrello": "Panier", "Carrello, Layer Zero": "Panier, Layer Zero", "Prezzo": "Prix", "Aggiungi al carrello": "Ajouter au panier", "Aggiunto al carrello": "Ajouté au panier", "Vai al carrello": "Voir le panier", "Chiudi": "Fermer",
+  "Il browser non permette di salvare il carrello. Disattiva la navigazione privata e riprova.": "Le navigateur ne permet pas d'enregistrer le panier. Désactivez la navigation privée et réessayez.",
+  "Il carrello è vuoto.": "Le panier est vide.", "Crea un portachiavi": "Créer un porte-clés", "Aggiungi un altro portachiavi": "Ajouter un autre porte-clés",
+  "Dove lo spedisco?": "Où l'envoyer ?", "Note per l'ordine, facoltative": "Remarques, facultatif", "Note": "Remarques", "Prodotti": "Articles", "Spedizione in Svizzera": "Livraison en Suisse",
+  "Per più di 20 pezzi serve un preventivo.": "Pour plus de 20 pièces, il faut un devis.", "Chiedilo qui": "Demandez-le ici",
+  "Paghi sulla pagina sicura di Stripe. Per la consegna calcola almeno una settimana.": "Vous payez sur la page sécurisée de Stripe. Comptez au moins une semaine pour la livraison.",
+  "Ordinando accetti le": "En commandant, vous acceptez les", ". Uso i tuoi dati solo per l'ordine:": ". J'utilise vos données uniquement pour la commande :",
+  "Ordine ricevuto": "Commande reçue", "Torna al sito": "Retour au site", "Un pezzo in meno": "Une pièce de moins", "Un pezzo in più": "Une pièce de plus", "Articolo {n}": "Article {n}",
 
   // Email
   "Ordine {r}: {l}, {n}": "Commande {r} : {l}, {n}", "Se non hai ancora pagato, usa questo link": "Si vous n'avez pas encore payé, utilisez ce lien",
@@ -89,7 +99,7 @@ const FR = {
     "Bonjour, j'ai bien reçu votre demande de devis {r}. Je l'examine et je vous réponds avec le prix définitif et les délais. Le prix ci-dessous est une estimation : ce n'est pas encore une commande et vous ne payez rien maintenant. Pour la livraison en Suisse, comptez au moins une semaine. À bientôt, Andrea Mattia, Layer Zero",
 
   // Come funziona
-  "I portachiavi si pagano alla fine dell'ordine e poi li stampo. Per tutti gli altri lavori:": "Les porte-clés se paient à la fin de la commande, puis je les imprime. Pour tous les autres travaux :",
+  "I portachiavi li paghi dal carrello e poi li stampo. Per tutti gli altri lavori:": "Les porte-clés se paient depuis le panier, puis je les imprime. Pour tous les autres travaux :",
   "Mi mandi la richiesta": "Vous m'envoyez la demande", "Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.": "Avec le formulaire ci-dessus, une description et au moins une photo ou un croquis.",
   "Ti confermo prezzo e tempi": "Je confirme prix et délais", "Ricevi un'email con il preventivo definitivo e il link per pagare.": "Vous recevez un e-mail avec le devis définitif et le lien de paiement.",
   "Paghi online": "Vous payez en ligne", "Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.": "Avec le lien que je vous envoie après la confirmation, sur la page sécurisée du service de paiement.",

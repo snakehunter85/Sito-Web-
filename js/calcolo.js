@@ -6,9 +6,10 @@ const perc = (v) => `${Math.round(v * 100)}%`;
 
 /**
  * scelta: { lavoro, taglia, quantita, grammi, ore, materiale, multicolore, extra: [] }
+ * "quantitaPerSconto" serve al carrello, dove lo sconto conta tutti i pezzi dello stesso tipo.
  * Restituisce { righe: [[testo, importo, valori]], totale } in CHF; totale è null se su richiesta.
  */
-export function calcola(scelta, spedizione) {
+export function calcola(scelta, spedizione, quantitaPerSconto) {
   const lavoro = LAVORI[scelta.lavoro];
   if (lavoro.suRichiesta) return { righe: [], totale: null };
 
@@ -32,7 +33,7 @@ export function calcola(scelta, spedizione) {
       if (lavoro.taglie) pezzo = (lavoro.taglie[scelta.taglia] || Object.values(lavoro.taglie)[0])[1];
       else {
         pezzo = lavoro.prezzo;
-        for (const [min, p] of lavoro.scaglioni) if (quantita >= min) pezzo = p;
+        for (const [min, p] of lavoro.scaglioni) if ((quantitaPerSconto || quantita) >= min) pezzo = p;
       }
       pezzo *= 1 + supplemento;
       if (multi) pezzo = lavoro.coloriInclusi ? pezzo + 1 : pezzo * (1 + MULTICOLORE);
@@ -43,7 +44,7 @@ export function calcola(scelta, spedizione) {
 
     if (lavoro.taglie) {
       let sconto = 0;
-      for (const [min, s] of SCONTI_QUANTITA) if (quantita >= min) sconto = s;
+      for (const [min, s] of SCONTI_QUANTITA) if ((quantitaPerSconto || quantita) >= min) sconto = s;
       if (sconto) {
         righe.push(["Sconto quantità {n}", -somma * sconto, { n: perc(sconto) }]);
         somma -= somma * sconto;

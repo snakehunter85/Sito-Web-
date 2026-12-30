@@ -22,6 +22,7 @@
   <header class="testata">
     <div class="largo testata-riga">
       <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Principale">
         <a href="#prezzi">Prezzi</a>
@@ -49,7 +50,7 @@
           <fieldset class="bobine"><legend>Base</legend><div id="k-base-colori"></div></fieldset>
           <fieldset class="bobine"><legend>Lettere</legend><div id="k-testo-colori"></div></fieldset>
           <div class="azioni">
-            <button class="btn btn-scuro" type="submit">Ordina questo, da <span data-chf="4"></span></button>
+            <button class="btn btn-scuro" type="submit">Aggiungi al carrello, <span data-chf="4"></span></button>
             <span class="misure" id="k-misure" aria-live="polite"></span>
           </div>
           <details class="regola">
@@ -88,9 +89,8 @@
     <section id="preventivo" class="sezione sezione-tinta">
       <div class="largo">
         <h2>Ordina o chiedi un preventivo</h2>
-        <p class="sotto">I portachiavi li ordini e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.</p>
+        <p class="sotto">I portachiavi li metti nel carrello e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.</p>
         <p class="esito" id="esito" role="status" hidden></p>
-        <p id="paga-ora" hidden><a class="btn btn-verde paga-ora"></a></p>
 
         <form class="modulo" id="modulo" novalidate>
           <div class="modulo-campi">
@@ -114,7 +114,8 @@
               <div class="foto" id="q-anteprime"></div>
               <label class="foto-aggiungi" id="q-aggiungi"><input type="file" id="q-foto" accept="image/*" multiple aria-describedby="foto-aiuto">Aggiungi una foto</label>
             </div>
-            <label>Link a un file 3D, se ce l'hai<input name="link_file" type="url" placeholder="https://"></label>
+            <label id="r-link">Link a un file 3D, se ce l'hai<input name="link_file" type="url" placeholder="https://"></label>
+            <div id="r-dati">
             <div class="coppia">
               <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
               <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -125,6 +126,7 @@
               <label>NPA<input name="npa" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" title="Quattro cifre, per esempio 1957" required></label>
               <label>Località<input name="localita" autocomplete="address-level2" required></label>
             </fieldset>
+            </div>
             <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
 
@@ -135,8 +137,8 @@
             <dl id="righe"></dl>
             <button class="btn btn-verde" type="submit" id="invia"></button>
             <p class="errore" id="errore" role="alert" hidden></p>
-            <p class="conto-email">Preferisci la tua posta? <a id="scrivi-email" href="#">Scrivimi un'email già compilata</a> a <span class="notranslate" translate="no" id="mio-indirizzo"></span></p>
-            <p class="conto-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>. Valgono le <a href="condizioni.html">condizioni di vendita</a>.</p>
+            <p class="conto-email" id="r-email">Preferisci la tua posta? <a id="scrivi-email" href="#">Scrivimi un'email già compilata</a> a <span class="notranslate" translate="no" id="mio-indirizzo"></span></p>
+            <p class="conto-nota" id="r-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>. Valgono le <a href="condizioni.html">condizioni di vendita</a>.</p>
           </aside>
         </form>
       </div>
@@ -145,7 +147,7 @@
     <section id="come-funziona" class="sezione">
       <div class="largo">
         <h2>Come funziona</h2>
-        <p class="sotto">I portachiavi si pagano alla fine dell'ordine e poi li stampo. Per tutti gli altri lavori:</p>
+        <p class="sotto">I portachiavi li paghi dal carrello e poi li stampo. Per tutti gli altri lavori:</p>
         <ol class="passi">
           <li><h3>Mi mandi la richiesta</h3><p>Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.</p></li>
           <li><h3>Ti confermo prezzo e tempi</h3><p>Ricevi un'email con il preventivo definitivo e il link per pagare.</p></li>
@@ -186,6 +188,12 @@
       <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
     </div>
   </footer>
+
+  <div class="aggiunto" id="aggiunto" role="status" hidden>
+    <span id="aggiunto-testo"></span>
+    <a class="btn btn-verde" id="aggiunto-vai" href="carrello.html">Vai al carrello</a>
+    <button type="button" class="close" id="aggiunto-chiudi" aria-label="Chiudi">×</button>
+  </div>
 
   <div id="google_translate_element" hidden></div>
   <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
