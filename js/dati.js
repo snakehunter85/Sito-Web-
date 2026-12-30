@@ -11,6 +11,9 @@ export const PAGAMENTI = {
   paypal: "",               // da paypal.me/tuonome
 };
 
+// Pagamenti in euro. "margine" copre i costi di cambio: 0.02 aggiunge il 2%, 0 usa il cambio BCE puro.
+export const EURO = { margine: 0 };
+
 // "scrivi": suggerimento mostrato nella descrizione del preventivo.
 // "da": prezzo di partenza mostrato nel listino.
 // "taglie": [descrizione, prezzo al pezzo].

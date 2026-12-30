@@ -209,3 +209,4 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .lavori label { flex: 1 1 14rem; }
 .lavori span { height: 100%; font-weight: 600; }
 @media (max-width: 34rem) { .lavori label { flex-basis: 100%; } .scelte.lavori { gap: 0.45rem; } }
+.da-pagare { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }

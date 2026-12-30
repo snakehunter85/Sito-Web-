@@ -33,6 +33,9 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 Ogni email di richiesta contiene il link da mandare al cliente, con importo e numero già inseriti:
 `…/?paga=IMPORTO&rif=NUMERO#pagamento`
 
+L'importo è sempre in CHF. Il cliente può scegliere gli euro: la conversione usa il cambio BCE del giorno.
+Con `&valuta=EUR` la pagina si apre già in euro. Il margine di cambio si imposta in `js/dati.js` (`EURO`).
+
 ## Licenze
 
 three.js: MIT (`vendor/three/LICENSE`). Fira Sans: SIL OFL (`assets/fonts/OFL.txt`).

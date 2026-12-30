@@ -1,6 +1,6 @@
 import { EMAIL, PAGAMENTI, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
-import { chf, prezzo, valuta, spedizione, nomePaese, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
+import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro, cambioEuro, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
 
 const $ = (id) => document.getElementById(id);
 const parametri = new URLSearchParams(location.search);
@@ -41,11 +41,18 @@ $("paese").addEventListener("change", (e) => scegliPaese(e.target.value));
 
 const vai = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
+function testoCambio() {
+  const { valore, data } = cambioEuro();
+  return `Cambio ${data ? `del ${data}` : "indicativo"}: 1 CHF = ${valore} EUR.`;
+}
 function scriviPrezzi() {
   document.querySelectorAll("[data-chf]").forEach((e) => { e.textContent = prezzo(+e.dataset.chf); });
   const s = spedizione();
   $("nota-spedizione").textContent = `Spedizione, ${nomePaese()}: ${prezzo(s.chf)}${s.dazi ? ", eventuali dazi e IVA d'importazione esclusi" : ""}.`;
   $("nota-cambio").hidden = valuta() === "CHF";
+  $("nota-cambio").textContent = valuta() === "EUR"
+    ? `Puoi pagare in euro o in franchi svizzeri. ${testoCambio()}`
+    : "I prezzi in questa valuta sono indicativi. Puoi pagare in franchi svizzeri o in euro.";
 }
 
 // ---------- Portachiavi ----------
@@ -166,7 +173,7 @@ function aggiorna() {
   const { righe, totale } = calcola(leggiScelta(), spedizione());
   const su = totale == null;
   $("totale").textContent = su ? "Su richiesta" : prezzo(totale);
-  $("totale-chf").textContent = !su && valuta() !== "CHF" ? `Pagherai ${chf(totale)}` : su ? "Descrivimi l'idea e ti rispondo con un prezzo." : "";
+  $("totale-chf").textContent = !su ? { CHF: `oppure ${euro(inEuro(totale))}`, EUR: `oppure ${chf(totale)}` }[valuta()] || `Pagherai ${chf(totale)} o ${euro(inEuro(totale))}` : "Descrivimi l'idea e ti rispondo con un prezzo.";
   $("righe").replaceChildren(...righe.map(([t, v]) => crea("div", {}, crea("dt", { textContent: t }), crea("dd", { textContent: segno(v, prezzo) }))));
   document.querySelectorAll("[data-piu]").forEach((e) => { e.textContent = `+${prezzo(+e.dataset.piu)} al pezzo`; });
 }
@@ -183,7 +190,7 @@ function riassunto(s, totale) {
     ...(l.alGrammo && { "Peso stimato": `${s.grammi} g` }),
     ...(l.orario && { "Ore di modellazione": s.ore }),
     ...(s.extra.length && { Aggiunte: s.extra.map((x) => EXTRA[x].nome).join(", ") }),
-    "Stima totale": totale == null ? "Su richiesta" : chf(totale),
+    "Stima totale": totale == null ? "Su richiesta" : `${chf(totale)}, pari a ${euro(inEuro(totale))} (${testoCambio().replace(/\.$/, "")})`,
     "Paese di spedizione": nomePaese(),
   };
 }
@@ -275,7 +282,7 @@ modulo.addEventListener("submit", (e) => {
     ...riassunto(s, totale), Descrizione: f.get("descrizione"),
     "Link file 3D": f.get("link_file") || "-",
     Dettagli: righe.map(([t, v]) => `${t}: ${segno(v, chf)}`).join("\n") || "-",
-    "Link di pagamento da mandare al cliente (correggi l'importo se cambia)": indirizzo({ paga: totale ?? "", rif }, "pagamento"),
+    "Link di pagamento da mandare al cliente (se il prezzo cambia correggi l'importo in CHF dopo paga=, gli euro si calcolano da soli)": indirizzo({ paga: totale ?? "", rif, ...(valuta() === "EUR" && { valuta: "EUR" }) }, "pagamento"),
   };
   // FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente su questa pagina.
   const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL}`, enctype: "multipart/form-data", hidden: true });
@@ -298,14 +305,23 @@ window.addEventListener("pageshow", () => { $("invia").disabled = false; $("invi
 // ---------- Pagamento ----------
 const paga = $("paga");
 const pulito = (v) => v.trim().replace(/^@/, "").replace(/[^\w.-]/g, "");
+scelte($("paga-valuta"), "valuta", [["CHF", "Franchi svizzeri"], ["EUR", "Euro"]]);
+if (parametri.get("valuta") === "EUR" || (!parametri.get("valuta") && valuta() === "EUR")) paga.elements.valuta.value = "EUR";
 function scriviPagamento() {
   const importo = Math.max(0, parseFloat(paga.elements.importo.value) || 0);
   const rif = pulito(paga.elements.rif.value);
+  const inEur = paga.elements.valuta.value === "EUR";
+  const cifra = inEur ? inEuro(importo) : importo;
+  const testo = inEur ? euro(cifra) : chf(cifra);
   const metodi = [
     PAGAMENTI.revolut && ["carta, Apple Pay o Revolut", `https://revolut.me/${pulito(PAGAMENTI.revolut)}`],
-    PAGAMENTI.paypal && ["PayPal", `https://paypal.me/${pulito(PAGAMENTI.paypal)}${importo ? `/${importo.toFixed(2)}CHF` : ""}`],
+    PAGAMENTI.paypal && ["PayPal", `https://paypal.me/${pulito(PAGAMENTI.paypal)}${importo ? `/${cifra.toFixed(2)}${inEur ? "EUR" : "CHF"}` : ""}`],
   ].filter(Boolean);
-  $("paga-nota").textContent = `Nella pagina che si apre inserisci ${importo ? chf(importo) : "l'importo confermato"} e scrivi ${rif || "il numero del preventivo"} nella nota.`;
+  $("da-pagare").hidden = !importo;
+  $("da-pagare").textContent = `Da pagare: ${testo}`;
+  $("paga-cambio").textContent = !inEur ? "" : cambioEuro().data ? testoCambio()
+    : `${testoCambio()} Il cambio di oggi non è disponibile: chiedimi conferma dell'importo prima di pagare.`;
+  $("paga-nota").textContent = `Nella pagina che si apre inserisci ${importo ? testo : "l'importo confermato"}, controlla che la valuta sia ${inEur ? "EUR" : "CHF"} e scrivi ${rif || "il numero del preventivo"} nella nota.`;
   $("paga-metodi").replaceChildren(...metodi.map(([nome, href]) =>
     crea("a", { className: "btn btn-scuro", href, target: "_blank", rel: "noopener", textContent: `Paga con ${nome}` })));
 }
@@ -322,7 +338,7 @@ function scriviCosti() {
 costi.addEventListener("input", scriviCosti);
 
 // ---------- Avvio ----------
-window.addEventListener("cambiopaese", () => { scriviPrezzi(); aggiorna(); });
+window.addEventListener("cambiopaese", () => { scriviPrezzi(); aggiorna(); scriviPagamento(); });
 if (parametri.get("paga")) paga.elements.importo.value = parseFloat(parametri.get("paga")) || "";
 if (parametri.get("rif")) paga.elements.rif.value = pulito(parametri.get("rif")).slice(0, 40);
 impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("lavoro") : "portachiavi");

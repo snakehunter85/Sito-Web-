@@ -1,5 +1,5 @@
 // Paese, valuta e spedizione. Il paese si deduce dal fuso orario del browser, senza servizi esterni.
-import { SPEDIZIONE } from "./dati.js";
+import { SPEDIZIONE, EURO } from "./dati.js";
 
 // codice paese: [valuta, zona di spedizione]
 const PAESI = {
@@ -37,11 +37,11 @@ const FUSI = {
   "Asia/Jerusalem": "IL", "Africa/Johannesburg": "ZA",
 };
 
-// 1 CHF = … Usati se i cambi aggiornati non sono raggiungibili.
+// 1 CHF = … del 29/12/2026. Usati solo se i cambi aggiornati non sono raggiungibili.
 const CAMBI_RISERVA = {
-  CHF: 1, EUR: 1.075, USD: 1.25, GBP: 0.945, PLN: 4.57, CZK: 26.1, HUF: 414, RON: 5.46, SEK: 11.8,
-  DKK: 8.02, NOK: 12.6, TRY: 52.7, CAD: 1.74, MXN: 22.9, BRL: 6.67, AUD: 1.91, NZD: 2.18, JPY: 191,
-  CNY: 8.87, KRW: 1806, INR: 110, SGD: 1.62, AED: 4.58, ILS: 4.09, ZAR: 21.6,
+  CHF: 1, EUR: 1.082, USD: 1.1536, GBP: 0.9026, PLN: 4.7987, CZK: 26.557, HUF: 395.31, RON: 5.7884, SEK: 12.1597,
+  DKK: 8.0889, NOK: 11.5164, TRY: 59.617, CAD: 1.6594, MXN: 22.954, BRL: 6.5531, AUD: 1.7729, NZD: 2.1498, JPY: 187.81,
+  CNY: 7.6978, KRW: 1535.81, INR: 107.95, SGD: 1.5001, AED: 4.237, ILS: 3.8296, ZAR: 20.633,
 };
 
 export const memoria = {
@@ -50,6 +50,7 @@ export const memoria = {
 };
 
 let cambi = { ...CAMBI_RISERVA };
+let dataCambi = "";
 let paese = rileva();
 
 function rileva() {
@@ -83,10 +84,17 @@ function formatta(v, cur) {
 }
 export const chf = (v) => formatta(Math.round(v * 100) / 100, "CHF");
 
-// Prezzo nella valuta del visitatore. Fuori dalla Svizzera è indicativo: si paga in CHF.
+// Importo in euro, al centesimo, con l'eventuale margine di cambio. Vale per listino, preventivo e pagamento.
+export const inEuro = (v) => Math.round(v * cambi.EUR * (1 + EURO.margine) * 100) / 100;
+export const euro = (v) => formatta(v, "EUR");
+// Cambio applicato; "data" è vuota quando si usa quello di riserva.
+export const cambioEuro = () => ({ valore: (cambi.EUR * (1 + EURO.margine)).toFixed(4), data: dataCambi.split("-").reverse().join(".") });
+
+// Prezzo nella valuta del visitatore. Si paga in CHF o in EUR: le altre valute sono indicative.
 export function prezzo(v) {
   const cur = valuta();
   if (cur === "CHF") return chf(v);
+  if (cur === "EUR") return euro(inEuro(v));
   const c = v * (cambi[cur] || CAMBI_RISERVA[cur]);
   return formatta(Math.abs(c) >= 100 ? Math.round(c) : Math.round(c * 100) / 100, cur);
 }
@@ -96,20 +104,20 @@ export function scegliPaese(c) {
   paese = PAESI[c] ? c : "XX";
   memoria.scrivi("lz-paese", paese);
   avvisa();
-  aggiornaCambi();
 }
 
-// Cambi di riferimento BCE, scaricati solo a chi non paga in franchi e tenuti 12 ore.
+// Cambi di riferimento BCE, tenuti in memoria 6 ore.
 export async function aggiornaCambi() {
-  if (valuta() === "CHF") return;
   try {
     const c = JSON.parse(memoria.leggi("lz-cambi") || "null");
-    if (c && Date.now() - c.ora < 12 * 3600e3) { cambi = { ...CAMBI_RISERVA, ...c.rates }; avvisa(); return; }
+    if (c && c.date && Date.now() - c.ora < 6 * 3600e3) { cambi = { ...CAMBI_RISERVA, ...c.rates }; dataCambi = c.date; avvisa(); return; }
     const r = await fetch("https://api.frankfurter.dev/v1/latest?base=CHF");
     if (!r.ok) return;
-    const { rates } = await r.json();
+    const { rates, date } = await r.json();
+    if (!(rates.EUR > 0)) return;
+    dataCambi = date;
     cambi = { ...CAMBI_RISERVA, ...rates };
-    memoria.scrivi("lz-cambi", JSON.stringify({ rates, ora: Date.now() }));
+    memoria.scrivi("lz-cambi", JSON.stringify({ rates, date, ora: Date.now() }));
     avvisa();
   } catch { /* restano i cambi di riserva */ }
 }
