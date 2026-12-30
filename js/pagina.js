@@ -1,4 +1,4 @@
-import { EMAIL, PAGAMENTI, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
+import { EMAIL, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
 import { t, traduciPagina } from "./testi.js";
 import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro, cambioEuro, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
@@ -259,6 +259,7 @@ $("r-foto").addEventListener("drop", (e) => { e.preventDefault(); aggiungiFoto(e
 
 // ---------- Invio ----------
 function mostraErrore(testo) { $("errore").textContent = testo; $("errore").hidden = !testo; }
+const pulito = (v) => v.trim().replace(/[^\w.-]/g, "");
 function riferimento() {
   const d = new Date(), z = (n) => String(n).padStart(2, "0");
   return `LZ-${String(d.getFullYear()).slice(2)}${z(d.getMonth() + 1)}${z(d.getDate())}-${1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000)}`;
@@ -286,7 +287,7 @@ modulo.addEventListener("submit", (e) => {
   const s = leggiScelta(), l = LAVORI[s.lavoro], rif = riferimento();
   const { righe, totale } = calcola(s, spedizione());
   // Il cliente riceve una copia di questi dati con la conferma automatica: niente link di pagamento qui,
-  // si crea dopo la conferma con link-pagamento.html. La conferma richiede il controllo anti-robot di FormSubmit.
+  // si crea dopo la conferma con risposta.html. La conferma richiede il controllo anti-robot di FormSubmit.
   const dati = {
     _subject: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }),
     _template: "table", _replyto: f.get("email"),
@@ -315,32 +316,6 @@ modulo.addEventListener("submit", (e) => {
 // Se il cliente torna indietro col browser, il pulsante deve funzionare di nuovo.
 window.addEventListener("pageshow", () => { $("invia").disabled = false; $("invia").textContent = t("Invia la richiesta"); });
 
-// ---------- Pagamento ----------
-const paga = $("paga");
-const pulito = (v) => v.trim().replace(/^@/, "").replace(/[^\w.-]/g, "");
-scelte($("paga-valuta"), "valuta", [["CHF", "Franchi svizzeri"], ["EUR", "Euro"]]);
-if (parametri.get("valuta") === "EUR" || (!parametri.get("valuta") && valuta() === "EUR")) paga.elements.valuta.value = "EUR";
-function scriviPagamento() {
-  const importo = Math.max(0, parseFloat(paga.elements.importo.value) || 0);
-  const rif = pulito(paga.elements.rif.value);
-  const inEur = paga.elements.valuta.value === "EUR";
-  const cifra = inEur ? inEuro(importo) : importo;
-  const testo = inEur ? euro(cifra) : chf(cifra);
-  const metodi = [
-    PAGAMENTI.revolut && ["Paga con carta, Apple Pay o Revolut", `https://revolut.me/${pulito(PAGAMENTI.revolut)}`],
-    PAGAMENTI.paypal && ["Paga con PayPal", `https://paypal.me/${pulito(PAGAMENTI.paypal)}${importo ? `/${cifra.toFixed(2)}${inEur ? "EUR" : "CHF"}` : ""}`],
-  ].filter(Boolean);
-  $("da-pagare").hidden = !importo;
-  $("da-pagare").textContent = t("Da pagare: {p}", { p: testo });
-  $("paga-cambio").textContent = !inEur ? "" : cambioEuro().data ? testoCambio()
-    : `${testoCambio()} ${t("Il cambio di oggi non è disponibile: chiedimi conferma dell'importo prima di pagare.")}`;
-  $("paga-nota").textContent = t("Nella pagina che si apre inserisci {p}, controlla che la valuta sia {v} e scrivi {r} nella nota.",
-    { p: importo ? testo : t("l'importo confermato"), v: inEur ? "EUR" : "CHF", r: rif || t("il numero del preventivo") });
-  $("paga-metodi").replaceChildren(...metodi.map(([nome, href]) =>
-    crea("a", { className: "btn btn-scuro", href, target: "_blank", rel: "noopener", textContent: t(nome) })));
-}
-paga.addEventListener("input", scriviPagamento);
-
 // ---------- Calcolatore costi ----------
 const costi = $("costi");
 function scriviCosti() {
@@ -354,12 +329,9 @@ function scriviCosti() {
 costi.addEventListener("input", scriviCosti);
 
 // ---------- Avvio ----------
-window.addEventListener("cambiopaese", () => { scriviPrezzi(); aggiorna(); scriviPagamento(); });
-if (parametri.get("paga")) paga.elements.importo.value = parseFloat(parametri.get("paga")) || "";
-if (parametri.get("rif")) paga.elements.rif.value = pulito(parametri.get("rif")).slice(0, 40);
+window.addEventListener("cambiopaese", () => { scriviPrezzi(); aggiorna(); });
 impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("lavoro") : "portachiavi");
 scriviPrezzi();
-scriviPagamento();
 scriviCosti();
 aggiornaCambi();
 if (parametri.get("inviato")) {

@@ -5,12 +5,6 @@
 
 export const EMAIL = "mattia_a@hotmail.com"; // dove arrivano le richieste di preventivo
 
-// Lascia vuoto "" il metodo che non usi: non verrà mostrato.
-export const PAGAMENTI = {
-  revolut: "andreamattiaa", // da revolut.me/andreamattiaa
-  paypal: "",               // da paypal.me/tuonome
-};
-
 // Pagamenti in euro. "margine" copre i costi di cambio: 0.02 aggiunge il 2%, 0 usa il cambio BCE puro.
 export const EURO = { margine: 0 };
 

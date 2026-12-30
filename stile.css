@@ -154,12 +154,10 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .calcolatore form { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.1rem; padding-block: 1rem; }
 .calcolatore output { grid-column: 1 / -1; font-weight: 600; }
 
-.pagamento { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: start; }
-.pagamento form { display: grid; gap: 1.1rem; }
 
 .piede { background: var(--nero); color: #fff; padding-block: 2rem; }
 .piede .largo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
-.piede a + a { margin-left: 1.25rem; }
+.piede p:last-child { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
 .piede :focus-visible { outline-color: var(--smeraldo); }
 
 .lang-toast { position: fixed; left: 1rem; bottom: 1rem; z-index: 9; display: flex; align-items: center; gap: 0.9rem; max-width: calc(100vw - 2rem); padding: 0.75rem 0.9rem 0.75rem 1.1rem; background: #fff; border: 2px solid var(--nero); border-radius: 4px; }
@@ -193,7 +191,7 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
   .intro { font-size: 1.0625rem; margin-top: 0.9rem; }
   .scena { margin: 0.5rem -1.25rem 0; height: 17rem; min-height: 0; }
   .crea { margin-top: 0.5rem; max-width: none; }
-  .macchina, .pagamento { grid-template-columns: 1fr; }
+  .macchina { grid-template-columns: 1fr; }
 }
 @media (max-width: 34rem) {
   .passi { grid-template-columns: 1fr; }
@@ -211,7 +209,6 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .lavori label { flex: 1 1 14rem; }
 .lavori span { height: 100%; font-weight: 600; }
 @media (max-width: 34rem) { .lavori label { flex-basis: 100%; } .scelte.lavori { gap: 0.45rem; } }
-.da-pagare { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .apertura .btn { background: var(--smeraldo); border-color: var(--smeraldo); color: var(--nero); }
 .apertura .btn:hover { background: #3ccfa1; border-color: #3ccfa1; }
 .apertura input[type="range"], .apertura input[type="checkbox"] { accent-color: var(--smeraldo); }

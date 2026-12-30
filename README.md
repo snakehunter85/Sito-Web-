@@ -6,8 +6,9 @@ Sito per il servizio di stampa 3D. HTML, CSS e JavaScript, senza installazioni n
 
 | Cosa | Dove |
 |---|---|
-| Prezzi, sconti, spedizione, colori, email, pagamenti | `js/dati.js` |
+| Prezzi, sconti, spedizione, colori, email | `js/dati.js` |
 | Testi della pagina | `index.html` |
+| Condizioni di vendita | `condizioni.html` e `condizioni-fr.html` |
 | Note legali e privacy | `legale.html` e `legale-fr.html` |
 | Colori e aspetto del sito | inizio di `stile.css` |
 
@@ -23,7 +24,7 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 
 ## Pubblicarlo
 
-1. Fai controllare `legale.html`.
+1. Fai controllare `legale.html` e `condizioni.html`.
 2. Su GitHub: **Settings > Pages > Source: GitHub Actions**. Con un repository privato serve un piano GitHub a pagamento.
 3. **Actions > Pubblica il sito > Run workflow**. La pubblicazione parte solo a mano.
 4. Invia una richiesta di prova: FormSubmit manda un'email con un link da cliccare per attivare il modulo.
@@ -31,10 +32,11 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 ## Rispondere a un preventivo
 
 1. Arriva la richiesta; il cliente riceve una conferma automatica con una copia dei dati.
-2. Decidi il prezzo e apri `link-pagamento.html` sul sito pubblicato: scrivi importo e numero, copia la risposta e mandala.
-3. Il cliente paga in CHF o in EUR. Gli euro si calcolano al cambio BCE del giorno; il margine si imposta in `js/dati.js` (`EURO`).
+2. Decidi il prezzo e apri `risposta.html` sul sito pubblicato.
+3. Crea un link di pagamento su Stripe con l'importo indicato, incollalo nella pagina, copia la risposta e mandala.
 
-La pagina `link-pagamento.html` non è collegata dal sito, ma chi ne conosce l'indirizzo può aprirla. Non contiene dati riservati.
+`risposta.html` non è collegata dal sito, ma chi ne conosce l'indirizzo può aprirla. Non contiene dati riservati.
+Il margine sul cambio in euro si imposta in `js/dati.js` (`EURO`).
 
 ## Lingue
 

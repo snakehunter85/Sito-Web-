@@ -3,7 +3,7 @@
 const FR = {
   // Testata e apertura
   "Vai al contenuto": "Aller au contenu", "Menu": "Menu", "Principale": "Principal", "Prezzi": "Tarifs", "Preventivo": "Devis",
-  "Come funziona": "Comment ça marche", "Pagamento": "Paiement",
+  "Come funziona": "Comment ça marche",
   "Layer Zero, stampa 3D su misura in Svizzera romanda": "Layer Zero, impression 3D sur mesure en Suisse romande",
   "Scrivi un nome,": "Écrivez un nom,", "te lo stampo in 3D": "je l'imprime en 3D",
   "Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco in tutta la Svizzera.":
@@ -58,7 +58,7 @@ const FR = {
   "1 pezzo": "1 pièce", "{n} pezzi": "{n} pièces", "Sconto quantità {n}": "Rabais de quantité {n}", "Modellazione, {n} h": "Modélisation, {n} h", "Urgenza {n}": "Urgence {n}", "Spedizione": "Livraison",
   "Invia la richiesta": "Envoyer la demande", "Invio in corso…": "Envoi en cours…",
   "Preferisci la tua posta?": "Vous préférez votre messagerie ?", "Scrivimi un'email già compilata": "Écrivez-moi un e-mail déjà rempli", "a": "à",
-  "Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'": "En envoyant, vous acceptez que j'utilise vos données pour vous répondre, comme expliqué dans la ", "informativa privacy": "déclaration de confidentialité",
+  "Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'": "En envoyant, vous acceptez que j'utilise vos données pour vous répondre, comme expliqué dans la ", "informativa privacy": "déclaration de confidentialité", ". Valgono le": ". Les", "condizioni di vendita": "conditions de vente", ".": " s'appliquent.",
   "Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo.": "Il manque une photo ou un dessin. Ajoutez-en au moins un et envoyez à nouveau.",
   "Una foto supera i 5 MB. Scegline una più leggera o salvala in JPG.": "Une photo dépasse 5 Mo. Choisissez-en une plus légère ou enregistrez-la en JPG.",
   "Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.":
@@ -85,7 +85,7 @@ const FR = {
   // Come funziona
   "Mi mandi la richiesta": "Vous m'envoyez la demande", "Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.": "Avec le formulaire ci-dessus, une description et au moins une photo ou un croquis.",
   "Ti confermo prezzo e tempi": "Je confirme prix et délais", "Ricevi un'email con il preventivo definitivo e il link per pagare.": "Vous recevez un e-mail avec le devis définitif et le lien de paiement.",
-  "Paghi online": "Vous payez en ligne", "In franchi svizzeri o in euro, con carta, Apple Pay o Revolut.": "En francs suisses ou en euros, par carte, Apple Pay ou Revolut.",
+  "Paghi online": "Vous payez en ligne", "Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.": "Avec le lien que je vous envoie après la confirmation, sur la page sécurisée du service de paiement.",
   "Stampo e spedisco": "J'imprime et j'envoie", "Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.": "Votre objet part par la Poste depuis la Suisse romande. Comptez au moins une semaine pour la livraison.",
   "La stampante": "L'imprimante", "Lavoro con una Bambu Lab A1 Combo, che cambia filamento da sola e stampa fino a 4 colori nello stesso pezzo.": "Je travaille avec une Bambu Lab A1 Combo, qui change de filament toute seule et imprime jusqu'à 4 couleurs dans la même pièce.",
   "Misura massima": "Taille maximale", "Materiali": "Matériaux", "Colori per pezzo": "Couleurs par pièce", "Fino a 4": "Jusqu'à 4",
@@ -93,15 +93,8 @@ const FR = {
   "Peso del pezzo (g)": "Poids de la pièce (g)", "Filamento (CHF/kg)": "Filament (CHF/kg)", "Durata (ore)": "Durée (heures)", "Consumo (W)": "Consommation (W)", "Energia (CHF/kWh)": "Énergie (CHF/kWh)", "Scarti (%)": "Pertes (%)",
   "{t} in tutto: {f} di filamento ({g} g) e {c} di corrente.": "{t} au total : {f} de filament ({g} g) et {c} d'électricité.",
 
-  // Pagamento e piede
-  "Paga un preventivo confermato": "Payer un devis confirmé",
-  "Usa questa parte solo dopo aver ricevuto la mia email con il prezzo definitivo. Si apre la pagina sicura del servizio di pagamento: i dati della carta non passano da questo sito.":
-    "Utilisez cette partie seulement après avoir reçu mon e-mail avec le prix définitif. La page sécurisée du service de paiement s'ouvre : les données de la carte ne passent pas par ce site.",
-  "Importo confermato, in CHF": "Montant confirmé, en CHF", "Numero del preventivo": "Numéro du devis", "In che valuta vuoi pagare?": "Dans quelle monnaie voulez-vous payer ?", "Franchi svizzeri": "Francs suisses", "Euro": "Euros",
-  "Da pagare: {p}": "À payer : {p}", "Il cambio di oggi non è disponibile: chiedimi conferma dell'importo prima di pagare.": "Le cours du jour n'est pas disponible : demandez-moi de confirmer le montant avant de payer.",
-  "Nella pagina che si apre inserisci {p}, controlla che la valuta sia {v} e scrivi {r} nella nota.": "Sur la page qui s'ouvre, saisissez {p}, vérifiez que la monnaie est {v} et écrivez {r} dans la note.",
-  "l'importo confermato": "le montant confirmé", "il numero del preventivo": "le numéro du devis", "Paga con carta, Apple Pay o Revolut": "Payer par carte, Apple Pay ou Revolut", "Paga con PayPal": "Payer avec PayPal",
-  "Layer Zero, stampa 3D in Svizzera romanda": "Layer Zero, impression 3D en Suisse romande", "Note legali": "Mentions légales", "Privacy": "Confidentialité",
+  // Piede
+  "Layer Zero, stampa 3D in Svizzera romanda": "Layer Zero, impression 3D en Suisse romande", "Note legali": "Mentions légales", "Condizioni di vendita": "Conditions de vente", "Privacy": "Confidentialité",
 };
 
 export const francese = window.LINGUA === "fr";
@@ -120,9 +113,9 @@ export function traduciPagina() {
     const n = giro.currentNode;
     if (/^(SCRIPT|STYLE|OPTION)$/.test(n.parentNode.nodeName) || n.parentNode.closest(".notranslate")) continue;
     const chiave = n.data.trim().replace(/\s+/g, " ");
-    if (chiave && chiave in FR) n.data = n.data.replace(n.data.trim(), () => FR[chiave].trimEnd());
+    if (chiave && chiave in FR) n.data = n.data.replace(n.data.trim(), () => FR[chiave]);
     else if (chiave && !/^[\d\s,×.cm]+$|^PLA|^Layer Zero$/.test(chiave)) console.warn("Manca il francese:", chiave);
   }
   for (const a of ["aria-label", "placeholder", "title"]) document.querySelectorAll(`[${a}]`).forEach((e) => { if (e.getAttribute(a) in FR) e.setAttribute(a, FR[e.getAttribute(a)]); });
-  document.querySelectorAll('a[href^="legale.html"]').forEach((l) => { l.href = l.getAttribute("href").replace("legale", "legale-fr"); });
+  document.querySelectorAll('a[href^="legale.html"], a[href^="condizioni.html"]').forEach((l) => { l.href = l.getAttribute("href").replace(".html", "-fr.html"); });
 }
