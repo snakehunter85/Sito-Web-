@@ -3,12 +3,6 @@
 const FR = {
   // Testata e apertura
   "Vai al contenuto": "Aller au contenu", "Menu": "Menu", "Principale": "Principal", "Prezzi": "Tarifs", "Ordina": "Commander",
-  "Esempi": "Exemples", "Alcuni lavori che ho stampato": "Quelques pièces que j'ai imprimées",
-  "Pezzi usciti dalla mia stampante. Tocca una foto per chiedere qualcosa di simile.": "Des pièces sorties de mon imprimante. Touchez une photo pour demander quelque chose de semblable.",
-  "Statuina di un lupo": "Figurine de loup", "Stampata in un solo colore, bianco opaco": "Imprimée en une seule couleur, blanc mat",
-  "Portachiavi con nome e zampa": "Porte-clés avec prénom et patte", "Sagomato attorno alla scritta, in due colori": "Découpé autour du texte, en deux couleurs",
-  "Statuina di un lupo su una base di roccia, stampata in bianco": "Figurine de loup sur un socle rocheux, imprimée en blanc",
-  "Portachiavi rosso scuro con il nome Daniela in bianco e una zampa": "Porte-clés rouge foncé avec le prénom Daniela en blanc et une patte",
   "Come funziona": "Comment ça marche",
   "Layer Zero, stampa 3D su misura in Svizzera romanda": "Layer Zero, impression 3D sur mesure en Suisse romande",
   "Scrivi un nome,": "Écrivez un nom,", "te lo stampo in 3D": "je l'imprime en 3D",
@@ -108,11 +102,16 @@ const FR = {
 
   // Come funziona
   "I portachiavi li paghi dal carrello e poi li stampo. Per tutti gli altri lavori:": "Les porte-clés se paient depuis le panier, puis je les imprime. Pour tous les autres travaux :",
-  "Mi mandi la richiesta": "Vous m'envoyez la demande", "Dalla pagina Ordina, con una descrizione e almeno una foto o uno schizzo.": "Depuis la page Commander, avec une description et au moins une photo ou un croquis.",
+  "Mi mandi la richiesta": "Vous m'envoyez la demande", "Dalla pagina Preventivi e prezzi, con una descrizione e almeno una foto o uno schizzo.": "Depuis la page Devis et tarifs, avec une description et au moins une photo ou un croquis.",
   "Cerchi altro?": "Vous cherchez autre chose ?", "Guarda i prezzi": "Voir les tarifs", "Chiedi un preventivo": "Demander un devis",
   "Stampo anche targhette, regali, litofanie, contenitori e ricambi. Se hai già un file 3D, posso stampare quello.": "J'imprime aussi des plaquettes, des cadeaux, des lithophanies, des boîtes et des pièces de rechange. Si vous avez déjà un fichier 3D, je peux l'imprimer.",
-  "Prezzi, Layer Zero": "Tarifs, Layer Zero", "Esempi di lavori, Layer Zero": "Exemples de travaux, Layer Zero", "Colori disponibili, Layer Zero": "Couleurs disponibles, Layer Zero",
-  "Ordina o chiedi un preventivo, Layer Zero": "Commandez ou demandez un devis, Layer Zero", "Come funziona, Layer Zero": "Comment ça marche, Layer Zero",
+  "Preventivi e prezzi": "Devis et tarifs", "Preventivi e prezzi, Layer Zero": "Devis et tarifs, Layer Zero", "Progetti": "Projets", "Progetti da stampare, Layer Zero": "Projets à imprimer, Layer Zero",
+  "Progetti pronti da stampare": "Projets prêts à imprimer", "Immagine 3D: {n}": "Image 3D : {n}", "Vorrei il progetto \"{n}\".": "Je voudrais le projet « {n} ».",
+  "Sono modelli 3D: li stampo quando li ordini, nel colore che vuoi. Tocca un progetto per chiedere il preventivo.": "Ce sont des modèles 3D : je les imprime à la commande, dans la couleur de votre choix. Touchez un projet pour demander un devis.",
+  "Le immagini sono create al computer: il pezzo stampato può essere leggermente diverso.": "Les images sont créées par ordinateur : la pièce imprimée peut être légèrement différente.",
+  "Sto preparando i primi progetti. Intanto dimmi cosa ti serve: lo disegno e lo stampo su misura.": "Je prépare les premiers projets. En attendant, dites-moi ce qu'il vous faut : je le dessine et l'imprime sur mesure.",
+  "La foto è facoltativa: serve solo se vuoi cambiare qualcosa nel progetto. Massimo 3.": "La photo est facultative : elle ne sert que si vous voulez changer quelque chose au projet. Maximum 3.", "Colori disponibili, Layer Zero": "Couleurs disponibles, Layer Zero",
+ "Come funziona, Layer Zero": "Comment ça marche, Layer Zero",
   "Ti confermo prezzo e tempi": "Je confirme prix et délais", "Ricevi un'email con il preventivo definitivo e il link per pagare.": "Vous recevez un e-mail avec le devis définitif et le lien de paiement.",
   "Paghi online": "Vous payez en ligne", "Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.": "Avec le lien que je vous envoie après la confirmation, sur la page sécurisée du service de paiement.",
   "Stampo e spedisco": "J'imprime et j'envoie", "Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.": "Votre objet part par la Poste depuis la Suisse romande. Comptez au moins une semaine pour la livraison.",

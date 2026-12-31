@@ -1,13 +1,15 @@
 // Pagina Ordina: calcolo del prezzo, carrello e richiesta di preventivo.
-import { EMAIL, LAVORI, MATERIALI, EXTRA } from "./dati.js";
+import { EMAIL, LAVORI, MATERIALI, EXTRA, PROGETTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
 import { t } from "./testi.js";
 import { $, crea, segno, pulito, riferimento, indirizzo, campoErrato, riduci, spedisci } from "./comune.js";
 import * as carrello from "./carrello.js";
 import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro } from "./paese.js";
 import { miniatura, avvisaAggiunto, testoCambio } from "./base.js";
+import {} from "./listino.js";
 
 const parametri = new URLSearchParams(location.search);
+const progetto = PROGETTI.find((p) => p.nome === parametri.get("progetto")); // scelto nella pagina Progetti
 // ---------- Preventivo ----------
 const modulo = $("modulo");
 
@@ -65,7 +67,7 @@ function aggiorna() {
   $("conto-titolo").textContent = t(subito ? "Prezzo" : "Stima");
   $("invia").textContent = t(subito ? "Aggiungi al carrello" : "Invia la richiesta");
   for (const id of ["r-dati", "r-email", "r-nota", "r-link"]) $(id).hidden = subito;
-  $("foto-aiuto").textContent = t(LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
+  $("foto-aiuto").textContent = t(progetto ? "La foto è facoltativa: serve solo se vuoi cambiare qualcosa nel progetto. Massimo 3." : LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
     : "Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.");
   const su = totale == null;
   $("totale").textContent = su ? t("Su richiesta") : prezzo(totale);
@@ -147,7 +149,7 @@ modulo.addEventListener("submit", async (e) => {
   e.preventDefault();
   mostraErrore("");
   if (campoErrato(modulo)) return;
-  if (!foto.length && !LAVORI[lavoroScelto()].subitoFinoA) {
+  if (!foto.length && !progetto && !LAVORI[lavoroScelto()].subitoFinoA) {
     mostraErrore(t("Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo."));
     $("r-foto").scrollIntoView({ block: "center" });
     return;
@@ -186,7 +188,18 @@ async function mettiNelCarrello() {
   avvisaAggiunto(riuscito);
 }
 
+// Dal listino, più in basso nella stessa pagina, si torna al modulo con il lavoro già scelto.
+const scorri = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+$("listino").addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  impostaLavoro(new URL(a.href).searchParams.get("lavoro"));
+  scorri("preventivo");
+});
+
 // ---------- Avvio ----------
+if (progetto) modulo.elements.descrizione.value = t("Vorrei il progetto \"{n}\".", { n: t(progetto.nome) });
 window.addEventListener("cambiopaese", aggiorna);
 impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("lavoro") : "portachiavi");
 if (parametri.get("inviato")) {
@@ -194,3 +207,5 @@ if (parametri.get("inviato")) {
   $("esito").hidden = false;
   history.replaceState(null, "", location.pathname);
 }
+// Il modulo si riempie dopo il caricamento: il punto richiesto va cercato di nuovo.
+if (location.hash === "#prezzi") $("prezzi").scrollIntoView();

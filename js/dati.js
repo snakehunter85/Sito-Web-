@@ -107,6 +107,11 @@ export const SPEDIZIONE = {
   mondo: { chf: 35, dazi: true },
 };
 
+// Progetti 3D mostrati nella pagina "Progetti". Immagini in assets/progetti/. "da" è il prezzo di partenza, facoltativo.
+// Esempio: { nome: "Vaso a onde", testo: "Alto 18 cm, in un colore", immagine: "vaso-onde.jpg", lavoro: "regalo", da: 25 },
+export const PROGETTI = [
+];
+
 // Filamenti disponibili (Polymaker PolyTerra PLA, opaco). Togli la riga quando un colore finisce.
 // Due codici = filamento bicolore. Gold, Silver e Peanut hanno un codice stimato: correggilo se serve.
 export const FILAMENTI = {

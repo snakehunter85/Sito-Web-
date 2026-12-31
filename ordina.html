@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ordina o chiedi un preventivo, Layer Zero</title>
+  <title>Preventivi e prezzi, Layer Zero</title>
   <meta name="description" content="Ordina portachiavi stampati in 3D o chiedi un preventivo gratuito per il tuo lavoro.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ordina o chiedi un preventivo, Layer Zero">
+  <meta property="og:title" content="Preventivi e prezzi, Layer Zero">
   <meta property="og:description" content="Ordina portachiavi stampati in 3D o chiedi un preventivo gratuito per il tuo lavoro.">
   <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
   <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/anteprima-social.png">
@@ -25,10 +25,9 @@
       <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Principale">
-        <a href="prezzi.html">Prezzi</a>
-        <a href="esempi.html">Esempi</a>
+        <a href="ordina.html" aria-current="page">Preventivi e prezzi</a>
+        <a href="esempi.html">Progetti</a>
         <a href="colori.html">Colori</a>
-        <a href="ordina.html" aria-current="page">Ordina</a>
         <a href="come-funziona.html">Come funziona</a>
         <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
       </nav>
@@ -91,6 +90,21 @@
             <p class="conto-nota" id="r-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>. Valgono le <a href="condizioni.html">condizioni di vendita</a>.</p>
           </aside>
         </form>
+      </div>
+    </section>
+
+    <section id="prezzi" class="sezione">
+      <div class="largo">
+        <div class="titolo-riga">
+          <div><h2>Cosa stampo e quanto costa</h2><p class="sotto">Tocca un lavoro per ordinare o chiedere il preventivo.</p></div>
+          <label class="paese">Spedizione in <select id="paese"></select></label>
+        </div>
+        <ul class="listino" id="listino"></ul>
+        <div class="note">
+          <p>Stampo tutto in PLA opaco PolyTerra. Stampa urgente entro 24 ore: +30%.</p>
+          <p id="nota-spedizione"></p>
+          <p id="nota-cambio" hidden></p>
+        </div>
       </div>
     </section>
   </main>
