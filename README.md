@@ -44,6 +44,12 @@ I link Stripe di base sono in `js/dati.js` (`STRIPE`).
 `risposta.html` non è collegata dal sito, ma chi ne conosce l'indirizzo può aprirla. Non contiene dati riservati.
 Il margine sul cambio in euro si imposta in `js/dati.js` (`EURO`).
 
+## I miei progetti
+
+`progetti.html` è l'area del titolare: clienti, prezzi, acconti, stato e foto dei lavori. Non è collegata dal sito.
+I dati stanno solo nel browser di chi la usa (`js/archivio.js`), mai su GitHub: scarica ogni tanto una copia di sicurezza.
+Dopo averla aperta una volta, su quel computer compare in cima al sito la barra verde "I miei progetti".
+
 ## Lingue
 
 Italiano e francese sono scritti a mano. Se cambi un testo italiano, aggiorna il francese in `js/testi.js` e in `legale-fr.html`.

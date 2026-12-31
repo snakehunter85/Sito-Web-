@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>I miei progetti, Layer Zero</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="testata"><div class="largo testata-riga">
+    <a class="marchio" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+    <a href="risposta.html">Rispondi a un preventivo</a>
+  </div></header>
+  <!-- Pagina per il titolare. I dati stanno solo nel browser di chi la apre. -->
+  <main class="largo progetti">
+    <div class="titolo-riga">
+      <h1>I miei progetti</h1>
+      <button class="btn btn-scuro" type="button" id="nuovo">Nuovo progetto</button>
+    </div>
+    <dl class="somme">
+      <div><dt>In lavorazione</dt><dd id="s-corso"></dd></div>
+      <div><dt>Preventivi in attesa</dt><dd id="s-attesa"></dd></div>
+      <div><dt>Da incassare</dt><dd id="s-dare"></dd></div>
+    </dl>
+    <fieldset class="scelte" id="filtri"><legend class="solo-lettore">Mostra</legend>
+      <label><input type="radio" name="filtro" value="aperti" checked><span>Aperti</span></label>
+      <label><input type="radio" name="filtro" value="Consegnato"><span>Consegnati</span></label>
+      <label><input type="radio" name="filtro" value="tutti"><span>Tutti</span></label>
+    </fieldset>
+    <p class="esito" id="avviso" role="status" hidden></p>
+    <ul class="elenco-progetti" id="elenco"></ul>
+    <p id="vuoto" hidden></p>
+    <section class="copia">
+      <h2>Copia di sicurezza</h2>
+      <p class="aiuto">I progetti sono salvati solo in questo browser, su questo computer. Se cancelli i dati del browser spariscono: scarica una copia ogni tanto. Serve anche per spostarli su un altro computer.</p>
+      <div class="azioni">
+        <button class="btn btn-linea" type="button" id="scarica">Scarica una copia</button>
+        <button class="btn btn-linea" type="button" id="carica">Riprendi da una copia</button>
+        <input type="file" id="file-copia" accept="application/json,.json" hidden>
+        <button class="btn btn-linea" type="button" id="nascondi">Togli la barra "I miei progetti" da questo computer</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="scheda" aria-labelledby="scheda-titolo"><form class="modulo-campi" id="modulo" method="dialog">
+    <h2 id="scheda-titolo"></h2>
+    <label>Lavoro<input name="titolo" required maxlength="200" placeholder="Murale montagne"></label>
+    <div class="coppia">
+      <label>Cliente<input name="cliente" maxlength="200"></label>
+      <label>Email o telefono<input name="contatto" maxlength="200"></label>
+    </div>
+    <div class="coppia">
+      <label>Numero<input name="rif" maxlength="40"></label>
+      <label>Stato<select name="stato"></select></label>
+      <label>Da consegnare entro<input name="entro" type="date"></label>
+    </div>
+    <div class="coppia">
+      <label>Prezzo, CHF<input name="prezzo" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Acconto chiesto, CHF<input name="acconto" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Già incassato, CHF<input name="incassato" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    </div>
+    <label>Misure, colori e note<textarea name="note" rows="5" maxlength="5000"></textarea></label>
+    <div>
+      <span class="etichetta">Foto</span>
+      <div class="foto" id="foto"></div>
+      <label class="foto-aggiungi"><input type="file" id="foto-file" accept="image/*" multiple>Aggiungi una foto</label>
+    </div>
+    <div class="link-soldi">
+      <label>Lingua del cliente<select name="lingua"><option value="fr">Francese</option><option value="it">Italiano</option></select></label>
+      <button class="btn btn-linea" type="button" id="link-acconto"></button>
+      <button class="btn btn-linea" type="button" id="link-saldo"></button>
+    </div>
+    <p id="scheda-esito" role="status"></p>
+    <div class="azioni">
+      <button class="btn btn-scuro" type="submit">Salva</button>
+      <button class="btn btn-linea" type="button" id="chiudi">Chiudi senza salvare</button>
+      <button class="btn btn-elimina" type="button" id="elimina">Elimina</button>
+    </div>
+  </form></dialog>
+  <script type="module" src="js/progetti.js"></script>
+</body>
+</html>

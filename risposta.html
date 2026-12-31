@@ -11,6 +11,7 @@
 <body>
   <header class="testata"><div class="largo testata-riga">
     <a class="marchio" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+    <a href="progetti.html">I miei progetti</a>
   </div></header>
   <!-- Pagina per te, non collegata dal sito. Prepara la risposta al cliente dopo che hai deciso il prezzo. -->
   <main class="largo"><form class="modulo-campi strumento" onsubmit="return false">
@@ -34,6 +35,7 @@
     <div class="azioni">
       <a class="btn btn-scuro" id="invia">Apri l'email pronta</a>
       <button class="btn btn-linea" type="button" id="copia">Copia la risposta</button>
+      <button class="btn btn-linea" type="button" id="salva">Salva nei miei progetti</button>
       <a class="btn btn-linea" id="apri" target="_blank" rel="noopener">Controlla il link</a>
       <span id="fatto" role="status"></span>
     </div>
@@ -42,6 +44,7 @@
   <script type="module">
     import { inEuro, euro, chf, cambioEuro, aggiornaCambi } from "./js/paese.js";
     import { STRIPE, EMAIL, EMAIL_MODULO } from "./js/dati.js";
+    import { elenco, salva, progetto } from "./js/archivio.js";
     const $ = (id) => document.getElementById(id);
     const MODELLI = {
       it: (n, p, r, l, c) => `Ciao${n && ` ${n}`},\n\nil prezzo definitivo per il preventivo ${r} è ${p}, spedizione in Svizzera compresa.\n\nSe va bene, puoi pagare qui:\n${l}\n\nDopo il pagamento stampo il tuo oggetto e lo spedisco con la Posta. Per la consegna calcola almeno una settimana.\n\nCondizioni di vendita: ${c}\n\nA presto,\nAndrea Mattia, Layer Zero`,
@@ -109,6 +112,12 @@
     $("copia").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText($("risposta").value); $("fatto").textContent = "Copiata"; }
       catch { $("risposta").select(); $("fatto").textContent = "Testo selezionato: premi Ctrl+C o Cmd+C"; }
+    });
+    $("salva").addEventListener("click", async () => {
+      const rif = $("rif").value.trim(), gia = rif && (await elenco()).find((p) => p.rif === rif);
+      const nuovi = { cliente: $("nome").value.trim(), contatto: $("a").value.trim(), rif, lingua: $("lingua").value, prezzo: $("importo").value };
+      try { await salva(progetto({ titolo: rif ? `Preventivo ${rif}` : "Preventivo", ...gia, ...nuovi })); $("fatto").textContent = gia ? "Progetto aggiornato" : "Salvato nei progetti"; }
+      catch { $("fatto").textContent = "Non sono riuscito a salvare"; }
     });
     scrivi();
     aggiornaCambi();

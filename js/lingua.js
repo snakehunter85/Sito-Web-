@@ -61,3 +61,12 @@
   avviso.append(Object.assign(document.createElement("span"), { textContent: "Translate this site?" }), bottone(nome(altra), "btn btn-scuro", () => cambia(altra)), no);
   avviso.hidden = false;
 })();
+
+// Solo sul computer del titolare: compare dopo aver aperto progetti.html una volta.
+(() => {
+  try { if (localStorage.getItem("lz-titolare") !== "1") return; } catch { return; }
+  const barra = document.createElement("div");
+  barra.className = "barra-titolare notranslate";
+  barra.innerHTML = '<div class="largo"><a href="progetti.html">I miei progetti</a> <a href="risposta.html">Rispondi a un preventivo</a></div>';
+  document.body.prepend(barra);
+})();

@@ -265,3 +265,34 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 .lavori p { color: var(--grigio); }
 .lavori a:hover h3 { text-decoration: underline; }
 @media (max-width: 40rem) { .lavori { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* Area del titolare */
+.barra-titolare { background: var(--smeraldo); color: var(--nero); font-weight: 600; }
+.barra-titolare .largo { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding-block: 0.5rem; }
+.progetti { padding-block: 3rem 5rem; }
+.somme { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; margin-block: 2rem; }
+.somme dd { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.elenco-progetti { margin-block: 1.5rem; border-top: 2px solid var(--nero); }
+.elenco-progetti:empty { display: none; }
+.elenco-progetti li { display: grid; grid-template-columns: minmax(0, 1fr) 13rem 9.5rem; gap: 0.5rem 1.5rem; align-items: center; padding-block: 0.75rem; border-bottom: 1px solid var(--linea); }
+.elenco-progetti select { margin: 0; }
+.elenco-progetti small { display: block; color: var(--grigio); font-size: 0.975rem; font-weight: 400; overflow-wrap: anywhere; }
+.progetto-apri { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; }
+.progetto-apri strong { font-size: 1.1875rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.progetto-apri img, .senza-foto { display: block; width: 5.5rem; height: 4.25rem; object-fit: cover; border-radius: 4px; background: var(--tinta); }
+.progetto-soldi { text-align: right; }
+.progetto-soldi b { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+#vuoto { margin-block: 2rem; }
+.copia { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--linea); }
+.copia h2 { font-size: 1.5rem; }
+.copia p { max-width: 42rem; margin-block: 0.75rem 1.25rem; }
+dialog { width: min(100% - 1.5rem, 46rem); max-height: calc(100dvh - 1.5rem); padding: clamp(1.25rem, 4vw, 2rem); border: 0; border-radius: 4px; color: inherit; }
+dialog::backdrop { background: rgb(10 10 10 / 0.7); }
+dialog h2 { font-size: 2rem; }
+.link-soldi { display: grid; gap: 0.75rem; padding: 1.25rem; background: var(--tinta); border-radius: 4px; }
+.link-soldi .btn:disabled { cursor: default; background: none; color: inherit; }
+.btn-elimina { border-color: transparent; color: var(--errore); text-decoration: underline; }
+@media (max-width: 48rem) {
+  .elenco-progetti li { grid-template-columns: minmax(0, 1fr) auto; }
+  .progetto-apri { grid-column: 1 / -1; }
+}
