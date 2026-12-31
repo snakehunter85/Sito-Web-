@@ -7,6 +7,42 @@ import { STLExporter } from "three/addons/exporters/STLExporter.js";
 
 const STRATO = 0.4; // mm, spessore degli strati disegnati
 
+export function plastica(piani = []) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: piani });
+  // Righe degli strati sui fianchi, come in una stampa vera.
+  // Il filamento bicolore cambia tinta secondo il lato da cui lo guardi.
+  m.userData = { secondo: { value: new THREE.Color() }, doppio: { value: 0 } };
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uSecondo = m.userData.secondo;
+    s.uniforms.uDoppio = m.userData.doppio;
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying float vQuota; varying float vPiano; varying float vLato;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvQuota = position.z; vPiano = abs(normal.z); vLato = normal.x * 0.75 - normal.y * 0.65;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vQuota; varying float vPiano; varying float vLato; uniform vec3 uSecondo; uniform float uDoppio;")
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        diffuseColor.rgb = mix(diffuseColor.rgb, uSecondo, uDoppio * smoothstep(-0.6, 0.6, vLato));
+        float r = abs(fract(vQuota / ${STRATO.toFixed(2)}) - 0.5) * 2.0;
+        float nitido = 1.0 - smoothstep(0.25, 0.7, fwidth(vQuota / ${STRATO.toFixed(2)}));
+        diffuseColor.rgb *= 1.0 - 0.26 * (1.0 - smoothstep(0.0, 0.6, r)) * nitido * (1.0 - step(0.5, vPiano));`);
+  };
+  return m;
+}
+
+export function tingi(m, colore) {
+  const [primo, secondo] = [].concat(colore);
+  m.color.set(primo);
+  m.userData.secondo.value.set(secondo || primo);
+  m.userData.doppio.value = secondo ? 1 : 0;
+}
+
+export function rettangolo(l, a, r) {
+  const s = new THREE.Shape(), x = l / 2, y = a / 2;
+  s.absarc(x - r, y - r, r, 0, Math.PI / 2);
+  s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI);
+  s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+  s.absarc(x - r, -y + r, r, Math.PI * 1.5, Math.PI * 2);
+  return s;
+}
+
 export async function creaAnteprima(contenitore, leggi, suMisure) {
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -31,35 +67,7 @@ export async function creaAnteprima(contenitore, leggi, suMisure) {
   scena.add(luce);
 
   const taglio = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1000);
-  function plastica(clip) {
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clip ? [taglio] : [] });
-    // Righe degli strati sui fianchi, come in una stampa vera.
-    // Il filamento bicolore cambia tinta secondo il lato da cui lo guardi.
-    m.userData = { secondo: { value: new THREE.Color() }, doppio: { value: 0 } };
-    m.onBeforeCompile = (s) => {
-      s.uniforms.uSecondo = m.userData.secondo;
-      s.uniforms.uDoppio = m.userData.doppio;
-      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying float vQuota; varying float vPiano; varying float vLato;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvQuota = position.z; vPiano = abs(normal.z); vLato = normal.x * 0.75 - normal.y * 0.65;");
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vQuota; varying float vPiano; varying float vLato; uniform vec3 uSecondo; uniform float uDoppio;")
-        .replace("#include <color_fragment>", `#include <color_fragment>
-          diffuseColor.rgb = mix(diffuseColor.rgb, uSecondo, uDoppio * smoothstep(-0.6, 0.6, vLato));
-          float r = abs(fract(vQuota / ${STRATO.toFixed(2)}) - 0.5) * 2.0;
-          float nitido = 1.0 - smoothstep(0.25, 0.7, fwidth(vQuota / ${STRATO.toFixed(2)}));
-          diffuseColor.rgb *= 1.0 - 0.26 * (1.0 - smoothstep(0.0, 0.6, r)) * nitido * (1.0 - step(0.5, vPiano));`);
-    };
-    return m;
-  }
-  const matBase = plastica(true), matTesto = plastica(true);
-
-  function rettangolo(l, a, r) {
-    const s = new THREE.Shape(), x = l / 2, y = a / 2;
-    s.absarc(x - r, y - r, r, 0, Math.PI / 2);
-    s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI);
-    s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-    s.absarc(x - r, -y + r, r, Math.PI * 1.5, Math.PI * 2);
-    return s;
-  }
+  const matBase = plastica([taglio]), matTesto = plastica([taglio]);
 
   // Piatto di stampa
   const piatto = new THREE.Group();
@@ -109,12 +117,8 @@ export async function creaAnteprima(contenitore, leggi, suMisure) {
 
     base = new THREE.Mesh(g, matBase);
     testo = new THREE.Mesh(t, matTesto);
-    for (const [m, c] of [[matBase, o.coloreBase], [matTesto, o.coloreTesto]]) {
-      const [primo, secondo] = [].concat(c);
-      m.color.set(primo);
-      m.userData.secondo.value.set(secondo || primo);
-      m.userData.doppio.value = secondo ? 1 : 0;
-    }
+    tingi(matBase, o.coloreBase);
+    tingi(matTesto, o.coloreTesto);
     testo.position.z = 0.03; // evita lo sfarfallio dove le lettere toccano la base
     scena.add(base, testo);
 

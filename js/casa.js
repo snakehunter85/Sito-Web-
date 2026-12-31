@@ -1,0 +1,35 @@
+// Pagina iniziale: miniature da provare e collegamenti alle altre pagine.
+import { FILAMENTI } from "./dati.js";
+import { t } from "./testi.js";
+import { $ } from "./comune.js";
+import {} from "./base.js";
+import { bobine } from "./bobine.js";
+
+bobine($("k-base-colori"), "k-base", "Forest Green");
+bobine($("k-testo-colori"), "k-lettere", "Cotton White");
+const prova = $("prova"), colore = (n) => prova.querySelector(`[name="${n}"]:checked`).value;
+// Quello che hai provato arriva già scritto nella pagina successiva.
+function scrivi() {
+  $("k-base-nome").textContent = colore("k-base");
+  $("k-testo-nome").textContent = colore("k-lettere");
+  const h = `#${new URLSearchParams({ scritta: $("k-testo").value.trim(), base: colore("k-base"), lettere: colore("k-lettere") })}`;
+  $("v-portachiavi").href = `crea.html${h}`;
+  $("v-targhetta").href = `ordina.html?lavoro=targhetta${h}`;
+  $("v-ciondolo").href = `ordina.html?${new URLSearchParams({ lavoro: "altro", progetto: "Ciondolo a cuore" })}${h}`;
+}
+scrivi();
+
+let aggiorna = null, attesa = 0;
+import("./miniature.js")
+  .then((m) => m.creaMiniature(["portachiavi", "targhetta", "ciondolo"].map((n) => [n, $(`m-${n}`)]),
+    () => ({ testo: $("k-testo").value.trim(), coloreBase: FILAMENTI[colore("k-base")], coloreTesto: FILAMENTI[colore("k-lettere")] })))
+  .then((a) => { aggiorna = a; })
+  .catch(() => {
+    prova.classList.add("senza-3d");
+    $("prova-aiuto").textContent = t("L'anteprima 3D non è disponibile su questo browser. Puoi ordinare lo stesso.");
+  });
+prova.addEventListener("input", (e) => {
+  scrivi();
+  clearTimeout(attesa);
+  attesa = setTimeout(() => aggiorna?.(), e.target.id === "k-testo" ? 200 : 0);
+});

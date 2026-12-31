@@ -182,7 +182,7 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
   .listino-prezzo { grid-column: 2; grid-row: 1; }
   .menu { gap: 1.1rem; }
 }
-@media (max-width: 58rem) {
+@media (max-width: 68rem) {
   .apri-menu { display: block; background: none; border: 2px solid #fff; border-radius: 4px; padding: 0.45rem 0.9rem; font-weight: 600; cursor: pointer; }
   .menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 0.5rem 1.25rem 1.5rem; background: var(--nero); border-bottom: 2px solid var(--smeraldo); }
   .menu.aperto { display: flex; }
@@ -239,7 +239,7 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 #cassa h2 { margin-top: 1.5rem; font-size: 1.75rem; }
 .fatto-azioni { margin-top: 1.5rem; }
 #fatto, #vuoto:not([hidden]) { min-height: 45vh; }
-@media (max-width: 58rem) {
+@media (max-width: 68rem) {
   .vai-carrello { margin-right: 0.9rem; }
   .menu-corto { display: flex; position: static; padding: 0; border: 0; }
   .menu-corto select { width: 6.6rem; padding-inline: 0.4rem; }
@@ -258,11 +258,9 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
 @media (max-width: 60rem) { .tavolozza { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 34rem) { .tavolozza { grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; } .tavolozza a { font-size: 0.975rem; } }
 .galleria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem 1.5rem; margin-block: 2rem; }
-.galleria a { display: block; text-decoration: none; }
 .galleria img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--tinta); margin-bottom: 0.9rem; border-radius: 4px; }
 .galleria p { color: var(--grigio); }
 .galleria h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0; line-height: 1.25; }
-.galleria a:hover h2 { text-decoration: underline; }
 
 /* Area del titolare */
 .barra-titolare { background: var(--smeraldo); color: var(--nero); font-weight: 600; }
@@ -300,3 +298,48 @@ dialog h2 { font-size: 2rem; }
 .menu a[aria-current] { box-shadow: inset 0 -3px var(--smeraldo); }
 .altro .azioni { margin-top: 1.5rem; }
 .sezione:only-child { min-height: calc(100svh - 10rem); }
+
+/* Visore 3D dei progetti */
+.apri-3d { position: relative; display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; }
+.apri-3d span { position: absolute; left: 0.75rem; bottom: 1.65rem; padding: 0.4rem 0.8rem; background: var(--nero); color: #fff; border-radius: 4px; font-weight: 600; }
+.apri-3d:hover span { background: var(--smeraldo); color: var(--nero); }
+.galleria a { display: inline-block; margin-top: 0.5rem; padding-block: 0.3rem; font-weight: 600; }
+.visore { width: min(100% - 1.5rem, 70rem); padding: 0; overflow: auto; }
+.visore[open] { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; }
+.visore-scena { position: relative; height: min(42rem, calc(100dvh - 1.5rem)); background: #0f3d30; }
+.visore-scena canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.visore-scena canvas:active { cursor: grabbing; }
+.visore-scena p { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: #fff; }
+.visore-scena p:empty { display: none; }
+.visore-lato { padding: 1.75rem; }
+.visore-lato .aiuto { margin-top: 0.75rem; }
+.visore-lato .azioni { margin-top: 1.5rem; }
+.visore .bobine label { border-color: var(--bordo); }
+.visore .bobine label:has(:checked) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--smeraldo-scuro); }
+
+/* Pagina iniziale */
+.casa { padding-block: clamp(2.5rem, 7vh, 5rem) 4.5rem; }
+.casa .intro { max-width: 42rem; }
+.casa .azioni { margin-top: 1.75rem; }
+.apertura .btn-chiaro { background: none; border-color: #fff; color: #fff; }
+.apertura .btn-chiaro:hover { background: #fff; border-color: #fff; color: var(--nero); }
+.prova { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 2.25rem; border-top: 1px solid #37413c; }
+.prova h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.prova-campi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem 2.5rem; align-items: start; margin-top: 1.25rem; }
+.prova-campi .bobine { margin-top: 0; }
+.prova .aiuto { margin-top: 1.25rem; color: #c5d1cb; }
+.miniature { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; margin-top: 0.5rem; }
+.miniature canvas { display: block; width: 100%; height: 15rem; cursor: grab; }
+.miniature canvas:active { cursor: grabbing; }
+.miniature p { color: #c5d1cb; }
+.miniature .btn { margin-top: 0.9rem; }
+.senza-3d canvas { display: none; }
+.indice a { grid-template-columns: 17rem 1fr; }
+@media (max-width: 60rem) { .prova-campi { grid-template-columns: 1fr 1fr; } .prova-campi .campo-nome { grid-column: 1 / -1; } .indice a { grid-template-columns: 1fr; } }
+@media (max-width: 48rem) {
+  .visore[open] { grid-template-columns: 1fr; align-content: start; }
+  .visore-scena { height: 48dvh; }
+  .visore-lato { padding: 1.25rem; }
+  .miniature { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 34rem) { .prova-campi { grid-template-columns: 1fr; } }

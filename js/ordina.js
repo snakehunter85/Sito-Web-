@@ -1,5 +1,5 @@
 // Pagina Ordina: calcolo del prezzo, carrello e richiesta di preventivo.
-import { EMAIL, LAVORI, MATERIALI, EXTRA, PROGETTI } from "./dati.js";
+import { EMAIL, LAVORI, MATERIALI, EXTRA, PROGETTI, FILAMENTI } from "./dati.js";
 import { calcola } from "./calcolo.js";
 import { t } from "./testi.js";
 import { $, crea, segno, pulito, riferimento, indirizzo, campoErrato, riduci, spedisci } from "./comune.js";
@@ -10,6 +10,7 @@ import {} from "./listino.js";
 
 const parametri = new URLSearchParams(location.search);
 const progetto = PROGETTI.find((p) => p.nome === parametri.get("progetto")); // scelto nella pagina Progetti
+const provato = new URLSearchParams(location.hash.slice(1)); // scritta e colori provati in 3D
 // ---------- Preventivo ----------
 const modulo = $("modulo");
 
@@ -67,7 +68,7 @@ function aggiorna() {
   $("conto-titolo").textContent = t(subito ? "Prezzo" : "Stima");
   $("invia").textContent = t(subito ? "Aggiungi al carrello" : "Invia la richiesta");
   for (const id of ["r-dati", "r-email", "r-nota", "r-link"]) $(id).hidden = subito;
-  $("foto-aiuto").textContent = t(progetto ? "La foto è facoltativa: serve solo se vuoi cambiare qualcosa nel progetto. Massimo 3." : LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
+  $("foto-aiuto").textContent = t(progetto || provato.get("scritta") ? "La foto è facoltativa: serve solo se vuoi cambiare qualcosa nel progetto. Massimo 3." : LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
     : "Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.");
   const su = totale == null;
   $("totale").textContent = su ? t("Su richiesta") : prezzo(totale);
@@ -149,7 +150,7 @@ modulo.addEventListener("submit", async (e) => {
   e.preventDefault();
   mostraErrore("");
   if (campoErrato(modulo)) return;
-  if (!foto.length && !progetto && !LAVORI[lavoroScelto()].subitoFinoA) {
+  if (!foto.length && !progetto && !provato.get("scritta") && !LAVORI[lavoroScelto()].subitoFinoA) {
     mostraErrore(t("Manca una foto o un disegno. Aggiungine almeno uno e invia di nuovo."));
     $("r-foto").scrollIntoView({ block: "center" });
     return;
@@ -199,7 +200,12 @@ $("listino").addEventListener("click", (e) => {
 });
 
 // ---------- Avvio ----------
-if (progetto) modulo.elements.descrizione.value = t("Vorrei il progetto \"{n}\".", { n: t(progetto.nome) });
+const colorato = (k) => (Object.hasOwn(FILAMENTI, provato.get(k)) ? provato.get(k) : "");
+modulo.elements.descrizione.value = [
+  progetto && t("Vorrei il progetto \"{n}\".", { n: t(progetto.nome) }),
+  provato.get("scritta") && t("Scritta \"{s}\", base {b}, lettere {l}.", { s: provato.get("scritta").slice(0, 40), b: colorato("base"), l: colorato("lettere") }),
+  !provato.get("scritta") && colorato("base") && t("Colore: {c}.", { c: colorato("base") }),
+].filter(Boolean).join(" ");
 window.addEventListener("cambiopaese", aggiorna);
 impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("lavoro") : "portachiavi");
 if (parametri.get("inviato")) {

@@ -12,7 +12,7 @@ function bobina(codice) {
     <rect x="13" y="3" width="13" height="94" rx="4" fill="#a98258"/><rect x="94" y="3" width="13" height="94" rx="4" fill="#a98258"/><rect x="22" y="3" width="4" height="94" fill="#8a6843"/><rect x="94" y="3" width="4" height="94" fill="#8a6843"/></svg>`;
 }
 for (const [nome, codice] of Object.entries(FILAMENTI)) {
-  const b = crea("a", { href: `./?base=${encodeURIComponent(nome)}`, innerHTML: bobina(codice) });
+  const b = crea("a", { href: `crea.html?base=${encodeURIComponent(nome)}`, innerHTML: bobina(codice) });
   b.append(crea("span", { className: "notranslate", textContent: nome }));
   if (Array.isArray(codice)) b.append(crea("small", { textContent: t("bicolore, nero e rosso") }));
   $("bobine").append(crea("li", {}, b));

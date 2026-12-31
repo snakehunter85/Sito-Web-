@@ -1,22 +1,17 @@
-// Pagina iniziale: il portachiavi da personalizzare.
+// Pagina Portachiavi: il modello da personalizzare e mettere nel carrello.
 import { FILAMENTI } from "./dati.js";
 import { t } from "./testi.js";
 import { $, crea } from "./comune.js";
 import * as carrello from "./carrello.js";
 import { miniatura, avvisaAggiunto } from "./base.js";
+import { bobine } from "./bobine.js";
 
-const richiesto = new URLSearchParams(location.search).get("base"); // dalla pagina Colori
-function bobine(contenitore, nome, scelto) {
-  for (const [colore, codice] of Object.entries(FILAMENTI)) {
-    const r = crea("input", { type: "radio", name: nome, value: colore, checked: colore === scelto });
-    const l = crea("label", { title: colore }, r, crea("span", { className: "solo-lettore", textContent: colore }));
-    l.style.setProperty("--filo", sfumatura(codice));
-    contenitore.append(l);
-  }
-}
-const sfumatura = (c) => (Array.isArray(c) ? `linear-gradient(100deg, ${c[0]} 50%, ${c[1]} 50%)` : `linear-gradient(${c}, ${c})`);
+// Colore dalla pagina Colori (?base=), oppure scritta e colori provati nella pagina iniziale (dopo il #).
+const provato = new URLSearchParams(location.hash.slice(1));
+const richiesto = provato.get("base") || new URLSearchParams(location.search).get("base");
 bobine($("k-base-colori"), "k-base", Object.hasOwn(FILAMENTI, richiesto) ? richiesto : "Forest Green");
-bobine($("k-testo-colori"), "k-lettere", "Cotton White");
+bobine($("k-testo-colori"), "k-lettere", Object.hasOwn(FILAMENTI, provato.get("lettere")) ? provato.get("lettere") : "Cotton White");
+if (provato.get("scritta")) $("k-testo").value = provato.get("scritta").slice(0, 14);
 const modello = $("crea");
 const colore = (nome) => modello.querySelector(`[name="${nome}"]:checked`).value;
 const leggiModello = () => ({

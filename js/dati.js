@@ -108,12 +108,13 @@ export const SPEDIZIONE = {
 };
 
 // Progetti 3D mostrati nella pagina "Progetti". Immagini in assets/progetti/. "da" è il prezzo di partenza, facoltativo.
+// "modello": versione alleggerita per il visore 3D. "spigoli": facce piatte. "disteso": oggetto sdraiato, da guardare dall'alto.
 // Con lavoro "altro" il modulo scrive "Su richiesta" invece di una stima.
 // Esempio: { nome: "Vaso a onde", testo: "Alto 18 cm, in un colore", immagine: "vaso-onde.jpg", lavoro: "regalo", da: 25 },
 export const PROGETTI = [
-  { nome: "Piccola Morte", testo: "Alta 10,9 cm, larga 10 cm", immagine: "piccola-morte.jpg", lavoro: "altro" },
-  { nome: "Ragazza con gattino", testo: "Alta 7,5 cm, larga 6,3 cm", immagine: "ragazza-gattino.jpg", lavoro: "altro" },
-  { nome: "Ciondolo a cuore", testo: "Con LOVE inciso, alto 3,1 cm, spesso 3,6 mm", immagine: "ciondolo-cuore.jpg", lavoro: "altro" },
+  { nome: "Piccola Morte", testo: "Alta 10,9 cm, larga 10 cm", immagine: "piccola-morte.jpg", modello: "piccola-morte.bin", lavoro: "altro" },
+  { nome: "Ragazza con gattino", testo: "Alta 7,5 cm, larga 6,3 cm", immagine: "ragazza-gattino.jpg", modello: "ragazza-gattino.bin", lavoro: "altro" },
+  { nome: "Ciondolo a cuore", testo: "Con LOVE inciso, alto 3,1 cm, spesso 3,6 mm", immagine: "ciondolo-cuore.jpg", modello: "ciondolo-cuore.bin", spigoli: true, disteso: true, lavoro: "altro" },
 ];
 
 // Filamenti disponibili (Polymaker PolyTerra PLA, opaco). Togli la riga quando un colore finisce.

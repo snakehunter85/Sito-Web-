@@ -18,6 +18,7 @@
     (function () {
       var v = { "#prezzi": "ordina.html#prezzi", "#esempi": "esempi.html", "#colori": "colori.html", "#preventivo": "ordina.html", "#come-funziona": "come-funziona.html" }[location.hash];
       if (/[?&](lavoro|inviato)=/.test(location.search)) v = "ordina.html";
+      if (/[?&]base=/.test(location.search)) v = "crea.html";
       if (v) location.replace(v.replace(/(#.*)?$/, function (a) { return location.search + a; }));
     })();
   </script>
@@ -33,6 +34,7 @@
       <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Principale">
+        <a href="crea.html">Portachiavi</a>
         <a href="ordina.html">Preventivi e prezzi</a>
         <a href="esempi.html">Progetti</a>
         <a href="colori.html">Colori</a>
@@ -43,48 +45,39 @@
   </header>
 
   <main id="contenuto">
-    <section class="apertura" aria-labelledby="titolo">
-      <div class="largo apertura-griglia">
-        <div class="apertura-testo">
-          <h1 id="titolo"><span>Scrivi un nome,</span> <span>te lo stampo in 3D</span></h1>
-          <p class="intro">Sono in Svizzera romanda e stampo portachiavi, regali, targhette, ricambi e pezzi su misura, anche a più colori. Spedisco in tutta la Svizzera.</p>
-        </div>
+    <section class="apertura casa" aria-labelledby="titolo">
+      <div class="largo">
+        <h1 id="titolo"><span>Stampo in 3D</span> <span>quello che ti serve</span></h1>
+        <p class="intro">Sono Andrea Mattia, ad Ardon in Vallese. Stampo portachiavi, targhette, regali, statuine e pezzi di ricambio, anche uno solo. Se il modello non esiste, lo disegno io. Spedisco in tutta la Svizzera.</p>
+        <div class="azioni"><a class="btn btn-scuro" href="ordina.html">Chiedi un preventivo</a> <a class="btn btn-chiaro" href="esempi.html">Guarda i progetti</a></div>
 
-        <div class="scena" id="scena" role="img" aria-label="Anteprima 3D del portachiavi"></div>
-
-        <form class="crea" id="crea" aria-label="Crea il tuo portachiavi">
-          <label class="campo-nome">La tua scritta
-            <input id="k-testo" type="text" maxlength="14" value="Giulia" autocomplete="off" spellcheck="false">
-          </label>
-          <fieldset class="bobine"><legend>Base <span class="notranslate" translate="no" id="k-base-nome"></span></legend><div id="k-base-colori"></div></fieldset>
-          <fieldset class="bobine"><legend>Lettere <span class="notranslate" translate="no" id="k-testo-nome"></span></legend><div id="k-testo-colori"></div></fieldset>
-          <div class="azioni">
-            <button class="btn btn-scuro" type="submit">Aggiungi al carrello, <span data-chf="4"></span></button>
-            <span class="misure" id="k-misure" aria-live="polite"></span>
+        <form class="prova" id="prova" onsubmit="return false" aria-labelledby="prova-titolo">
+          <h2 id="prova-titolo">Prova con il tuo nome</h2>
+          <div class="prova-campi">
+            <label class="campo-nome">La tua scritta<input id="k-testo" type="text" maxlength="12" value="Giulia" autocomplete="off" spellcheck="false"></label>
+            <fieldset class="bobine"><legend>Base <span class="notranslate" translate="no" id="k-base-nome"></span></legend><div id="k-base-colori"></div></fieldset>
+            <fieldset class="bobine"><legend>Lettere <span class="notranslate" translate="no" id="k-testo-nome"></span></legend><div id="k-testo-colori"></div></fieldset>
           </div>
-          <details class="regola">
-            <summary>Cambia le misure o scarica il file</summary>
-            <div class="regola-corpo">
-              <label>Altezza lettere <output id="k-altezza-o"></output><input id="k-altezza" type="range" min="6" max="20" step="1" value="12"></label>
-              <label>Spessore base <output id="k-spessore-o"></output><input id="k-spessore" type="range" min="1.6" max="6" step="0.2" value="3"></label>
-              <label>Rilievo lettere <output id="k-rilievo-o"></output><input id="k-rilievo" type="range" min="0.6" max="4" step="0.2" value="2"></label>
-              <label class="spunta"><input id="k-foro" type="checkbox" checked> Foro per l'anello</label>
-              <p>Hai una stampante? Il file è gratis.</p>
-              <div class="azioni">
-                <button class="btn btn-linea" type="button" id="k-stl">Scarica STL</button>
-                <button class="btn btn-linea" type="button" id="k-stl2">Scarica in 2 file, per 2 colori</button>
-              </div>
-            </div>
-          </details>
+          <p class="aiuto" id="prova-aiuto">Trascina gli oggetti per girarli.</p>
+          <ul class="miniature">
+            <li><canvas id="m-portachiavi" role="img" aria-label="Anteprima 3D del portachiavi"></canvas><h3>Portachiavi</h3><p><span data-chf="4"></span> al pezzo</p><a class="btn btn-scuro" id="v-portachiavi" href="crea.html">Scegli le misure e ordina</a></li>
+            <li><canvas id="m-targhetta" role="img" aria-label="Anteprima 3D della targhetta"></canvas><h3>Targhetta per la porta</h3><p>da <span data-chf="10"></span></p><a class="btn btn-scuro" id="v-targhetta" href="ordina.html?lavoro=targhetta">Chiedi il preventivo</a></li>
+            <li><canvas id="m-ciondolo" role="img" aria-label="Anteprima 3D del ciondolo a cuore"></canvas><h3>Ciondolo a cuore</h3><p>Prezzo su richiesta</p><a class="btn btn-scuro" id="v-ciondolo" href="ordina.html?lavoro=altro">Chiedi il preventivo</a></li>
+          </ul>
         </form>
       </div>
     </section>
 
-    <section class="sezione altro">
+    <section class="sezione">
       <div class="largo">
-        <h2>Cerchi altro?</h2>
-        <p class="sotto">Stampo anche targhette, regali, litofanie, contenitori e ricambi. Se hai già un file 3D, posso stampare quello.</p>
-        <div class="azioni"><a class="btn btn-scuro" href="ordina.html#prezzi">Guarda i prezzi</a> <a class="btn btn-linea" href="ordina.html">Chiedi un preventivo</a></div>
+        <h2>Cosa trovi nel sito</h2>
+        <ul class="listino indice">
+          <li><a href="crea.html"><strong>Portachiavi</strong><span>Scrivi un nome, scegli colori e misure e paghi subito dal carrello.</span></a></li>
+          <li><a href="ordina.html"><strong>Preventivi e prezzi</strong><span>Mi descrivi il lavoro, vedi una stima e ti rispondo con il prezzo definitivo. Sotto trovi il listino.</span></a></li>
+          <li><a href="esempi.html"><strong>Progetti</strong><span>Modelli già pronti da stampare. Toccali per guardarli in 3D da ogni lato.</span></a></li>
+          <li><a href="colori.html"><strong>Colori</strong><span>I 12 filamenti che ho in laboratorio.</span></a></li>
+          <li><a href="come-funziona.html"><strong>Come funziona</strong><span>Dalla richiesta alla consegna, la mia stampante e un calcolatore dei costi.</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -96,16 +89,10 @@
     </div>
   </footer>
 
-  <div class="aggiunto" id="aggiunto" role="status" hidden>
-    <span id="aggiunto-testo"></span>
-    <a class="btn btn-verde" id="aggiunto-vai" href="carrello.html">Vai al carrello</a>
-    <button type="button" class="close" id="aggiunto-chiudi" aria-label="Chiudi">×</button>
-  </div>
-
   <div id="google_translate_element" hidden></div>
   <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
   <script src="js/lingua.js"></script>
-  <script type="module" src="js/crea.js"></script>
+  <script type="module" src="js/casa.js"></script>
 </body>
 </html>
