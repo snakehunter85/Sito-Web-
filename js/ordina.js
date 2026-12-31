@@ -141,12 +141,6 @@ $("r-foto").addEventListener("drop", (e) => { e.preventDefault(); aggiungiFoto(e
 
 // ---------- Invio ----------
 function mostraErrore(testo) { $("errore").textContent = testo; $("errore").hidden = !testo; }
-// I dati stanno dopo il #, quindi non arrivano a nessun server.
-function linkRisposta(voci) {
-  const u = new URL("risposta.html", location.href);
-  u.hash = new URLSearchParams(voci);
-  return u.href;
-}
 modulo.addEventListener("submit", async (e) => {
   e.preventDefault();
   mostraErrore("");
@@ -165,15 +159,13 @@ modulo.addEventListener("submit", async (e) => {
   const dati = {
     [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
     ...riassunto(s, totale), [t("Descrizione")]: f.get("descrizione"),
-    [t("Link file 3D")]: f.get("link_file") || "-",
-    [t("Dettagli")]: righe.map(([testo, v, valori]) => `${t(testo, valori)}: ${segno(v, chf)}`).join("\n") || "-",
+    [t("Link file 3D")]: f.get("link_file"),
+    [t("Dettagli")]: righe.map(([testo, v, valori]) => `${t(testo, valori)}: ${segno(v, chf)}`).join("\n"),
   };
   $("invia").disabled = true;
   $("invia").textContent = t("Invio in corso…");
   spedisci({
     oggetto: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }), dati,
-    // Solo per il titolare: non compare nell'email scritta dal cliente.
-    privati: { [t("Riservato a Layer Zero: apri la risposta pronta")]: linkRisposta({ rif, chf: totale ?? "", nome: f.get("nome"), email: f.get("email"), lingua: window.LINGUA }) },
     file: foto.map((x) => x.file), allegare: foto.length > 0,
     avanti: indirizzo({ inviato: rif, lingua: window.LINGUA }, ""),
   });

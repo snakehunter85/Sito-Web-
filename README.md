@@ -36,7 +36,7 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 **Portachiavi** (fino a 20 pezzi, non urgenti): il cliente li mette nel carrello (`carrello.html`), scrive l'indirizzo e paga. Ricevi un'email "Ordine LZ-…".
 Controlla su Stripe che il pagamento ci sia, con lo stesso importo e numero, poi stampa. Il limite è `subitoFinoA` in `js/dati.js`.
 
-**Altri lavori:** ricevi un'email "Preventivo LZ-…". Apri `risposta.html`, incolla il testo dell'email, controlla il prezzo e invia. Con Basin in fondo all'email c'è il link che la apre già compilata.
+**Altri lavori:** ricevi un'email "Preventivo LZ-…". Apri `risposta.html`, incolla il testo dell'email, controlla il prezzo e invia. Ogni tanto guarda la cartella Spam di Basin: per quelle richieste non arriva l'email.
 
 Il cliente può modificare l'importo nella pagina di Stripe: confrontalo sempre con l'ordine prima di stampare.
 

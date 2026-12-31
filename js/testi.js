@@ -183,7 +183,6 @@ const FR = {
 
   // Email
   "Ordine {r}: {l}, {n}": "Commande {r} : {l}, {n}", "Se non hai ancora pagato, usa questo link": "Si vous n'avez pas encore payé, utilisez ce lien",
-  "Riservato a Layer Zero: apri la risposta pronta": "Réservé à Layer Zero : ouvrir la réponse prête",
   "Preventivo {r}: {l}, {n}": "Devis {r} : {l}, {n}", "Preventivo: {l}": "Devis : {l}", "Riferimento": "Référence", "Nome": "Nom", "Telefono": "Téléphone", "Indirizzo": "Adresse", "Lavoro": "Travail",
   "Peso stimato": "Poids estimé", "Stima totale": "Estimation totale", "{a}, pari a {b} ({c})": "{a}, soit {b} ({c})", "Descrizione": "Description", "Link file 3D": "Lien fichier 3D", "Dettagli": "Détails",
   "Ciao, vorrei un preventivo.": "Bonjour, je souhaite un devis.", "(Allega qui le foto o uno schizzo)": "(Joignez ici les photos ou un croquis)",

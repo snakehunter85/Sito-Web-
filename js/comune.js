@@ -47,11 +47,13 @@ export async function riduci(file, lato = 1600) {
   return file.size <= 5 * 1024 * 1024 ? file : null;
 }
 // Trasmette ordine o richiesta, poi porta il cliente a "avanti". Se il servizio manca o non risponde, usa la posta del cliente.
-export async function spedisci({ oggetto, dati, privati = {}, file = [], allegare = false, avanti, ordine = false }) {
+export async function spedisci({ oggetto, dati, file = [], allegare = false, avanti, ordine = false }) {
+  // Niente righe vuote e niente link nostri: il filtro antispam di Basin li scambia per spam.
+  dati = Object.fromEntries(Object.entries(dati).filter(([, v]) => v && v !== "-"));
   if (MODULO) {
     try {
       const f = new FormData();
-      for (const [k, v] of Object.entries({ Oggetto: oggetto, ...dati, ...privati })) f.append(k, v);
+      for (const [k, v] of Object.entries({ Oggetto: oggetto, ...dati })) f.append(k, v);
       file.forEach((x) => f.append("attachments[]", x));
       const r = await fetch(MODULO, { method: "POST", headers: { Accept: "application/json" }, body: f, signal: AbortSignal.timeout(60000) });
       if (r.ok) { location.assign(avanti); return; }
