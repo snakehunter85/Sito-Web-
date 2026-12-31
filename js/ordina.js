@@ -65,15 +65,15 @@ function aggiorna() {
   const scelta = leggiScelta();
   const { righe, totale } = calcola(scelta, spedizione());
   const subito = pagaSubito(scelta);
-  $("conto-titolo").textContent = t(subito ? "Prezzo" : "Stima");
-  $("invia").textContent = t(subito ? "Aggiungi al carrello" : "Invia la richiesta");
+  $("conto-titolo").textContent = t(subito ? "Prezzo" : totale == null ? "Preventivo" : "Stima");
+  $("invia").textContent = t(subito ? "Aggiungi al carrello" : totale == null ? "Chiedi il preventivo" : "Invia la richiesta");
   for (const id of ["r-dati", "r-email", "r-nota", "r-link"]) $(id).hidden = subito;
   $("foto-aiuto").textContent = t(progetto || provato.get("scritta") ? "La foto è facoltativa: serve solo se vuoi cambiare qualcosa nel progetto. Massimo 3." : LAVORI[scelta.lavoro].subitoFinoA ? "Per i portachiavi è facoltativa: serve solo se vuoi un logo o un disegno. Massimo 3."
     : "Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.");
   const su = totale == null;
   $("totale").textContent = su ? t("Su richiesta") : prezzo(totale);
   $("totale-chf").textContent = !su ? { CHF: t("oppure {p}", { p: euro(inEuro(totale)) }), EUR: t("oppure {p}", { p: chf(totale) }) }[valuta()]
-    || t("Pagherai {a} o {b}", { a: chf(totale), b: euro(inEuro(totale)) }) : t("Descrivimi l'idea e ti rispondo con un prezzo.");
+    || t("Pagherai {a} o {b}", { a: chf(totale), b: euro(inEuro(totale)) }) : t(LAVORI[scelta.lavoro].suRichiesta ? "Descrivimi l'idea e ti rispondo con un prezzo." : "Oltre i 25 cm preparo un preventivo su misura: scrivimi le dimensioni e ti rispondo con il prezzo.");
   $("righe").replaceChildren(...righe.map(([testo, v, valori]) => crea("div", {}, crea("dt", { textContent: t(testo, valori) }), crea("dd", { textContent: segno(v, prezzo) }))));
   document.querySelectorAll("[data-piu]").forEach((e) => { e.textContent = t("+{p} al pezzo", { p: prezzo(+e.dataset.piu) }); });
 }
@@ -203,7 +203,8 @@ $("listino").addEventListener("click", (e) => {
 const colorato = (k) => (Object.hasOwn(FILAMENTI, provato.get(k)) ? provato.get(k) : "");
 modulo.elements.descrizione.value = [
   progetto && t("Vorrei il progetto \"{n}\".", { n: t(progetto.nome) }),
-  provato.get("scritta") && t("Scritta \"{s}\", base {b}, lettere {l}.", { s: provato.get("scritta").slice(0, 40), b: colorato("base"), l: colorato("lettere") }),
+  provato.get("scritta") && !provato.get("lettere") && t("Scritta \"{s}\" incisa, colore {c}.", { s: provato.get("scritta").slice(0, 40), c: colorato("base") }),
+  provato.get("scritta") && provato.get("lettere") && t("Scritta \"{s}\", base {b}, lettere {l}.", { s: provato.get("scritta").slice(0, 40), b: colorato("base"), l: colorato("lettere") }),
   !provato.get("scritta") && colorato("base") && t("Colore: {c}.", { c: colorato("base") }),
 ].filter(Boolean).join(" ");
 window.addEventListener("cambiopaese", aggiorna);

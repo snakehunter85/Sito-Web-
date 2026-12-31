@@ -14,7 +14,7 @@ export const supplementoFilo = (d) => (d && (METALLIZZATI.includes(d.base) || ME
  */
 export function calcola(scelta, spedizione, quantitaPerSconto) {
   const lavoro = LAVORI[scelta.lavoro];
-  if (lavoro.suRichiesta) return { righe: [], totale: null };
+  if (lavoro.suRichiesta || (lavoro.taglie?.XL && scelta.taglia === "XL")) return { righe: [], totale: null };
 
   const righe = [];
   const quantita = lavoro.orario ? 1 : Math.min(500, Math.max(1, Math.floor(scelta.quantita) || 1));
@@ -45,7 +45,7 @@ export function calcola(scelta, spedizione, quantitaPerSconto) {
     somma = pezzo * quantita;
     righe.push([quantita > 1 ? "{n} pezzi" : "1 pezzo", somma, { n: quantita }]);
 
-    if (lavoro.taglie) {
+    if (lavoro.taglie && !lavoro.alGrammo) {
       let sconto = 0;
       for (const [min, s] of SCONTI_QUANTITA) if ((quantitaPerSconto || quantita) >= min) sconto = s;
       if (sconto) {

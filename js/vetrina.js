@@ -6,7 +6,7 @@ import { scriviPrezzi } from "./base.js";
 import { bobine } from "./bobine.js";
 
 const visore = $("visore");
-let scena = null, aperto = null;
+let scena = null, aperto = null, preferito = "Cotton White";
 const colore = () => visore.querySelector('[name="visore-c"]:checked').value;
 const ordina = (p, c) => `ordina.html?${new URLSearchParams({ lavoro: p.lavoro, progetto: p.nome })}${c ? `#${new URLSearchParams({ base: c })}` : ""}`;
 
@@ -26,10 +26,13 @@ for (const p of PROGETTI) {
   voce.append(crea("a", { href: ordina(p), textContent: t("Chiedi il preventivo") }));
   $("galleria").append(voce);
 }
-bobine($("visore-colori"), "visore-c", "Cotton White");
 
 async function mostra(p) {
   aperto = p;
+  // Tiene l'ultimo colore scelto, se questo progetto lo permette.
+  const c = !p.colori || p.colori.includes(preferito) ? preferito : p.colori[0];
+  $("visore-colori").replaceChildren();
+  bobine($("visore-colori"), "visore-c", c, p.colori);
   $("visore-nome").textContent = t(p.nome);
   $("visore-testo").textContent = t(p.testo);
   $("visore-stato").textContent = t("Carico il modello…");
@@ -47,7 +50,7 @@ function scriviColore() {
   $("visore-colore").textContent = colore();
   $("visore-ordina").href = ordina(aperto, colore());
 }
-$("visore-colori").addEventListener("change", () => { scriviColore(); scena?.colora(FILAMENTI[colore()]); });
+$("visore-colori").addEventListener("change", () => { preferito = colore(); scriviColore(); scena?.colora(FILAMENTI[colore()]); });
 $("visore-chiudi").addEventListener("click", () => visore.close());
 visore.addEventListener("click", (e) => { if (e.target === visore) visore.close(); });
 visore.addEventListener("close", () => { aperto = null; scena?.ferma(); });

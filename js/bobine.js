@@ -2,8 +2,9 @@
 import { FILAMENTI, METALLIZZATI } from "./dati.js";
 import { crea } from "./comune.js";
 
-export function bobine(contenitore, nome, scelto) {
+export function bobine(contenitore, nome, scelto, elenco = Object.keys(FILAMENTI)) {
   for (const [colore, codice] of Object.entries(FILAMENTI)) {
+    if (!elenco.includes(colore)) continue;
     const r = crea("input", { type: "radio", name: nome, value: colore, checked: colore === scelto });
     const l = crea("label", { title: colore }, r, crea("span", { className: "solo-lettore", textContent: colore }));
     l.style.setProperty("--filo", METALLIZZATI.includes(colore) ? lucido(codice) : sfumatura(codice));

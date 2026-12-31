@@ -31,10 +31,20 @@ const FORME = {
     for (const x of [-1, 1]) f.holes.push(foro(x * (largo / 2 - 9), 0, 2));
     return { base: [estrudi(f, 3)], lettere: [estrudi(cornice, 1.6).translate(0, 0, 3)], scala: Math.min(2, 84 / l), x: 0, y: 0, z: 3 };
   },
-  ciondolo(l) {
+  // Scritta scavata per 1 mm: le lettere sono fori nello strato in alto, sopra un fondo pieno.
+  ciondolo(l, o, font) {
     const anello = new THREE.Shape().absarc(0, 0, 3.6, 0, Math.PI * 2);
     anello.holes.push(foro(0, 0, 1.9));
-    return { base: [estrudi(cuore(32), 3.6, 0.7), estrudi(anello, 3.6, 0.7).translate(0, 13, 0)], lettere: [], scala: Math.min(0.65, 23 / l), x: 0, y: 2.2, z: 3.6 };
+    const scala = Math.min(0.8, 24 / l), segni = o.testo ? font.generateShapes(o.testo, 10 * scala) : [];
+    const limiti = new THREE.Box2().setFromPoints(segni.flatMap((s) => s.getPoints(4))), c = limiti.getCenter(new THREE.Vector2());
+    const sposta = (p) => p.getPoints(8).map((q) => new THREE.Vector2(q.x - c.x, q.y - c.y + 2.4));
+    const sopra = cuore(32), isole = [];
+    for (const s of segni) {
+      sopra.holes.push(new THREE.Path(sposta(s)));
+      for (const b of s.holes) isole.push(estrudi(new THREE.Shape(sposta(b)), 1).translate(0, 0, 2.6));
+    }
+    const fondo = segni.map((s) => new THREE.ShapeGeometry(new THREE.Shape(sposta(s))).translate(0, 0, 2.62));
+    return { base: [estrudi(cuore(32), 2.6), estrudi(sopra, 1).translate(0, 0, 2.6), ...isole, estrudi(anello, 3.6, 0.7).translate(0, 13, 0)], fondo, lettere: [], incisa: true };
   },
 };
 
@@ -42,7 +52,7 @@ export async function creaMiniature(tele, leggi) {
   const font = await new FontLoader().loadAsync("assets/fonts/fira-sans-black.typeface.json");
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const matBase = plastica(), matLettere = plastica();
+  const matBase = plastica(), matLettere = plastica(), matCuore = plastica(), matFondo = plastica();
 
   const mini = tele.map(([nome, tela]) => {
     const scena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 1, 2000), gruppo = new THREE.Group();
@@ -95,15 +105,18 @@ export async function creaMiniature(tele, leggi) {
     const o = leggi();
     tingi(matBase, o.coloreBase);
     tingi(matLettere, o.coloreTesto);
+    tingi(matCuore, o.coloreCuore);
+    tingi(matFondo, o.coloreCuore);
+    matFondo.color.multiplyScalar(0.45); // il fondo dello scavo è in ombra
     for (const m of mini) {
       const t = new TextGeometry(o.testo || " ", { font, size: 10, height: 2, curveSegments: 8, bevelEnabled: false });
       t.computeBoundingBox();
       const b = t.boundingBox, vuoto = !Number.isFinite(b.min.x), l = vuoto ? 12 : b.max.x - b.min.x;
-      const f = FORME[m.nome](l);
-      if (!vuoto) t.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0).scale(f.scala, f.scala, Math.min(1, f.scala)).translate(f.x, f.y, f.z + 0.03);
+      const f = FORME[m.nome](l, o, font);
+      if (!vuoto && !f.incisa) t.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0).scale(f.scala, f.scala, Math.min(1, f.scala)).translate(f.x, f.y, f.z + 0.03);
       m.gruppo.children.forEach((c) => c.geometry.dispose());
       m.gruppo.clear();
-      m.gruppo.add(...f.base.map((g) => new THREE.Mesh(g, matBase)), ...[t, ...f.lettere].map((g) => new THREE.Mesh(g, matLettere)));
+      m.gruppo.add(...f.base.map((g) => new THREE.Mesh(g, f.incisa ? matCuore : matBase)), ...(f.incisa ? f.fondo : [t, ...f.lettere]).map((g) => new THREE.Mesh(g, f.incisa ? matFondo : matLettere)));
       inquadra(m);
     }
   }
