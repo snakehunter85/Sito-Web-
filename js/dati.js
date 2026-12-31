@@ -4,8 +4,9 @@
 // ============================================================
 
 export const EMAIL = "layerzero.3d@hotmail.com"; // indirizzo mostrato ai clienti
-// Casella che riceve ordini e richieste da FormSubmit. Se la cambi, il primo invio va confermato con il link "Activate Form" che arriva a quella nuova.
-export const EMAIL_MODULO = "layerzero.3d@hotmail.com";
+// Servizio che trasmette il modulo alla tua email: incolla qui il link di Basin, del tipo "https://usebasin.com/f/xxxxxxxx".
+// Se è vuoto, o se il servizio non risponde, il cliente invia la richiesta già scritta dalla propria posta.
+export const MODULO = "";
 
 // Link Stripe di base, del tipo "I clienti scelgono quanto pagare", uno per valuta.
 // Sono indirizzi pubblici. NON mettere mai qui le chiavi di Stripe (sk_…, rk_…).

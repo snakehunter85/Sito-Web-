@@ -368,3 +368,10 @@ dialog h2 { font-size: 2rem; }
 .mosaico a:hover strong { text-decoration: underline; }
 @media (max-width: 60rem) { .lavoro { grid-template-columns: 1fr; gap: 2.25rem; } }
 @media (max-width: 48rem) { .mosaico { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1rem; } }
+
+/* Invio dalla posta del cliente */
+.posta { width: min(100% - 1.5rem, 36rem); }
+.posta p { margin-top: 0.9rem; }
+.posta .azioni { margin-top: 1rem; }
+.posta textarea { width: 100%; margin-top: 0.75rem; font-size: 0.9375rem; }
+.posta .posta-dopo { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }

@@ -50,8 +50,6 @@ function mostra() {
   $("c-paga").textContent = t("Ordina e paga {p}", { p: chf(c.totale) });
 }
 
-const CONFERMA_ORDINE = "Grazie, ho ricevuto il tuo ordine {r}. Inizio a stampare quando arriva il pagamento: se non l'hai ancora fatto, trovi il link qui sotto. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
-
 modulo.addEventListener("submit", async (e) => {
   e.preventDefault();
   const articoli = carrello.leggi(), c = carrello.conto(articoli, spedizione());
@@ -70,17 +68,18 @@ modulo.addEventListener("submit", async (e) => {
   const voci = Object.fromEntries(articoli.map((a, i) => [t("Articolo {n}", { n: i + 1 }),
     `${a.quantita} × ${t(LAVORI[a.lavoro].nome)} (${dettagli(a)}): ${chf(c.importi[i])}\n${carrello.descrizione(a)}`]));
   spedisci({
-    _subject: t("Ordine {r}: {l}, {n}", { r: rif, l: carrello.pezzi(articoli) === 1 ? t("1 pezzo") : t("{n} pezzi", { n: carrello.pezzi(articoli) }), n: f.get("nome") }),
-    _template: "table", _replyto: f.get("email"), _autoresponse: t(CONFERMA_ORDINE, { r: rif }),
-    _next: indirizzo({ inviato: rif, totale: centesimi, lingua: window.LINGUA }, ""),
-    [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
-    [t("Indirizzo")]: `${f.get("via")}, ${f.get("npa")} ${f.get("localita")}, ${nomePaese()}`,
-    ...voci, [t("Spedizione")]: chf(spedizione().chf), [t("Totale")]: chf(c.totale), [t("Note")]: f.get("note") || "-",
-    [t("Se non hai ancora pagato, usa questo link")]: linkPagamento(centesimi, rif),
-  }, file);
+    oggetto: t("Ordine {r}: {l}, {n}", { r: rif, l: carrello.pezzi(articoli) === 1 ? t("1 pezzo") : t("{n} pezzi", { n: carrello.pezzi(articoli) }), n: f.get("nome") }),
+    dati: {
+      [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
+      [t("Indirizzo")]: `${f.get("via")}, ${f.get("npa")} ${f.get("localita")}, ${nomePaese()}`,
+      ...voci, [t("Spedizione")]: chf(spedizione().chf), [t("Totale")]: chf(c.totale), [t("Note")]: f.get("note") || "-",
+    },
+    file, allegare: articoli.some((a) => !a.disegno && a.immagini?.length), ordine: true,
+    avanti: indirizzo({ inviato: rif, totale: centesimi, lingua: window.LINGUA }, ""),
+  });
 });
 
-// Dopo l'invio FormSubmit riporta qui: si svuota il carrello e si passa al pagamento.
+// Dopo l'invio si torna qui: si svuota il carrello e si passa al pagamento.
 function dopoOrdine(rif, centesimi) {
   const link = linkPagamento(centesimi, rif), chiave = `lz-pagamento-${rif}`;
   let giaPortato = false;
@@ -91,7 +90,7 @@ function dopoOrdine(rif, centesimi) {
   }
   $("negozio").hidden = true;
   $("fatto").hidden = false;
-  $("fatto-testo").textContent = t("Ordine {n} ricevuto. Ultimo passo: il pagamento, sulla pagina sicura di Stripe.", { n: rif });
+  $("fatto-testo").textContent = t("Ordine {n}. Ultimo passo: il pagamento, sulla pagina sicura di Stripe.", { n: rif });
   $("fatto-paga").href = link;
   $("fatto-paga").textContent = t("Paga {p}", { p: chf(centesimi / 100) });
 }

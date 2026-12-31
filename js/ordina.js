@@ -141,7 +141,6 @@ $("r-foto").addEventListener("drop", (e) => { e.preventDefault(); aggiungiFoto(e
 
 // ---------- Invio ----------
 function mostraErrore(testo) { $("errore").textContent = testo; $("errore").hidden = !testo; }
-const CONFERMA = "Ciao, ho ricevuto la tua richiesta di preventivo {r}. La controllo e ti rispondo con il prezzo definitivo e i tempi. Il prezzo qui sotto è una stima: non è ancora un ordine e adesso non paghi nulla. Per la consegna in Svizzera calcola almeno una settimana. A presto, Andrea Mattia, Layer Zero";
 // I dati stanno dopo il #, quindi non arrivano a nessun server.
 function linkRisposta(voci) {
   const u = new URL("risposta.html", location.href);
@@ -163,21 +162,21 @@ modulo.addEventListener("submit", async (e) => {
 
   const s = leggiScelta(), l = LAVORI[s.lavoro], rif = riferimento();
   const { righe, totale } = calcola(s, spedizione());
-  // Il cliente riceve una copia di questi dati con la conferma automatica (che richiede il controllo anti-robot di FormSubmit).
   const dati = {
-    _subject: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }),
-    _template: "table", _replyto: f.get("email"),
-    _autoresponse: t(CONFERMA, { r: rif }),
-    _next: indirizzo({ inviato: rif, lingua: window.LINGUA }, ""),
     [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
     ...riassunto(s, totale), [t("Descrizione")]: f.get("descrizione"),
     [t("Link file 3D")]: f.get("link_file") || "-",
     [t("Dettagli")]: righe.map(([testo, v, valori]) => `${t(testo, valori)}: ${segno(v, chf)}`).join("\n") || "-",
-    [t("Riservato a Layer Zero: apri la risposta pronta")]: linkRisposta({ rif, chf: totale ?? "", nome: f.get("nome"), email: f.get("email"), lingua: window.LINGUA }),
   };
   $("invia").disabled = true;
   $("invia").textContent = t("Invio in corso…");
-  spedisci(dati, foto.map((x) => x.file));
+  spedisci({
+    oggetto: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }), dati,
+    // Solo per il titolare: non compare nell'email scritta dal cliente.
+    privati: { [t("Riservato a Layer Zero: apri la risposta pronta")]: linkRisposta({ rif, chf: totale ?? "", nome: f.get("nome"), email: f.get("email"), lingua: window.LINGUA }) },
+    file: foto.map((x) => x.file), allegare: foto.length > 0,
+    avanti: indirizzo({ inviato: rif, lingua: window.LINGUA }, ""),
+  });
 });
 // Se il cliente torna indietro col browser, il pulsante deve funzionare di nuovo.
 window.addEventListener("pageshow", () => { $("invia").disabled = false; aggiorna(); });
@@ -212,7 +211,7 @@ modulo.elements.descrizione.value = [
 window.addEventListener("cambiopaese", aggiorna);
 impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("lavoro") : "portachiavi");
 if (parametri.get("inviato")) {
-  $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: pulito(parametri.get("inviato")).slice(0, 40) });
+  $("esito").textContent = t("Grazie. Il tuo numero è {n}: ti rispondo via email con il prezzo definitivo. Se non trovi la risposta, guarda nella posta indesiderata.", { n: pulito(parametri.get("inviato")).slice(0, 40) });
   $("esito").hidden = false;
   history.replaceState(null, "", location.pathname);
 }

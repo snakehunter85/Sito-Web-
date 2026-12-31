@@ -29,15 +29,14 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 1. Fai controllare `legale.html` e `condizioni.html`.
 2. Su GitHub: **Settings > Pages > Source: GitHub Actions**. Con un repository privato serve un piano GitHub a pagamento.
 3. **Actions > Pubblica il sito > Run workflow**. La pubblicazione parte solo a mano.
-4. Invia una richiesta di prova: FormSubmit manda un'email con un link da cliccare per attivare il modulo.
+4. Modulo: con `MODULO` vuoto in `js/dati.js` il cliente invia dalla propria posta. Con il link di Basin la richiesta arriva da sola: ricordati di aggiornare anche la privacy in `legale.html` e `legale-fr.html`.
 
 ## Ordini e preventivi
 
 **Portachiavi** (fino a 20 pezzi, non urgenti): il cliente li mette nel carrello (`carrello.html`), scrive l'indirizzo e paga. Ricevi un'email "Ordine LZ-…".
 Controlla su Stripe che il pagamento ci sia, con lo stesso importo e numero, poi stampa. Il limite è `subitoFinoA` in `js/dati.js`.
 
-**Altri lavori:** ricevi un'email "Preventivo LZ-…". In fondo c'è il link che apre `risposta.html` già compilata: controlla il prezzo e invia.
-In alternativa apri `risposta.html` e incolla il testo dell'email.
+**Altri lavori:** ricevi un'email "Preventivo LZ-…". Apri `risposta.html`, incolla il testo dell'email, controlla il prezzo e invia. Con Basin in fondo all'email c'è il link che la apre già compilata.
 
 Il cliente può modificare l'importo nella pagina di Stripe: confrontalo sempre con l'ordine prima di stampare.
 

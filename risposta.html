@@ -43,7 +43,7 @@
   </form></main>
   <script type="module">
     import { inEuro, euro, chf, cambioEuro, aggiornaCambi } from "./js/paese.js";
-    import { STRIPE, EMAIL, EMAIL_MODULO } from "./js/dati.js";
+    import { STRIPE, EMAIL } from "./js/dati.js";
     import { elenco, salva, progetto } from "./js/archivio.js";
     const $ = (id) => document.getElementById(id);
     const MODELLI = {
@@ -60,7 +60,7 @@
       const fr = /Estimation totale|Demande de devis|\bDevis LZ-|Référence/i.test(testo);
       const cifra = (testo.match(/(?:Stima totale|Estimation totale)\s*:?\s*([\d'’\s]+(?:[.,]\d{1,2})?)\s*CHF/i) || [])[1];
       const nome = (testo.match(/^[ \t]*Nom(?:e)?[ \t]*:?\s+([^\n\t]+)/im) || ["", ""])[1].trim();
-      const email = (testo.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).find((e) => ![EMAIL, EMAIL_MODULO].includes(e.toLowerCase()) && !/formsubmit/i.test(e)) || "";
+      const email = (testo.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).find((e) => e.toLowerCase() !== EMAIL && !/usebasin/i.test(e)) || "";
       $("rif").value = rif;
       $("nome").value = nome;
       $("a").value = email;

@@ -1,5 +1,6 @@
 // Funzioni usate sia dalla pagina principale sia dal carrello.
-import { EMAIL, EMAIL_MODULO, STRIPE } from "./dati.js";
+import { EMAIL, MODULO, STRIPE } from "./dati.js";
+import { t } from "./testi.js";
 
 export const $ = (id) => document.getElementById(id);
 
@@ -45,18 +46,42 @@ export async function riduci(file, lato = 1600) {
   } catch { /* formato non leggibile */ }
   return file.size <= 5 * 1024 * 1024 ? file : null;
 }
-// FormSubmit accetta gli allegati solo da un modulo classico; poi riporta il cliente all'indirizzo "_next".
-export function spedisci(dati, file) {
-  const invio = crea("form", { method: "POST", action: `https://formsubmit.co/${EMAIL_MODULO}`, enctype: "multipart/form-data", hidden: true });
-  if (EMAIL !== EMAIL_MODULO) dati = { ...dati, _cc: EMAIL };
-  for (const [name, value] of Object.entries(dati)) invio.append(crea("input", { type: "hidden", name, value }));
-  file.forEach((f, i) => {
-    const d = new DataTransfer();
-    d.items.add(f);
-    const c = crea("input", { type: "file", name: `Foto_${i + 1}` });
-    c.files = d.files;
-    invio.append(c);
+// Trasmette ordine o richiesta, poi porta il cliente a "avanti". Se il servizio manca o non risponde, usa la posta del cliente.
+export async function spedisci({ oggetto, dati, privati = {}, file = [], allegare = false, avanti, ordine = false }) {
+  if (MODULO) {
+    try {
+      const f = new FormData();
+      for (const [k, v] of Object.entries({ Oggetto: oggetto, ...dati, ...privati })) f.append(k, v);
+      file.forEach((x) => f.append("attachments[]", x));
+      const r = await fetch(MODULO, { method: "POST", headers: { Accept: "application/json" }, body: f, signal: AbortSignal.timeout(60000) });
+      if (r.ok) { location.assign(avanti); return; }
+    } catch { /* servizio non raggiungibile */ }
+  }
+  const testo = Object.entries(dati).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const d = crea("dialog", { className: "posta" });
+  const copia = crea("button", { type: "button", className: "btn btn-linea", textContent: t("Copia il testo") });
+  const testoCopia = `${oggetto}\n\n${testo}`;
+  copia.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(testoCopia); copia.textContent = t("Copiato"); } catch { area.focus(); area.select(); }
   });
-  document.body.append(invio);
-  invio.submit();
+  const area = crea("textarea", { readOnly: true, rows: 7, value: testoCopia });
+  area.setAttribute("aria-label", t("Testo dell'email"));
+  const fatto = crea("button", { type: "button", className: "btn btn-scuro", textContent: t(ordine ? "Ho inviato l'email, vai al pagamento" : "Ho inviato l'email") });
+  fatto.addEventListener("click", () => location.assign(avanti));
+  const chiudi = crea("button", { type: "button", className: "btn btn-linea", textContent: t("Torna indietro") });
+  chiudi.addEventListener("click", () => d.close());
+  const titolo = crea("h2", { id: "posta-titolo", textContent: t("Invia l'email già scritta") });
+  d.setAttribute("aria-labelledby", titolo.id);
+  d.append(titolo,
+    crea("p", { textContent: t("Apri l'email e premi Invia nella tua posta. Non cambiare il numero.") }),
+    allegare ? crea("p", {}, crea("strong", { textContent: t("Allega le foto o i disegni: non partono da soli.") })) : "",
+    crea("div", { className: "azioni" }, crea("a", { className: "btn btn-verde", textContent: t("Apri l'email pronta"),
+      href: `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo.replace(/\n/g, "\r\n"))}` })),
+    crea("p", { className: "aiuto" }, `${t("Non si apre? Copia il testo e mandalo a")} `, crea("strong", { className: "notranslate", translate: false, textContent: EMAIL })),
+    area, crea("div", { className: "azioni" }, copia),
+    crea("p", { className: "posta-dopo", textContent: t(ordine ? "Dopo l'invio torna qui e paga: inizio a stampare quando ho l'email e il pagamento." : "Dopo l'invio torna qui e conferma.") }),
+    crea("div", { className: "azioni" }, fatto, chiudi));
+  d.addEventListener("close", () => { d.remove(); window.dispatchEvent(new Event("pageshow")); });
+  document.body.append(d);
+  d.showModal();
 }
