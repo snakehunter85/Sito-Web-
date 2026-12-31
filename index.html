@@ -13,6 +13,14 @@
   <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
   <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/anteprima-social.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // Vecchi indirizzi, quando il sito era una pagina sola.
+    (function () {
+      var v = { "#prezzi": "prezzi.html", "#esempi": "esempi.html", "#colori": "colori.html", "#preventivo": "ordina.html", "#come-funziona": "come-funziona.html" }[location.hash];
+      if (/[?&](lavoro|inviato)=/.test(location.search)) v = "ordina.html";
+      if (v) location.replace(v + location.search);
+    })();
+  </script>
   <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="stile.css">
 </head>
@@ -25,11 +33,11 @@
       <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
       <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Principale">
-        <a href="#prezzi">Prezzi</a>
-        <a href="#esempi">Esempi</a>
-        <a href="#colori">Colori</a>
-        <a href="#preventivo">Ordina</a>
-        <a href="#come-funziona">Come funziona</a>
+        <a href="prezzi.html">Prezzi</a>
+        <a href="esempi.html">Esempi</a>
+        <a href="colori.html">Colori</a>
+        <a href="ordina.html">Ordina</a>
+        <a href="come-funziona.html">Come funziona</a>
         <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
       </nav>
     </div>
@@ -73,135 +81,13 @@
       </div>
     </section>
 
-    <section id="prezzi" class="sezione">
+    <section class="sezione altro">
       <div class="largo">
-        <div class="titolo-riga">
-          <div><h2>Cosa stampo e quanto costa</h2><p class="sotto">Tocca un lavoro per ordinare o chiedere il preventivo.</p></div>
-          <label class="paese">Spedizione in <select id="paese"></select></label>
-        </div>
-        <ul class="listino" id="listino"></ul>
-        <div class="note">
-          <p>Stampo tutto in PLA opaco PolyTerra. Stampa urgente entro 24 ore: +30%.</p>
-          <p id="nota-spedizione"></p>
-          <p id="nota-cambio" hidden></p>
-        </div>
+        <h2>Cerchi altro?</h2>
+        <p class="sotto">Stampo anche targhette, regali, litofanie, contenitori e ricambi. Se hai già un file 3D, posso stampare quello.</p>
+        <div class="azioni"><a class="btn btn-scuro" href="prezzi.html">Guarda i prezzi</a> <a class="btn btn-linea" href="ordina.html">Chiedi un preventivo</a></div>
       </div>
     </section>
-
-    <section id="esempi" class="sezione sezione-esempi">
-      <div class="largo">
-        <h2>Alcuni lavori che ho stampato</h2>
-        <p class="sotto">Pezzi usciti dalla mia stampante. Tocca una foto per chiedere qualcosa di simile.</p>
-        <ul class="lavori">
-          <li><a href="?lavoro=regalo#preventivo"><img src="assets/lavori-lupo.jpg" width="900" height="1000" loading="lazy" alt="Statuina di un lupo su una base di roccia, stampata in bianco"><h3>Statuina di un lupo</h3><p>Stampata in un solo colore, bianco opaco</p></a></li>
-          <li><a href="?lavoro=portachiavi#preventivo"><img src="assets/lavori-portachiavi-daniela.jpg" width="1500" height="1000" loading="lazy" alt="Portachiavi rosso scuro con il nome Daniela in bianco e una zampa"><h3>Portachiavi con nome e zampa</h3><p>Sagomato attorno alla scritta, in due colori</p></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="colori" class="sezione sezione-colori">
-      <div class="largo">
-        <h2>I colori che ho in laboratorio</h2>
-        <p class="sotto">Tutti PolyTerra di Polymaker, un PLA dalla finitura opaca. Tocca una bobina per provarla sul portachiavi.</p>
-        <ul class="tavolozza" id="bobine"></ul>
-        <p class="aiuto">I colori sullo schermo sono indicativi: dal vero possono cambiare leggermente.</p>
-      </div>
-    </section>
-
-    <section id="preventivo" class="sezione sezione-tinta">
-      <div class="largo">
-        <h2>Ordina o chiedi un preventivo</h2>
-        <p class="sotto">I portachiavi li metti nel carrello e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.</p>
-        <p class="esito" id="esito" role="status" hidden></p>
-
-        <form class="modulo" id="modulo" novalidate>
-          <div class="modulo-campi">
-            <fieldset><legend>Che lavoro ti serve?</legend><div class="scelte lavori" id="q-lavoro"></div></fieldset>
-            <fieldset id="r-taglia"><legend>Dimensione</legend><div class="scelte" id="q-taglia"></div></fieldset>
-            <div class="coppia">
-              <label id="r-quantita">Quantità<input type="number" name="quantita" min="1" max="500" value="1" inputmode="numeric"></label>
-              <label id="r-grammi">Peso stimato in grammi<input type="number" name="grammi" min="1" max="5000" value="50" inputmode="numeric"></label>
-              <label id="r-ore">Ore di modellazione<input type="number" name="ore" min="1" max="40" step="0.5" value="1" inputmode="decimal"></label>
-            </div>
-            <fieldset id="r-materiale"><legend>Materiale</legend><div class="scelte" id="q-materiale"></div></fieldset>
-            <fieldset id="r-colori"><legend>Colori</legend><div class="scelte" id="q-colori"></div></fieldset>
-            <fieldset id="r-extra"><legend>Aggiunte</legend><div class="spunte" id="q-extra"></div></fieldset>
-
-            <hr>
-
-            <label>Descrivi la tua idea<textarea name="descrizione" rows="4" required></textarea></label>
-            <div id="r-foto">
-              <span class="etichetta" id="foto-etichetta">Foto o disegno</span>
-              <p class="aiuto" id="foto-aiuto">Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.</p>
-              <div class="foto" id="q-anteprime"></div>
-              <label class="foto-aggiungi" id="q-aggiungi"><input type="file" id="q-foto" accept="image/*" multiple aria-describedby="foto-aiuto">Aggiungi una foto</label>
-            </div>
-            <label id="r-link">Link a un file 3D, se ce l'hai<input name="link_file" type="url" placeholder="https://"></label>
-            <div id="r-dati">
-            <div class="coppia">
-              <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-              <label>Email<input name="email" type="email" autocomplete="email" required></label>
-            </div>
-            <label>Telefono, facoltativo<input name="telefono" type="tel" autocomplete="tel"></label>
-            <fieldset class="indirizzo"><legend>Indirizzo di spedizione in Svizzera</legend>
-              <label class="via">Via e numero<input name="via" autocomplete="street-address" required></label>
-              <label>NPA<input name="npa" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" title="Quattro cifre, per esempio 1957" required></label>
-              <label>Località<input name="localita" autocomplete="address-level2" required></label>
-            </fieldset>
-            </div>
-            <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
-          </div>
-
-          <aside class="conto">
-            <p class="conto-titolo" id="conto-titolo"></p>
-            <p class="conto-totale" id="totale" aria-live="polite"></p>
-            <p class="conto-chf" id="totale-chf"></p>
-            <dl id="righe"></dl>
-            <button class="btn btn-verde" type="submit" id="invia"></button>
-            <p class="errore" id="errore" role="alert" hidden></p>
-            <p class="conto-email" id="r-email">Preferisci la tua posta? <a id="scrivi-email" href="#">Scrivimi un'email già compilata</a> a <span class="notranslate" translate="no" id="mio-indirizzo"></span></p>
-            <p class="conto-nota" id="r-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>. Valgono le <a href="condizioni.html">condizioni di vendita</a>.</p>
-          </aside>
-        </form>
-      </div>
-    </section>
-
-    <section id="come-funziona" class="sezione">
-      <div class="largo">
-        <h2>Come funziona</h2>
-        <p class="sotto">I portachiavi li paghi dal carrello e poi li stampo. Per tutti gli altri lavori:</p>
-        <ol class="passi">
-          <li><h3>Mi mandi la richiesta</h3><p>Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.</p></li>
-          <li><h3>Ti confermo prezzo e tempi</h3><p>Ricevi un'email con il preventivo definitivo e il link per pagare.</p></li>
-          <li><h3>Paghi online</h3><p>Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.</p></li>
-          <li><h3>Stampo e spedisco</h3><p>Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.</p></li>
-        </ol>
-        <div class="macchina">
-          <div>
-            <h3>La stampante</h3>
-            <p>Lavoro con una Bambu Lab A1 Combo, che cambia filamento da sola e stampa fino a 4 colori nello stesso pezzo.</p>
-          </div>
-          <dl>
-            <div><dt>Misura massima</dt><dd>25,6 × 25,6 × 25,6 cm</dd></div>
-            <div><dt>Materiali</dt><dd>PLA opaco PolyTerra</dd></div>
-            <div><dt>Colori per pezzo</dt><dd>Fino a 4</dd></div>
-          </dl>
-        </div>
-        <details class="calcolatore">
-          <summary>Hai una stampante? Calcola quanto ti costa una stampa</summary>
-          <form id="costi" onsubmit="return false">
-            <label>Peso del pezzo (g)<input type="number" name="peso" value="45" min="0"></label>
-            <label>Filamento (CHF/kg)<input type="number" name="filamento" value="20" min="0" step="0.5"></label>
-            <label>Durata (ore)<input type="number" name="durata" value="3" min="0" step="0.25"></label>
-            <label>Consumo (W)<input type="number" name="consumo" value="150" min="0" step="10"></label>
-            <label>Energia (CHF/kWh)<input type="number" name="energia" value="0.30" min="0" step="0.01"></label>
-            <label>Scarti (%)<input type="number" name="scarti" value="10" min="0" max="100"></label>
-            <output id="costi-esito"></output>
-          </form>
-        </details>
-      </div>
-    </section>
-
   </main>
 
   <footer class="piede">
@@ -221,6 +107,6 @@
   <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
   <script src="js/lingua.js"></script>
-  <script type="module" src="js/pagina.js"></script>
+  <script type="module" src="js/crea.js"></script>
 </body>
 </html>

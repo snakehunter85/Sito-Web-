@@ -250,21 +250,19 @@ summary { cursor: pointer; font-weight: 600; padding-block: 0.6rem; }
   .importo { grid-column: 2; }
   .aggiunto { left: 1rem; }
 }
-.sezione-colori { padding-top: 0; }
 .tavolozza { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.75rem 1.25rem; margin-block: 2rem 1.75rem; }
-.tavolozza button { display: block; width: 100%; padding: 0.5rem 0.25rem; background: none; border: 0; border-radius: 4px; text-align: center; font-weight: 600; cursor: pointer; }
-.tavolozza button:hover { background: var(--smeraldo-chiaro); }
+.tavolozza a { display: block; width: 100%; padding: 0.5rem 0.25rem; background: none; border: 0; border-radius: 4px; text-align: center; font-weight: 600; text-decoration: none; }
+.tavolozza a:hover { background: var(--smeraldo-chiaro); }
 .tavolozza svg { display: block; width: min(100%, 8rem); margin: 0 auto 0.6rem; }
 .tavolozza small { display: block; font-weight: 400; color: var(--grigio); }
 @media (max-width: 60rem) { .tavolozza { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 34rem) { .tavolozza { grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; } .tavolozza button { font-size: 0.975rem; } }
-.sezione-esempi { padding-top: 0; }
-.lavori { display: grid; grid-template-columns: 0.9fr 1.5fr; gap: 1.5rem; margin-top: 2rem; }
-.lavori a { display: block; text-decoration: none; }
-.lavori img { display: block; width: 100%; height: auto; margin-bottom: 0.9rem; border-radius: 4px; }
-.lavori p { color: var(--grigio); }
-.lavori a:hover h3 { text-decoration: underline; }
-@media (max-width: 40rem) { .lavori { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 34rem) { .tavolozza { grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; } .tavolozza a { font-size: 0.975rem; } }
+.galleria { display: grid; grid-template-columns: 0.9fr 1.5fr; gap: 1.5rem; margin-top: 2rem; }
+.galleria a { display: block; text-decoration: none; }
+.galleria img { display: block; width: 100%; height: auto; margin-bottom: 0.9rem; border-radius: 4px; }
+.galleria p { color: var(--grigio); }
+.galleria a:hover h3 { text-decoration: underline; }
+@media (max-width: 40rem) { .galleria { grid-template-columns: 1fr; gap: 2rem; } }
 
 /* Area del titolare */
 .barra-titolare { background: var(--smeraldo); color: var(--nero); font-weight: 600; }
@@ -296,3 +294,9 @@ dialog h2 { font-size: 2rem; }
   .elenco-progetti li { grid-template-columns: minmax(0, 1fr) auto; }
   .progetto-apri { grid-column: 1 / -1; }
 }
+
+/* Una pagina per sezione */
+.sezione h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); }
+.menu a[aria-current] { box-shadow: inset 0 -3px var(--smeraldo); }
+.altro .azioni { margin-top: 1.5rem; }
+main:not(:has(.apertura)) .sezione { min-height: calc(100svh - 10rem); }

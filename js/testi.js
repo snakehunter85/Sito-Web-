@@ -108,7 +108,11 @@ const FR = {
 
   // Come funziona
   "I portachiavi li paghi dal carrello e poi li stampo. Per tutti gli altri lavori:": "Les porte-clés se paient depuis le panier, puis je les imprime. Pour tous les autres travaux :",
-  "Mi mandi la richiesta": "Vous m'envoyez la demande", "Con il modulo qui sopra, una descrizione e almeno una foto o uno schizzo.": "Avec le formulaire ci-dessus, une description et au moins une photo ou un croquis.",
+  "Mi mandi la richiesta": "Vous m'envoyez la demande", "Dalla pagina Ordina, con una descrizione e almeno una foto o uno schizzo.": "Depuis la page Commander, avec une description et au moins une photo ou un croquis.",
+  "Cerchi altro?": "Vous cherchez autre chose ?", "Guarda i prezzi": "Voir les tarifs", "Chiedi un preventivo": "Demander un devis",
+  "Stampo anche targhette, regali, litofanie, contenitori e ricambi. Se hai già un file 3D, posso stampare quello.": "J'imprime aussi des plaquettes, des cadeaux, des lithophanies, des boîtes et des pièces de rechange. Si vous avez déjà un fichier 3D, je peux l'imprimer.",
+  "Prezzi, Layer Zero": "Tarifs, Layer Zero", "Esempi di lavori, Layer Zero": "Exemples de travaux, Layer Zero", "Colori disponibili, Layer Zero": "Couleurs disponibles, Layer Zero",
+  "Ordina o chiedi un preventivo, Layer Zero": "Commandez ou demandez un devis, Layer Zero", "Come funziona, Layer Zero": "Comment ça marche, Layer Zero",
   "Ti confermo prezzo e tempi": "Je confirme prix et délais", "Ricevi un'email con il preventivo definitivo e il link per pagare.": "Vous recevez un e-mail avec le devis définitif et le lien de paiement.",
   "Paghi online": "Vous payez en ligne", "Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.": "Avec le lien que je vous envoie après la confirmation, sur la page sécurisée du service de paiement.",
   "Stampo e spedisco": "J'imprime et j'envoie", "Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.": "Votre objet part par la Poste depuis la Suisse romande. Comptez au moins une semaine pour la livraison.",
@@ -129,7 +133,7 @@ export function t(testo, valori) {
   return valori ? s.replace(/\{(\w+)\}/g, (m, k) => (k in valori ? valori[k] : m)) : s;
 }
 
-// Traduce i testi scritti in index.html.
+// Traduce i testi scritti nelle pagine HTML.
 export function traduciPagina() {
   if (!francese) return;
   document.title = t(document.title);

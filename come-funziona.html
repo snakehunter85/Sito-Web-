@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come funziona, Layer Zero</title>
+  <meta name="description" content="Come ordinare una stampa 3D da Layer Zero: richiesta, preventivo, pagamento online e spedizione in Svizzera.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Come funziona, Layer Zero">
+  <meta property="og:description" content="Come ordinare una stampa 3D da Layer Zero: richiesta, preventivo, pagamento online e spedizione in Svizzera.">
+  <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
+  <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/anteprima-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principale">
+        <a href="prezzi.html">Prezzi</a>
+        <a href="esempi.html">Esempi</a>
+        <a href="colori.html">Colori</a>
+        <a href="ordina.html">Ordina</a>
+        <a href="come-funziona.html" aria-current="page">Come funziona</a>
+        <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section id="come-funziona" class="sezione">
+      <div class="largo">
+        <h1>Come funziona</h1>
+        <p class="sotto">I portachiavi li paghi dal carrello e poi li stampo. Per tutti gli altri lavori:</p>
+        <ol class="passi">
+          <li><h3>Mi mandi la richiesta</h3><p>Dalla pagina Ordina, con una descrizione e almeno una foto o uno schizzo.</p></li>
+          <li><h3>Ti confermo prezzo e tempi</h3><p>Ricevi un'email con il preventivo definitivo e il link per pagare.</p></li>
+          <li><h3>Paghi online</h3><p>Con il link che ti mando dopo la conferma, sulla pagina sicura del servizio di pagamento.</p></li>
+          <li><h3>Stampo e spedisco</h3><p>Il tuo oggetto parte con la Posta dalla Svizzera romanda. Per la consegna calcola almeno una settimana.</p></li>
+        </ol>
+        <p class="fatto-azioni"><a class="btn btn-scuro" href="ordina.html">Ordina o chiedi un preventivo</a></p>
+        <div class="macchina">
+          <div>
+            <h3>La stampante</h3>
+            <p>Lavoro con una Bambu Lab A1 Combo, che cambia filamento da sola e stampa fino a 4 colori nello stesso pezzo.</p>
+          </div>
+          <dl>
+            <div><dt>Misura massima</dt><dd>25,6 × 25,6 × 25,6 cm</dd></div>
+            <div><dt>Materiali</dt><dd>PLA opaco PolyTerra</dd></div>
+            <div><dt>Colori per pezzo</dt><dd>Fino a 4</dd></div>
+          </dl>
+        </div>
+        <details class="calcolatore">
+          <summary>Hai una stampante? Calcola quanto ti costa una stampa</summary>
+          <form id="costi" onsubmit="return false">
+            <label>Peso del pezzo (g)<input type="number" name="peso" value="45" min="0"></label>
+            <label>Filamento (CHF/kg)<input type="number" name="filamento" value="20" min="0" step="0.5"></label>
+            <label>Durata (ore)<input type="number" name="durata" value="3" min="0" step="0.25"></label>
+            <label>Consumo (W)<input type="number" name="consumo" value="150" min="0" step="10"></label>
+            <label>Energia (CHF/kWh)<input type="number" name="energia" value="0.30" min="0" step="0.01"></label>
+            <label>Scarti (%)<input type="number" name="scarti" value="10" min="0" max="100"></label>
+            <output id="costi-esito"></output>
+          </form>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/costi.js"></script>
+</body>
+</html>

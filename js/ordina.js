@@ -1,168 +1,13 @@
-import { EMAIL, LAVORI, MATERIALI, EXTRA, FILAMENTI } from "./dati.js";
+// Pagina Ordina: calcolo del prezzo, carrello e richiesta di preventivo.
+import { EMAIL, LAVORI, MATERIALI, EXTRA } from "./dati.js";
 import { calcola } from "./calcolo.js";
-import { t, traduciPagina } from "./testi.js";
+import { t } from "./testi.js";
 import { $, crea, segno, pulito, riferimento, indirizzo, campoErrato, riduci, spedisci } from "./comune.js";
 import * as carrello from "./carrello.js";
-import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro, cambioEuro, elencoPaesi, paeseAttuale, scegliPaese, aggiornaCambi } from "./paese.js";
+import { chf, prezzo, valuta, spedizione, nomePaese, inEuro, euro } from "./paese.js";
+import { miniatura, avvisaAggiunto, testoCambio } from "./base.js";
 
-traduciPagina();
 const parametri = new URLSearchParams(location.search);
-
-// ---------- Menu ----------
-const apriMenu = document.querySelector(".apri-menu");
-const mostraMenu = (si) => { $("menu").classList.toggle("aperto", si); apriMenu.setAttribute("aria-expanded", si); };
-apriMenu.addEventListener("click", () => mostraMenu(!$("menu").classList.contains("aperto")));
-$("menu").addEventListener("click", (e) => { if (e.target.tagName === "A") mostraMenu(false); });
-
-// ---------- Listino e paese ----------
-for (const [chiave, l] of Object.entries(LAVORI)) {
-  if (l.suRichiesta) continue;
-  const costo = crea("span", { className: "listino-prezzo" });
-  if (!l.unita) costo.append(`${t("da")} `);
-  const cifra = crea("b");
-  cifra.dataset.chf = l.da;
-  costo.append(cifra);
-  if (l.unita) costo.append(` ${t(l.unita)}`);
-  const link = crea("a", { href: `?lavoro=${chiave}#preventivo` }, crea("strong", { textContent: t(l.nome) }), crea("span", { textContent: t(l.testo) }), costo);
-  link.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey) return;
-    e.preventDefault();
-    impostaLavoro(chiave);
-    vai("preventivo");
-  });
-  $("listino").append(crea("li", {}, link));
-}
-for (const c of elencoPaesi()) $("paese").add(new Option(nomePaese(c), c));
-$("paese").value = paeseAttuale();
-document.querySelector(".paese").hidden = elencoPaesi().length < 2;
-$("paese").addEventListener("change", (e) => scegliPaese(e.target.value));
-
-const vai = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-
-function testoCambio() {
-  const { valore, data } = cambioEuro();
-  return t(data ? "Cambio del {d}: 1 CHF = {v} EUR." : "Cambio indicativo: 1 CHF = {v} EUR.", { d: data, v: valore });
-}
-function scriviPrezzi() {
-  document.querySelectorAll("[data-chf]").forEach((e) => { e.textContent = prezzo(+e.dataset.chf); });
-  const s = spedizione();
-  $("nota-spedizione").textContent = elencoPaesi().length === 1 && paeseAttuale() === "CH"
-    ? t("Per ora spedisco solo in Svizzera, a {p}. Per la consegna calcola almeno una settimana: dipende dalla Posta.", { p: prezzo(s.chf) })
-    : t("Spedizione, {n}: {p}. Per la consegna calcola almeno una settimana: dipende dalla posta.", { n: nomePaese(), p: prezzo(s.chf) })
-      + (s.dazi ? ` ${t("Eventuali dazi e IVA d'importazione sono esclusi.")}` : "");
-  $("nota-cambio").hidden = valuta() === "CHF";
-  $("nota-cambio").textContent = valuta() === "EUR"
-    ? `${t("Puoi pagare in euro o in franchi svizzeri.")} ${testoCambio()}`
-    : t("I prezzi in questa valuta sono indicativi. Puoi pagare in franchi svizzeri o in euro.");
-}
-
-// ---------- Portachiavi ----------
-function bobine(contenitore, nome, scelto) {
-  for (const [colore, codice] of Object.entries(FILAMENTI)) {
-    const r = crea("input", { type: "radio", name: nome, value: colore, checked: colore === scelto });
-    const l = crea("label", { title: colore }, r, crea("span", { className: "solo-lettore", textContent: colore }));
-    l.style.setProperty("--filo", sfumatura(codice));
-    contenitore.append(l);
-  }
-}
-const sfumatura = (c) => (Array.isArray(c) ? `linear-gradient(100deg, ${c[0]} 50%, ${c[1]} 50%)` : `linear-gradient(${c}, ${c})`);
-bobine($("k-base-colori"), "k-base", "Forest Green");
-bobine($("k-testo-colori"), "k-lettere", "Cotton White");
-const modello = $("crea");
-const colore = (nome) => modello.querySelector(`[name="${nome}"]:checked`).value;
-const leggiModello = () => ({
-  testo: $("k-testo").value.trim(),
-  coloreBase: FILAMENTI[colore("k-base")], coloreTesto: FILAMENTI[colore("k-lettere")],
-  altezza: +$("k-altezza").value, base: +$("k-spessore").value, rilievo: +$("k-rilievo").value, foro: $("k-foro").checked,
-});
-function scriviMisure() {
-  $("k-base-nome").textContent = colore("k-base");
-  $("k-testo-nome").textContent = colore("k-lettere");
-  for (const k of ["altezza", "spessore", "rilievo"]) $(`k-${k}-o`).textContent = `${$(`k-${k}`).value} mm`;
-}
-scriviMisure();
-
-// ---------- Bobine dei colori ----------
-// Disegno di una bobina con il filo del colore scelto; il bicolore alterna i due fili.
-function bobina(codice) {
-  const c = [].concat(codice), righe = Array.from({ length: 17 }, (_, i) =>
-    `<rect x="${26 + i * 4}" y="${i % 2 ? 13 : 12}" width="4.2" height="${i % 2 ? 74 : 76}" rx="1.8" fill="${c[i % c.length]}"/><rect x="${29 + i * 4}" y="14" width="0.9" height="72" fill="#000" opacity=".16"/>`).join("");
-  return `<svg viewBox="0 0 120 100" aria-hidden="true">${righe}<rect x="26" y="12" width="68" height="20" fill="#fff" opacity=".13"/><rect x="26" y="66" width="68" height="22" fill="#000" opacity=".13"/>
-    <rect x="13" y="3" width="13" height="94" rx="4" fill="#a98258"/><rect x="94" y="3" width="13" height="94" rx="4" fill="#a98258"/><rect x="22" y="3" width="4" height="94" fill="#8a6843"/><rect x="94" y="3" width="4" height="94" fill="#8a6843"/></svg>`;
-}
-for (const [nome, codice] of Object.entries(FILAMENTI)) {
-  const b = crea("button", { type: "button", innerHTML: bobina(codice) });
-  b.append(crea("span", { className: "notranslate", textContent: nome }));
-  if (Array.isArray(codice)) b.append(crea("small", { textContent: t("bicolore, nero e rosso") }));
-  b.addEventListener("click", () => {
-    modello.querySelector(`[name="k-base"][value="${nome}"]`).checked = true;
-    scriviMisure();
-    anteprima?.aggiorna(false);
-    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  });
-  $("bobine").append(crea("li", {}, b));
-}
-
-let anteprima = null, attesa = 0;
-import("./anteprima.js")
-  .then((m) => m.creaAnteprima($("scena"), leggiModello, (m) => { $("k-misure").textContent = m; }))
-  .then((a) => { anteprima = a; })
-  .catch(() => {
-    $("scena").classList.add("assente");
-    $("scena").textContent = t("L'anteprima 3D non è disponibile su questo browser. Puoi ordinare lo stesso.");
-    document.querySelector(".regola").hidden = true;
-  });
-
-modello.addEventListener("input", (e) => {
-  scriviMisure();
-  if (!anteprima) return;
-  if (e.target.id !== "k-testo") { anteprima.aggiorna(false); return; }
-  clearTimeout(attesa);
-  attesa = setTimeout(() => anteprima.aggiorna(true), 350);
-});
-const nomeFile = () => "portachiavi-" + ($("k-testo").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "vuoto");
-$("k-stl").addEventListener("click", () => anteprima?.scaricaIntero(nomeFile()));
-$("k-stl2").addEventListener("click", () => anteprima?.scaricaDiviso(nomeFile()));
-
-modello.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const o = leggiModello();
-  if (!o.testo) { $("k-testo").focus(); return; }
-  clearTimeout(attesa);
-  let immagine = null;
-  if (anteprima) {
-    anteprima.aggiorna(false);
-    immagine = await miniatura(await anteprima.foto());
-  }
-  avvisaAggiunto(carrello.aggiungi({
-    lavoro: "portachiavi", quantita: 1, immagini: immagine ? [immagine] : [],
-    disegno: { testo: o.testo, base: colore("k-base"), lettere: colore("k-lettere"), altezza: o.altezza, spessore: o.base, rilievo: o.rilievo, foro: o.foro },
-  }));
-});
-
-// ---------- Carrello ----------
-// Immagine piccola, perché il carrello si salva nel browser.
-async function miniatura(file) {
-  const f = await riduci(file, 640);
-  if (!f || f.size > 400 * 1024) return null;
-  return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(null); r.readAsDataURL(f); });
-}
-function avvisaAggiunto(riuscito) {
-  $("aggiunto-testo").textContent = t(riuscito ? "Aggiunto al carrello" : "Il browser non permette di salvare il carrello. Disattiva la navigazione privata e riprova.");
-  $("aggiunto-vai").hidden = !riuscito;
-  $("aggiunto").hidden = false;
-}
-$("aggiunto-chiudi").addEventListener("click", () => { $("aggiunto").hidden = true; });
-async function mettiNelCarrello() {
-  const s = leggiScelta();
-  const riuscito = carrello.aggiungi({
-    lavoro: s.lavoro, taglia: s.taglia, quantita: Math.floor(s.quantita), materiale: s.materiale, multicolore: s.multicolore, extra: s.extra,
-    descrizione: modulo.elements.descrizione.value.trim(), immagini: (await Promise.all(foto.map((x) => miniatura(x.file)))).filter(Boolean),
-  });
-  if (riuscito) { modulo.elements.descrizione.value = ""; togliFoto(() => true); mostraFoto(); }
-  avvisaAggiunto(riuscito);
-}
-
 // ---------- Preventivo ----------
 const modulo = $("modulo");
 
@@ -318,7 +163,7 @@ modulo.addEventListener("submit", async (e) => {
     _subject: t("Preventivo {r}: {l}, {n}", { r: rif, l: t(l.nome), n: f.get("nome") }),
     _template: "table", _replyto: f.get("email"),
     _autoresponse: t(CONFERMA, { r: rif }),
-    _next: indirizzo({ inviato: rif, lingua: window.LINGUA }, "preventivo"),
+    _next: indirizzo({ inviato: rif, lingua: window.LINGUA }, ""),
     [t("Riferimento")]: rif, [t("Nome")]: f.get("nome"), email: f.get("email"), [t("Telefono")]: f.get("telefono") || "-",
     ...riassunto(s, totale), [t("Descrizione")]: f.get("descrizione"),
     [t("Link file 3D")]: f.get("link_file") || "-",
@@ -331,31 +176,21 @@ modulo.addEventListener("submit", async (e) => {
 });
 // Se il cliente torna indietro col browser, il pulsante deve funzionare di nuovo.
 window.addEventListener("pageshow", () => { $("invia").disabled = false; aggiorna(); });
-
-// ---------- Calcolatore costi ----------
-const costi = $("costi");
-function scriviCosti() {
-  const n = (k) => Math.max(0, +costi.elements[k].value || 0);
-  const grammi = n("peso") * (1 + n("scarti") / 100);
-  const cent = (v) => Math.round(v * 100) / 100;
-  const filo = cent((grammi / 1000) * n("filamento")), corrente = cent((n("consumo") / 1000) * n("durata") * n("energia"));
-  $("costi-esito").textContent = t("{t} in tutto: {f} di filamento ({g} g) e {c} di corrente.",
-    { t: chf(filo + corrente), f: chf(filo), g: Math.round(grammi), c: chf(corrente) });
+async function mettiNelCarrello() {
+  const s = leggiScelta();
+  const riuscito = carrello.aggiungi({
+    lavoro: s.lavoro, taglia: s.taglia, quantita: Math.floor(s.quantita), materiale: s.materiale, multicolore: s.multicolore, extra: s.extra,
+    descrizione: modulo.elements.descrizione.value.trim(), immagini: (await Promise.all(foto.map((x) => miniatura(x.file)))).filter(Boolean),
+  });
+  if (riuscito) { modulo.elements.descrizione.value = ""; togliFoto(() => true); mostraFoto(); }
+  avvisaAggiunto(riuscito);
 }
-costi.addEventListener("input", scriviCosti);
 
 // ---------- Avvio ----------
-window.addEventListener("cambiopaese", () => { scriviPrezzi(); aggiorna(); });
+window.addEventListener("cambiopaese", aggiorna);
 impostaLavoro(Object.hasOwn(LAVORI, parametri.get("lavoro")) ? parametri.get("lavoro") : "portachiavi");
-scriviPrezzi();
-scriviCosti();
-aggiornaCambi();
-carrello.mostraNumero();
-window.addEventListener("pageshow", carrello.mostraNumero);
-window.addEventListener("storage", carrello.mostraNumero);
 if (parametri.get("inviato")) {
   $("esito").textContent = t("Richiesta inviata. Il tuo numero è {n}: ricevi una conferma automatica e poi ti rispondo con il prezzo definitivo. Se non la trovi, guarda nella posta indesiderata.", { n: pulito(parametri.get("inviato")).slice(0, 40) });
   $("esito").hidden = false;
-  history.replaceState(null, "", location.pathname + "#preventivo");
+  history.replaceState(null, "", location.pathname);
 }
-if (location.hash.length > 1) requestAnimationFrame(() => $(location.hash.slice(1))?.scrollIntoView());

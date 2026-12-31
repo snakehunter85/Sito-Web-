@@ -1,5 +1,5 @@
 // Lingua del sito. Italiano e francese sono scritti a mano (js/testi.js); le altre usano Google Traduttore,
-// caricato solo se il visitatore ne sceglie una. Questo file va eseguito prima di pagina.js.
+// caricato solo se il visitatore ne sceglie una. Questo file va eseguito prima degli altri script.
 (function () {
   const ALTRE = ("en de es pt sq ar hy az eu be bn bs bg ca zh-CN zh-TW hr cs da nl et fi gl ka el gu iw hi hu is id ga ja kn kk km ko ku " +
     "lo lv lt lb mk ms mt mr mn ne no fa pl pa ro ru gd sr sk sl so sw sv tl ta te th tr uk ur uz vi cy zu").split(" ");

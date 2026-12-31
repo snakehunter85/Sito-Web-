@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordina o chiedi un preventivo, Layer Zero</title>
+  <meta name="description" content="Ordina portachiavi stampati in 3D o chiedi un preventivo gratuito per il tuo lavoro.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ordina o chiedi un preventivo, Layer Zero">
+  <meta property="og:description" content="Ordina portachiavi stampati in 3D o chiedi un preventivo gratuito per il tuo lavoro.">
+  <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
+  <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/anteprima-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principale">
+        <a href="prezzi.html">Prezzi</a>
+        <a href="esempi.html">Esempi</a>
+        <a href="colori.html">Colori</a>
+        <a href="ordina.html" aria-current="page">Ordina</a>
+        <a href="come-funziona.html">Come funziona</a>
+        <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section id="preventivo" class="sezione sezione-tinta">
+      <div class="largo">
+        <h1>Ordina o chiedi un preventivo</h1>
+        <p class="sotto">I portachiavi li metti nel carrello e li paghi subito. Per gli altri lavori vedi una stima, mi mandi la richiesta e ti rispondo via email con il prezzo definitivo: in quel caso adesso non paghi nulla.</p>
+        <p class="esito" id="esito" role="status" hidden></p>
+
+        <form class="modulo" id="modulo" novalidate>
+          <div class="modulo-campi">
+            <fieldset><legend>Che lavoro ti serve?</legend><div class="scelte lavori" id="q-lavoro"></div></fieldset>
+            <fieldset id="r-taglia"><legend>Dimensione</legend><div class="scelte" id="q-taglia"></div></fieldset>
+            <div class="coppia">
+              <label id="r-quantita">Quantità<input type="number" name="quantita" min="1" max="500" value="1" inputmode="numeric"></label>
+              <label id="r-grammi">Peso stimato in grammi<input type="number" name="grammi" min="1" max="5000" value="50" inputmode="numeric"></label>
+              <label id="r-ore">Ore di modellazione<input type="number" name="ore" min="1" max="40" step="0.5" value="1" inputmode="decimal"></label>
+            </div>
+            <fieldset id="r-materiale"><legend>Materiale</legend><div class="scelte" id="q-materiale"></div></fieldset>
+            <fieldset id="r-colori"><legend>Colori</legend><div class="scelte" id="q-colori"></div></fieldset>
+            <fieldset id="r-extra"><legend>Aggiunte</legend><div class="spunte" id="q-extra"></div></fieldset>
+
+            <hr>
+
+            <label>Descrivi la tua idea<textarea name="descrizione" rows="4" required></textarea></label>
+            <div id="r-foto">
+              <span class="etichetta" id="foto-etichetta">Foto o disegno</span>
+              <p class="aiuto" id="foto-aiuto">Serve almeno un'immagine: l'oggetto da riprodurre, il pezzo rotto, il logo o uno schizzo. Massimo 3.</p>
+              <div class="foto" id="q-anteprime"></div>
+              <label class="foto-aggiungi" id="q-aggiungi"><input type="file" id="q-foto" accept="image/*" multiple aria-describedby="foto-aiuto">Aggiungi una foto</label>
+            </div>
+            <label id="r-link">Link a un file 3D, se ce l'hai<input name="link_file" type="url" placeholder="https://"></label>
+            <div id="r-dati">
+            <div class="coppia">
+              <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <label>Telefono, facoltativo<input name="telefono" type="tel" autocomplete="tel"></label>
+            <fieldset class="indirizzo"><legend>Indirizzo di spedizione in Svizzera</legend>
+              <label class="via">Via e numero<input name="via" autocomplete="street-address" required></label>
+              <label>NPA<input name="npa" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" title="Quattro cifre, per esempio 1957" required></label>
+              <label>Località<input name="localita" autocomplete="address-level2" required></label>
+            </fieldset>
+            </div>
+            <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+
+          <aside class="conto">
+            <p class="conto-titolo" id="conto-titolo"></p>
+            <p class="conto-totale" id="totale" aria-live="polite"></p>
+            <p class="conto-chf" id="totale-chf"></p>
+            <dl id="righe"></dl>
+            <button class="btn btn-verde" type="submit" id="invia"></button>
+            <p class="errore" id="errore" role="alert" hidden></p>
+            <p class="conto-email" id="r-email">Preferisci la tua posta? <a id="scrivi-email" href="#">Scrivimi un'email già compilata</a> a <span class="notranslate" translate="no" id="mio-indirizzo"></span></p>
+            <p class="conto-nota" id="r-nota">Inviando accetti che usi i tuoi dati per risponderti, come spiegato nell'<a href="legale.html#privacy">informativa privacy</a>. Valgono le <a href="condizioni.html">condizioni di vendita</a>.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div class="aggiunto" id="aggiunto" role="status" hidden>
+    <span id="aggiunto-testo"></span>
+    <a class="btn btn-verde" id="aggiunto-vai" href="carrello.html">Vai al carrello</a>
+    <button type="button" class="close" id="aggiunto-chiudi" aria-label="Chiudi">×</button>
+  </div>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/ordina.js"></script>
+</body>
+</html>

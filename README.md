@@ -7,12 +7,13 @@ Sito per il servizio di stampa 3D. HTML, CSS e JavaScript, senza installazioni n
 | Cosa | Dove |
 |---|---|
 | Prezzi, sconti, spedizione, colori, email | `js/dati.js` |
-| Testi della pagina | `index.html` |
+| Testi delle pagine | `index.html`, `prezzi.html`, `esempi.html`, `colori.html`, `ordina.html`, `come-funziona.html` |
+| Menu e piè di pagina | uguali in ogni pagina: cambiali in tutte |
 | Condizioni di vendita | `condizioni.html` e `condizioni-fr.html` |
 | Note legali e privacy | `legale.html` e `legale-fr.html` |
 | Colori e aspetto del sito | inizio di `stile.css` |
 
-La riga sotto il listino in `index.html` ripete i supplementi: aggiornala se cambi le percentuali in `js/dati.js`.
+La riga sotto il listino in `prezzi.html` ripete i supplementi: aggiornala se cambi le percentuali in `js/dati.js`.
 
 ## Provarlo sul computer
 
