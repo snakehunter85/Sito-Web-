@@ -29,7 +29,7 @@ Poi apri http://localhost:8000. Aprendo `index.html` con un doppio clic l'antepr
 1. Fai controllare `legale.html` e `condizioni.html`.
 2. Su GitHub: **Settings > Pages > Source: GitHub Actions**. Con un repository privato serve un piano GitHub a pagamento.
 3. **Actions > Pubblica il sito > Run workflow**. La pubblicazione parte solo a mano.
-4. Modulo: con `MODULO` vuoto in `js/dati.js` il cliente invia dalla propria posta. Con il link di Basin la richiesta arriva da sola: ricordati di aggiornare anche la privacy in `legale.html` e `legale-fr.html`.
+4. Modulo: con `MODULO` vuoto in `js/dati.js` il cliente invia dalla propria posta. Con il link di Basin la richiesta arriva da sola. Se cambi servizio, aggiorna anche la privacy in `legale.html` e `legale-fr.html`.
 
 ## Ordini e preventivi
 

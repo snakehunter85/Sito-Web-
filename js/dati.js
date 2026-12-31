@@ -4,9 +4,9 @@
 // ============================================================
 
 export const EMAIL = "layerzero.3d@hotmail.com"; // indirizzo mostrato ai clienti
-// Servizio che trasmette il modulo alla tua email: incolla qui il link di Basin, del tipo "https://usebasin.com/f/xxxxxxxx".
+// Servizio che trasmette il modulo alla tua email: link del modulo "Layer Zero" su Basin.
 // Se è vuoto, o se il servizio non risponde, il cliente invia la richiesta già scritta dalla propria posta.
-export const MODULO = "";
+export const MODULO = "https://usebasin.com/f/b96438a36142";
 
 // Link Stripe di base, del tipo "I clienti scelgono quanto pagare", uno per valuta.
 // Sono indirizzi pubblici. NON mettere mai qui le chiavi di Stripe (sk_…, rk_…).
