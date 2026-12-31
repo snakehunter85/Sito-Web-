@@ -106,6 +106,8 @@ const FR = {
   "Cerchi altro?": "Vous cherchez autre chose ?", "Guarda i prezzi": "Voir les tarifs", "Chiedi un preventivo": "Demander un devis",
   "Stampo anche targhette, regali, litofanie, contenitori e ricambi. Se hai già un file 3D, posso stampare quello.": "J'imprime aussi des plaquettes, des cadeaux, des lithophanies, des boîtes et des pièces de rechange. Si vous avez déjà un fichier 3D, je peux l'imprimer.",
   "Preventivi e prezzi": "Devis et tarifs", "Preventivi e prezzi, Layer Zero": "Devis et tarifs, Layer Zero", "Progetti": "Projets", "Progetti da stampare, Layer Zero": "Projets à imprimer, Layer Zero",
+  "Piccola Morte": "Petite Faucheuse", "Alta 10,9 cm, larga 10 cm": "Hauteur 10,9 cm, largeur 10 cm",
+  "Ragazza con gattino": "Fille au chaton", "Alta 7,5 cm, larga 6,3 cm": "Hauteur 7,5 cm, largeur 6,3 cm",
   "Progetti pronti da stampare": "Projets prêts à imprimer", "Immagine 3D: {n}": "Image 3D : {n}", "Vorrei il progetto \"{n}\".": "Je voudrais le projet « {n} ».",
   "Sono modelli 3D: li stampo quando li ordini, nel colore che vuoi. Tocca un progetto per chiedere il preventivo.": "Ce sont des modèles 3D : je les imprime à la commande, dans la couleur de votre choix. Touchez un projet pour demander un devis.",
   "Le immagini sono create al computer: il pezzo stampato può essere leggermente diverso.": "Les images sont créées par ordinateur : la pièce imprimée peut être légèrement différente.",
