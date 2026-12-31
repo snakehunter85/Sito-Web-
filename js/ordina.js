@@ -33,6 +33,8 @@ for (const [k, e] of Object.entries(EXTRA)) {
 function adattaCampi() {
   const chiave = lavoroScelto(), l = LAVORI[chiave];
   modulo.elements.descrizione.placeholder = t(l.scrivi);
+  $("q-scopri").hidden = !l.pagina;
+  if (l.pagina) $("q-scopri").firstElementChild.href = `${l.pagina}.html`;
   const libero = l.suRichiesta || l.orario;
   $("r-taglia").hidden = !l.taglie;
   if (l.taglie) scelte($("q-taglia"), "taglia", Object.entries(l.taglie).map(([k, [n]]) => [k, n]));
@@ -193,7 +195,7 @@ async function mettiNelCarrello() {
 const scorri = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 $("listino").addEventListener("click", (e) => {
   const a = e.target.closest("a");
-  if (!a || e.metaKey || e.ctrlKey) return;
+  if (!a || e.metaKey || e.ctrlKey || !new URL(a.href).searchParams.has("lavoro")) return; // gli altri hanno una pagina propria
   e.preventDefault();
   impostaLavoro(new URL(a.href).searchParams.get("lavoro"));
   scorri("preventivo");

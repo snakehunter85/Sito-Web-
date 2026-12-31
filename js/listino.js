@@ -13,7 +13,7 @@ for (const [chiave, l] of Object.entries(LAVORI)) {
   cifra.dataset.chf = l.da;
   costo.append(cifra);
   if (l.unita) costo.append(` ${t(l.unita)}`);
-  $("listino").append(crea("li", {}, crea("a", { href: `ordina.html?lavoro=${chiave}` },
+  $("listino").append(crea("li", {}, crea("a", { href: l.pagina ? `${l.pagina}.html` : `ordina.html?lavoro=${chiave}` },
     crea("strong", { textContent: t(l.nome) }), crea("span", { textContent: t(l.testo) }), costo)));
 }
 for (const c of elencoPaesi()) $("paese").add(new Option(nomePaese(c), c));

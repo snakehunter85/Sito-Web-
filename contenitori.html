@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contenitori e divisori, Layer Zero</title>
+  <meta name="description" content="Vaschette e divisori fatti sulle misure del tuo cassetto, così non resta spazio sprecato e ogni cosa ha il suo posto. Stampa 3D su misura in Svizzera.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contenitori e divisori, Layer Zero">
+  <meta property="og:description" content="Vaschette e divisori fatti sulle misure del tuo cassetto, così non resta spazio sprecato e ogni cosa ha il suo posto. Stampa 3D su misura in Svizzera.">
+  <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
+  <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/lavori/contenitori.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principale">
+        <a href="crea.html">Portachiavi</a>
+        <a href="ordina.html">Preventivi e prezzi</a>
+        <a href="esempi.html">Progetti</a>
+        <a href="colori.html">Colori</a>
+        <a href="come-funziona.html">Come funziona</a>
+        <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="sezione">
+      <div class="largo lavoro" id="lavoro" data-lavoro="organizzazione">
+        <figure><img src="assets/lavori/contenitori.jpg" alt="Cassetto di legno diviso da vaschette verdi e bianche con matite, viti, bottoni, pile e gomitoli" width="1200" height="900"><figcaption class="aiuto">Immagine di esempio creata al computer.</figcaption></figure>
+        <div>
+          <h1>Contenitori e divisori</h1>
+          <p class="sotto">Vaschette e divisori fatti sulle misure del tuo cassetto, così non resta spazio sprecato e ogni cosa ha il suo posto.</p>
+          <dl class="prezzi-lavoro" id="prezzi-lavoro"></dl>
+          <p class="aiuto" id="sconti" hidden></p>
+          <div class="azioni"><a class="btn btn-verde" href="ordina.html?lavoro=organizzazione">Chiedi il preventivo</a></div>
+        </div>
+        <div>
+          <h2>Per esempio</h2>
+          <ul class="punti">
+            <li>Cassetti di cucina, scrivania e laboratorio</li>
+            <li>Viti, pile, cucito e trucchi</li>
+            <li>Porta-attrezzi da parete</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Cosa mi serve da te</h2>
+          <ul class="punti">
+            <li>Lunghezza, larghezza e altezza interne del cassetto, in millimetri</li>
+            <li>Cosa ci vuoi mettere e quanti scomparti ti servono</li>
+            <li>Una foto del cassetto vuoto</li>
+          </ul>
+          <p class="da-sapere"><strong>Da sapere.</strong> <span>Se il cassetto è grande, lo divido in più vaschette che stanno una accanto all'altra.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione sezione-tinta">
+      <div class="largo">
+        <h2>Altri lavori</h2>
+        <ul class="mosaico" id="mosaico"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/lavoro.js"></script>
+</body>
+</html>

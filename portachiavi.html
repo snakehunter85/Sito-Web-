@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portachiavi con il tuo nome, Layer Zero</title>
+  <meta name="description" content="Una base colorata con la scritta in rilievo e il foro per l'anello. Stampa 3D su misura in Svizzera.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portachiavi con il tuo nome, Layer Zero">
+  <meta property="og:description" content="Una base colorata con la scritta in rilievo e il foro per l'anello. Stampa 3D su misura in Svizzera.">
+  <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
+  <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/lavori/portachiavi.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principale">
+        <a href="crea.html">Portachiavi</a>
+        <a href="ordina.html">Preventivi e prezzi</a>
+        <a href="esempi.html">Progetti</a>
+        <a href="colori.html">Colori</a>
+        <a href="come-funziona.html">Come funziona</a>
+        <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="sezione">
+      <div class="largo lavoro" id="lavoro" data-lavoro="portachiavi">
+        <figure><img src="assets/lavori/portachiavi.jpg" alt="Tre portachiavi colorati con i nomi Sofia, Marco e Giulia in rilievo" width="1200" height="900"><figcaption class="aiuto">Immagine di esempio creata al computer.</figcaption></figure>
+        <div>
+          <h1>Portachiavi con il tuo nome</h1>
+          <p class="sotto">Una base colorata con la scritta in rilievo e il foro per l'anello. Scegli tu il nome, i due colori e le misure, e vedi subito in 3D come viene.</p>
+          <dl class="prezzi-lavoro" id="prezzi-lavoro"></dl>
+          <p class="aiuto" id="sconti" hidden></p>
+          <div class="azioni"><a class="btn btn-verde" href="crea.html">Crea il tuo portachiavi</a> <a class="btn btn-linea" href="ordina.html?lavoro=portachiavi">Chiedi un preventivo</a></div>
+        </div>
+        <div>
+          <h2>Per esempio</h2>
+          <ul class="punti">
+            <li>Chiavi di casa, zaini e borse</li>
+            <li>Bomboniere, feste e squadre, con un nome diverso su ogni pezzo</li>
+            <li>Il nome della tua ditta o della tua associazione</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Cosa mi serve da te</h2>
+          <ul class="punti">
+            <li>Il nome o la scritta, fino a 14 caratteri</li>
+            <li>Il colore della base e quello delle lettere</li>
+          </ul>
+          <p class="da-sapere"><strong>Da sapere.</strong> <span>Con Silver o Gold, i due fili metallizzati, il prezzo sale di 1 CHF al pezzo. Per un logo o più di 20 pezzi chiedi un preventivo.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione sezione-tinta">
+      <div class="largo">
+        <h2>Altri lavori</h2>
+        <ul class="mosaico" id="mosaico"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/lavoro.js"></script>
+</body>
+</html>

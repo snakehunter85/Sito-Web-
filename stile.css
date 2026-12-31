@@ -345,3 +345,26 @@ dialog h2 { font-size: 2rem; }
 @media (max-width: 34rem) { .prova-campi { grid-template-columns: 1fr; } }
 #k-metallo { margin-top: 1rem; color: #c5d1cb; }
 .miniature .bobine { margin-top: 0.75rem; }
+
+/* Pagine dei singoli lavori */
+.lavoro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem 3.5rem; align-items: start; }
+.lavoro figure { margin: 0; }
+.lavoro figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.lavoro figcaption { margin-top: 0.6rem; }
+.lavoro h1 { font-size: clamp(2.1rem, 4vw, 3rem); }
+.lavoro h2 { font-size: 1.5rem; }
+.lavoro .azioni { margin-top: 1.5rem; }
+.prezzi-lavoro { margin-top: 1.5rem; border-top: 2px solid var(--nero); }
+.prezzi-lavoro div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--linea); }
+.prezzi-lavoro dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sconti { margin-top: 0.75rem; }
+.punti { margin-top: 0.9rem; padding-left: 1.2rem; list-style: disc; display: grid; gap: 0.45rem; }
+.da-sapere { margin-top: 1.5rem; }
+.scopri { margin-top: 0.9rem; }
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; margin-top: 2rem; }
+.mosaico a { display: block; text-decoration: none; }
+.mosaico img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; margin-bottom: 0.8rem; }
+.mosaico strong { display: block; font-size: 1.1875rem; font-weight: 600; }
+.mosaico a:hover strong { text-decoration: underline; }
+@media (max-width: 60rem) { .lavoro { grid-template-columns: 1fr; gap: 2.25rem; } }
+@media (max-width: 48rem) { .mosaico { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1rem; } }

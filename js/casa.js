@@ -4,11 +4,13 @@ import { t } from "./testi.js";
 import { $ } from "./comune.js";
 import { scriviPrezzi } from "./base.js";
 import { supplementoFilo } from "./calcolo.js";
+import { mosaico } from "./mosaico.js";
 import { bobine } from "./bobine.js";
 
 bobine($("k-base-colori"), "k-base", "Forest Green");
 bobine($("k-testo-colori"), "k-lettere", "Cotton White");
 bobine($("k-cuore-colori"), "k-cuore", "Silver", METALLIZZATI); // il ciondolo solo nei colori metallizzati
+mosaico($("mosaico"));
 const prova = $("prova"), colore = (n) => prova.querySelector(`[name="${n}"]:checked`).value;
 // Quello che hai provato arriva già scritto nella pagina successiva.
 function scrivi() {

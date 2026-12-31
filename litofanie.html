@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Litofanie: la tua foto in rilievo, Layer Zero</title>
+  <meta name="description" content="È una tua foto trasformata in una lastra bianca in rilievo. Stampa 3D su misura in Svizzera.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Litofanie: la tua foto in rilievo, Layer Zero">
+  <meta property="og:description" content="È una tua foto trasformata in una lastra bianca in rilievo. Stampa 3D su misura in Svizzera.">
+  <!-- Se il sito cambia indirizzo, aggiorna anche questo link -->
+  <meta property="og:image" content="https://snakehunter85.github.io/Sito-Web-/assets/lavori/litofanie.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/fira-sans-800.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="largo testata-riga">
+      <a class="marchio notranslate" translate="no" href="./"><img src="assets/logo.svg" alt="" width="36" height="36">Layer Zero</a>
+      <a class="vai-carrello" href="carrello.html">Carrello <span id="numero-carrello" hidden></span></a>
+      <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principale">
+        <a href="crea.html">Portachiavi</a>
+        <a href="ordina.html">Preventivi e prezzi</a>
+        <a href="esempi.html">Progetti</a>
+        <a href="colori.html">Colori</a>
+        <a href="come-funziona.html">Come funziona</a>
+        <select id="lang-select" class="notranslate" translate="no" aria-label="Lingua / Language"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="sezione">
+      <div class="largo lavoro" id="lavoro" data-lavoro="litofania">
+        <figure><img src="assets/lavori/litofanie.jpg" alt="La stessa litofania di un paesaggio di montagna, a sinistra spenta e a destra illuminata da dietro" width="1200" height="900"><figcaption class="aiuto">Immagine di esempio creata al computer.</figcaption></figure>
+        <div>
+          <h1>Litofanie: la tua foto in rilievo</h1>
+          <p class="sotto">È una tua foto trasformata in una lastra bianca in rilievo. Senza luce si vedono solo le forme, come a sinistra. Con una luce dietro appare la foto, come a destra: dove la lastra è sottile passa più luce, dove è spessa resta scuro.</p>
+          <dl class="prezzi-lavoro" id="prezzi-lavoro"></dl>
+          <p class="aiuto" id="sconti" hidden></p>
+          <div class="azioni"><a class="btn btn-verde" href="ordina.html?lavoro=litofania">Chiedi il preventivo</a></div>
+        </div>
+        <div>
+          <h2>Per esempio</h2>
+          <ul class="punti">
+            <li>Il ritratto di un bambino, di una coppia o del tuo animale</li>
+            <li>Un ricordo di matrimonio o di viaggio</li>
+            <li>Una luce da comodino, con la base luminosa LED</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Cosa mi serve da te</h2>
+          <ul class="punti">
+            <li>Una foto nitida, con buon contrasto tra chiari e scuri</li>
+            <li>Il formato e se vuoi la base luminosa</li>
+          </ul>
+          <p class="da-sapere"><strong>Da sapere.</strong> <span>La litofania si stampa sempre in bianco. Senza base luminosa puoi appoggiarla davanti a una finestra o a una lampada LED.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione sezione-tinta">
+      <div class="largo">
+        <h2>Altri lavori</h2>
+        <ul class="mosaico" id="mosaico"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="largo">
+      <p>Layer Zero, stampa 3D in Svizzera romanda</p>
+      <p><a href="legale.html">Note legali</a> <a href="condizioni.html">Condizioni di vendita</a> <a href="legale.html#privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <div id="google_translate_element" hidden></div>
+  <div class="lang-toast" id="lang-toast" hidden translate="no"></div>
+  <script src="js/lingua.js"></script>
+  <script type="module" src="js/lavoro.js"></script>
+</body>
+</html>

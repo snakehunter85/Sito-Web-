@@ -18,12 +18,13 @@ export const STRIPE = {
 export const EURO = { margine: 0 };
 
 // "scrivi": suggerimento mostrato nella descrizione del preventivo.
+// "pagina": pagina che spiega il lavoro (targhette = targhette.html, immagini in assets/lavori/).
 // "da": prezzo di partenza mostrato nel listino.
 // "taglie": [descrizione, prezzo al pezzo]. OLTRE = pezzi grandi: nessuna stima, solo preventivo.
 const OLTRE = ["Oltre 25 cm", null];
 export const LAVORI = {
   portachiavi: {
-    nome: "Portachiavi personalizzato",
+    nome: "Portachiavi personalizzato", pagina: "portachiavi",
     scrivi: "Scritta, colori e quantità. Per esempio: 20 portachiavi \"Festa 2027\", base verde, lettere bianche",
     testo: "Nome o scritta in rilievo, due colori inclusi. Da 10 pezzi il prezzo scende.",
     da: 4, unita: "al pezzo",
@@ -31,35 +32,35 @@ export const LAVORI = {
     prezzo: 4, scaglioni: [[10, 3], [50, 2.5]], coloriInclusi: 2,
   },
   targhetta: {
-    nome: "Targhetta o insegna",
+    nome: "Targhetta o insegna", pagina: "targhette",
     scrivi: "Testo, misure, colori e dove andrà messa. Per esempio: targhetta per la porta \"Famiglia Rossi\", 15 cm, blu e bianca",
     testo: "Targhe per porte, nomi da scrivania, insegne con il tuo logo.",
     da: 10,
     taglie: { S: ["Fino a 10 cm", 10], M: ["Fino a 20 cm", 20], L: ["Fino a 25 cm", 40], XL: OLTRE },
   },
   regalo: {
-    nome: "Regalo o oggetto decorativo",
+    nome: "Regalo o oggetto decorativo", pagina: "regali",
     scrivi: "Che oggetto vuoi, per chi è, colori e misure. Per esempio: vaso alto 15 cm, rosa",
     testo: "Vasi, lampade, statuine e gadget, scelti insieme o su tua idea.",
     da: 8,
     taglie: { S: ["Fino a 8 cm", 8], M: ["Fino a 15 cm", 15], L: ["Fino a 25 cm", 30], XL: OLTRE },
   },
   litofania: {
-    nome: "Litofania da foto",
+    nome: "Litofania da foto", pagina: "litofanie",
     scrivi: "Formato e se la vuoi illuminata. Aggiungi qui sotto la foto da stampare",
     testo: "Una tua foto stampata in rilievo, che appare quando la metti in controluce.",
     da: 15,
     taglie: { S: ["10 × 10 cm", 15], M: ["15 × 20 cm", 22], XL: OLTRE }, monocolore: true,
   },
   ricambio: {
-    nome: "Ricambio o pezzo tecnico",
+    nome: "Ricambio o pezzo tecnico", pagina: "ricambi",
     scrivi: "A cosa serve il pezzo, le misure in mm e se deve reggere calore o peso. Aggiungi una foto del pezzo rotto",
     testo: "Manopole, clip, staffe e supporti rotti o introvabili.",
     da: 5,
     taglie: { S: ["Semplice", 5], M: ["Medio", 10], L: ["Complesso", 25], XL: OLTRE },
   },
   organizzazione: {
-    nome: "Contenitori e divisori",
+    nome: "Contenitori e divisori", pagina: "contenitori",
     scrivi: "Misure interne del cassetto o dello spazio, in mm, e cosa ci metterai",
     testo: "Divisori per cassetti, portaoggetti e porta-attrezzi sulle tue misure.",
     da: 6,
@@ -95,7 +96,7 @@ export const SCONTI_QUANTITA = [[5, 0.1], [10, 0.15]]; // non per i portachiavi
 export const EXTRA = {
   regalo: { nome: "Confezione regalo", alPezzo: 2 },
   led: { nome: "Base luminosa LED", alPezzo: 15, solo: ["litofania"] },
-  urgente: { nome: "Stampa urgente, entro 24 ore (consegna esclusa)", percentuale: 0.3 },
+  urgente: { nome: "Stampa urgente, in meno di una settimana (consegna esclusa)", percentuale: 0.3 },
 };
 
 // Paesi in cui spedisci. Per aggiungerne altri: ["CH", "LI", "IT", "FR"]. Con un solo paese il menu non appare.
