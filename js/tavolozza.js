@@ -1,5 +1,5 @@
 // Pagina Colori: una bobina per ogni filamento; toccandola si prova sul portachiavi.
-import { FILAMENTI } from "./dati.js";
+import { FILAMENTI, METALLIZZATI } from "./dati.js";
 import { t } from "./testi.js";
 import { $, crea } from "./comune.js";
 import {} from "./base.js";
@@ -15,5 +15,6 @@ for (const [nome, codice] of Object.entries(FILAMENTI)) {
   const b = crea("a", { href: `crea.html?base=${encodeURIComponent(nome)}`, innerHTML: bobina(codice) });
   b.append(crea("span", { className: "notranslate", textContent: nome }));
   if (Array.isArray(codice)) b.append(crea("small", { textContent: t("bicolore, nero e rosso") }));
+  if (METALLIZZATI.includes(nome)) b.append(crea("small", { textContent: t("metallizzato") }));
   $("bobine").append(crea("li", {}, b));
 }

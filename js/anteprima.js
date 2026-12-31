@@ -1,4 +1,5 @@
 // Portachiavi 3D: anteprima che si "stampa" strato per strato, ed esportazione STL.
+import { FILAMENTI, METALLIZZATI } from "./dati.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
@@ -32,6 +33,11 @@ export function tingi(m, colore) {
   m.color.set(primo);
   m.userData.secondo.value.set(secondo || primo);
   m.userData.doppio.value = secondo ? 1 : 0;
+  // I fili metallizzati riflettono di più.
+  m.userData.opaco ??= m.roughness;
+  const lucido = METALLIZZATI.some((n) => FILAMENTI[n] === colore);
+  m.roughness = lucido ? 0.3 : m.userData.opaco;
+  m.metalness = lucido ? 0.12 : 0;
 }
 
 export function rettangolo(l, a, r) {

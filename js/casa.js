@@ -1,8 +1,9 @@
 // Pagina iniziale: miniature da provare e collegamenti alle altre pagine.
-import { FILAMENTI } from "./dati.js";
+import { FILAMENTI, LAVORI } from "./dati.js";
 import { t } from "./testi.js";
 import { $ } from "./comune.js";
-import {} from "./base.js";
+import { scriviPrezzi } from "./base.js";
+import { supplementoFilo } from "./calcolo.js";
 import { bobine } from "./bobine.js";
 
 bobine($("k-base-colori"), "k-base", "Forest Green");
@@ -12,6 +13,8 @@ const prova = $("prova"), colore = (n) => prova.querySelector(`[name="${n}"]:che
 function scrivi() {
   $("k-base-nome").textContent = colore("k-base");
   $("k-testo-nome").textContent = colore("k-lettere");
+  $("k-prezzo").dataset.chf = LAVORI.portachiavi.prezzo + supplementoFilo({ base: colore("k-base"), lettere: colore("k-lettere") });
+  scriviPrezzi();
   const h = `#${new URLSearchParams({ scritta: $("k-testo").value.trim(), base: colore("k-base"), lettere: colore("k-lettere") })}`;
   $("v-portachiavi").href = `crea.html${h}`;
   $("v-targhetta").href = `ordina.html?lavoro=targhetta${h}`;

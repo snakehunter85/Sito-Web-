@@ -1,8 +1,11 @@
 // Calcolo del preventivo, separato dalla pagina così si può provare da solo.
-import { LAVORI, MATERIALI, MULTICOLORE, SCONTI_QUANTITA, EXTRA } from "./dati.js";
+import { LAVORI, MATERIALI, MULTICOLORE, SCONTI_QUANTITA, EXTRA, METALLIZZATI, SUPPLEMENTO_METALLIZZATO } from "./dati.js";
 
 const cent = (v) => Math.round(v * 100) / 100;
 const perc = (v) => `${Math.round(v * 100)}%`;
+
+// Supplemento al pezzo se il disegno usa almeno un filo metallizzato.
+export const supplementoFilo = (d) => (d && (METALLIZZATI.includes(d.base) || METALLIZZATI.includes(d.lettere)) ? SUPPLEMENTO_METALLIZZATO : 0);
 
 /**
  * scelta: { lavoro, taglia, quantita, grammi, ore, materiale, multicolore, extra: [] }
@@ -37,7 +40,7 @@ export function calcola(scelta, spedizione, quantitaPerSconto) {
       }
       pezzo *= 1 + supplemento;
       if (multi) pezzo = lavoro.coloriInclusi ? pezzo + 1 : pezzo * (1 + MULTICOLORE);
-      pezzo = cent(pezzo);
+      pezzo = cent(pezzo + supplementoFilo(scelta.disegno));
     }
     somma = pezzo * quantita;
     righe.push([quantita > 1 ? "{n} pezzi" : "1 pezzo", somma, { n: quantita }]);

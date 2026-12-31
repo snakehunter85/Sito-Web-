@@ -1,9 +1,10 @@
 // Pagina Portachiavi: il modello da personalizzare e mettere nel carrello.
-import { FILAMENTI } from "./dati.js";
+import { FILAMENTI, LAVORI } from "./dati.js";
 import { t } from "./testi.js";
 import { $, crea } from "./comune.js";
 import * as carrello from "./carrello.js";
-import { miniatura, avvisaAggiunto } from "./base.js";
+import { supplementoFilo } from "./calcolo.js";
+import { miniatura, avvisaAggiunto, scriviPrezzi } from "./base.js";
 import { bobine } from "./bobine.js";
 
 // Colore dalla pagina Colori (?base=), oppure scritta e colori provati nella pagina iniziale (dopo il #).
@@ -22,6 +23,10 @@ const leggiModello = () => ({
 function scriviMisure() {
   $("k-base-nome").textContent = colore("k-base");
   $("k-testo-nome").textContent = colore("k-lettere");
+  const piu = supplementoFilo({ base: colore("k-base"), lettere: colore("k-lettere") });
+  $("k-prezzo").dataset.chf = LAVORI.portachiavi.prezzo + piu;
+  $("k-metallo").hidden = !piu;
+  scriviPrezzi();
   for (const k of ["altezza", "spessore", "rilievo"]) $(`k-${k}-o`).textContent = `${$(`k-${k}`).value} mm`;
 }
 scriviMisure();

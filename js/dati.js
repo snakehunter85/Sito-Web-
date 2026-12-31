@@ -117,15 +117,15 @@ export const PROGETTI = [
   { nome: "Ciondolo a cuore", testo: "Con LOVE inciso, alto 3,1 cm, spesso 3,6 mm", immagine: "ciondolo-cuore.jpg", modello: "ciondolo-cuore.bin", spigoli: true, disteso: true, lavoro: "altro" },
 ];
 
-// Filamenti disponibili (Polymaker PolyTerra PLA, opaco). Togli la riga quando un colore finisce.
-// Due codici = filamento bicolore. Gold, Silver e Peanut hanno un codice stimato: correggilo se serve.
+// Filamenti disponibili: Polymaker PolyTerra PLA opaco, tranne quelli in METALLIZZATI. Togli la riga quando un colore finisce.
+// Due codici = filamento bicolore. Silver e Peanut hanno un codice stimato: correggilo se serve.
 export const FILAMENTI = {
   "Forest Green": "#60ad70",
   "Cotton White": "#f4efeb",
   "Charcoal Black": "#2f2e30",
   "Fossil Grey": "#8a8c94",
   "Silver": "#b9bcc1",
-  "Gold": "#c39a3b",
+  "Gold": "#da9f1d",
   "Savannah Yellow": "#f3c432",
   "Peanut": "#bd906b",
   "Shadow Red": ["#2f2e30", "#ed2f2e"],
@@ -133,3 +133,7 @@ export const FILAMENTI = {
   "Lavender Purple": "#9572bf",
   "Sapphire Blue": "#0163a6",
 };
+// Polymaker Panchroma Metallic: costano di più. Il supplemento, in CHF al pezzo, vale per i portachiavi
+// che usano almeno uno di questi colori. 0 = nessun supplemento.
+export const METALLIZZATI = ["Silver", "Gold"];
+export const SUPPLEMENTO_METALLIZZATO = 0.5;

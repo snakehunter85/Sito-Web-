@@ -3,6 +3,7 @@ import { LAVORI, EXTRA } from "./dati.js";
 import { chf, euro, inEuro, spedizione, nomePaese, aggiornaCambi } from "./paese.js";
 import { t, traduciPagina } from "./testi.js";
 import { $, crea, pulito, riferimento, indirizzo, linkPagamento, campoErrato, spedisci } from "./comune.js";
+import { supplementoFilo } from "./calcolo.js";
 import * as carrello from "./carrello.js";
 
 traduciPagina();
@@ -10,7 +11,7 @@ const parametri = new URLSearchParams(location.search);
 const modulo = $("cassa");
 
 function dettagli(a) {
-  return [a.materiale, a.multicolore && t("3 o 4 colori"), ...a.extra.map((x) => t(EXTRA[x].nome))].filter(Boolean).join(", ");
+  return [a.materiale, a.multicolore && t("3 o 4 colori"), supplementoFilo(a.disegno) && t("filo metallizzato, +{p} al pezzo", { p: chf(supplementoFilo(a.disegno)) }), ...a.extra.map((x) => t(EXTRA[x].nome))].filter(Boolean).join(", ");
 }
 function cambia(id, quantita) {
   const n = Math.floor(quantita);

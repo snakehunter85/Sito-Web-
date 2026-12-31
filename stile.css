@@ -343,3 +343,4 @@ dialog h2 { font-size: 2rem; }
   .miniature { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 @media (max-width: 34rem) { .prova-campi { grid-template-columns: 1fr; } }
+#k-metallo { margin-top: 1rem; color: #c5d1cb; }
